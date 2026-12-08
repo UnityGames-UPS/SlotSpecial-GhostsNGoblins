@@ -1,0 +1,559 @@
+fileFormatVersion: 2
+guid: 98adda4336bb70d4d928bbe26719f800
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6341899461000067339
+    second: Ghost N Goblins_scatter wheel nimbers 1_0
+  - first:
+      213: 5834460436420214354
+    second: Ghost N Goblins_scatter wheel nimbers 1_1
+  - first:
+      213: -7484637882142459084
+    second: Ghost N Goblins_scatter wheel nimbers 1_2
+  - first:
+      213: -8572660732024715885
+    second: Ghost N Goblins_scatter wheel nimbers 1_3
+  - first:
+      213: 7359879966412301111
+    second: Ghost N Goblins_scatter wheel nimbers 1_4
+  - first:
+      213: -1147976647675706263
+    second: Ghost N Goblins_scatter wheel nimbers 1_5
+  - first:
+      213: -6239169584632736368
+    second: Ghost N Goblins_scatter wheel nimbers 1_6
+  - first:
+      213: -7876759362579212677
+    second: Ghost N Goblins_scatter wheel nimbers 1_7
+  - first:
+      213: -763073060054431482
+    second: Ghost N Goblins_scatter wheel nimbers 1_8
+  - first:
+      213: 6225748520621578182
+    second: Ghost N Goblins_scatter wheel nimbers 1_9
+  - first:
+      213: -7350159305460423197
+    second: Ghost N Goblins_scatter wheel nimbers 1_10
+  - first:
+      213: 3124160865476384713
+    second: Ghost N Goblins_scatter wheel nimbers 1_11
+  - first:
+      213: 1554175732111037468
+    second: Ghost N Goblins_scatter wheel nimbers 1_12
+  - first:
+      213: 2942027457737638066
+    second: Ghost N Goblins_scatter wheel nimbers 1_13
+  - first:
+      213: 911127950660317945
+    second: Ghost N Goblins_scatter wheel nimbers 1_14
+  - first:
+      213: -2540811725831684290
+    second: Ghost N Goblins_scatter wheel nimbers 1_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Ghost N Goblins_scatter wheel nimbers 1_0
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 386
+        width: 62
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f689d18a0c0df7a0800000000000000
+      internalID: -6341899461000067339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_scatter wheel nimbers 1_1
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 426
+        width: 26
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25eb5e8cada28f050800000000000000
+      internalID: 5834460436420214354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_scatter wheel nimbers 1_2
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 426
+        width: 27
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43b77726089312890800000000000000
+      internalID: -7484637882142459084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_scatter wheel nimbers 1_3
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 400
+        width: 39
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3950abfeb7ac70980800000000000000
+      internalID: -8572660732024715885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_scatter wheel nimbers 1_4
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 373
+        width: 37
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 733e48bc5db832660800000000000000
+      internalID: 7359879966412301111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_scatter wheel nimbers 1_5
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 382
+        width: 46
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96488d832519110f0800000000000000
+      internalID: -1147976647675706263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_scatter wheel nimbers 1_6
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 313
+        width: 44
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0955b8eb1540a69a0800000000000000
+      internalID: -6239169584632736368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_scatter wheel nimbers 1_7
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 321
+        width: 46
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b76db34b71120b290800000000000000
+      internalID: -7876759362579212677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_scatter wheel nimbers 1_8
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 286
+        width: 44
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60909c548150965f0800000000000000
+      internalID: -763073060054431482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_scatter wheel nimbers 1_9
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 286
+        width: 46
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c710984b4d466650800000000000000
+      internalID: 6225748520621578182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_scatter wheel nimbers 1_10
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 207
+        width: 46
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e5ef73fd0dfef990800000000000000
+      internalID: -7350159305460423197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_scatter wheel nimbers 1_11
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 194
+        width: 39
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c795ef21cf3b5b20800000000000000
+      internalID: 3124160865476384713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_scatter wheel nimbers 1_12
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 185
+        width: 41
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c14d20f089a819510800000000000000
+      internalID: 1554175732111037468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_scatter wheel nimbers 1_13
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 209
+        width: 38
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b0c5e1a26e24d820800000000000000
+      internalID: 2942027457737638066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_scatter wheel nimbers 1_14
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 156
+        width: 54
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f2b9043b0af4ac00800000000000000
+      internalID: 911127950660317945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_scatter wheel nimbers 1_15
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 157
+        width: 29
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3fb7a872393dbcd0800000000000000
+      internalID: -2540811725831684290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Ghost N Goblins_scatter wheel nimbers 1_0: -6341899461000067339
+      Ghost N Goblins_scatter wheel nimbers 1_1: 5834460436420214354
+      Ghost N Goblins_scatter wheel nimbers 1_10: -7350159305460423197
+      Ghost N Goblins_scatter wheel nimbers 1_11: 3124160865476384713
+      Ghost N Goblins_scatter wheel nimbers 1_12: 1554175732111037468
+      Ghost N Goblins_scatter wheel nimbers 1_13: 2942027457737638066
+      Ghost N Goblins_scatter wheel nimbers 1_14: 911127950660317945
+      Ghost N Goblins_scatter wheel nimbers 1_15: -2540811725831684290
+      Ghost N Goblins_scatter wheel nimbers 1_2: -7484637882142459084
+      Ghost N Goblins_scatter wheel nimbers 1_3: -8572660732024715885
+      Ghost N Goblins_scatter wheel nimbers 1_4: 7359879966412301111
+      Ghost N Goblins_scatter wheel nimbers 1_5: -1147976647675706263
+      Ghost N Goblins_scatter wheel nimbers 1_6: -6239169584632736368
+      Ghost N Goblins_scatter wheel nimbers 1_7: -7876759362579212677
+      Ghost N Goblins_scatter wheel nimbers 1_8: -763073060054431482
+      Ghost N Goblins_scatter wheel nimbers 1_9: 6225748520621578182
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

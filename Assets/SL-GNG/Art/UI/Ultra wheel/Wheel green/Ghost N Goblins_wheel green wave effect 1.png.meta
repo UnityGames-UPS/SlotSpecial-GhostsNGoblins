@@ -1,0 +1,455 @@
+fileFormatVersion: 2
+guid: 06752752face64745b298fd9d1af38b8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5277385597040644814
+    second: Ghost N Goblins_wheel green wave effect 1_0
+  - first:
+      213: -3742721823914784285
+    second: Ghost N Goblins_wheel green wave effect 1_1
+  - first:
+      213: 8917318665421884544
+    second: Ghost N Goblins_wheel green wave effect 1_2
+  - first:
+      213: -4451466305530627896
+    second: Ghost N Goblins_wheel green wave effect 1_3
+  - first:
+      213: -4164157894768694052
+    second: Ghost N Goblins_wheel green wave effect 1_4
+  - first:
+      213: -3287081891529345503
+    second: Ghost N Goblins_wheel green wave effect 1_5
+  - first:
+      213: 9125838393741622047
+    second: Ghost N Goblins_wheel green wave effect 1_6
+  - first:
+      213: -6939394489031991623
+    second: Ghost N Goblins_wheel green wave effect 1_7
+  - first:
+      213: 5760534510445587149
+    second: Ghost N Goblins_wheel green wave effect 1_8
+  - first:
+      213: 3015078133471188792
+    second: Ghost N Goblins_wheel green wave effect 1_9
+  - first:
+      213: 2875885815475726406
+    second: Ghost N Goblins_wheel green wave effect 1_10
+  - first:
+      213: -731890542297954145
+    second: Ghost N Goblins_wheel green wave effect 1_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Ghost N Goblins_wheel green wave effect 1_0
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 1326
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23d21a1a2c5f2c6b0800000000000000
+      internalID: -5277385597040644814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_wheel green wave effect 1_1
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 1009
+        width: 488
+        height: 327
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e90578b45e2f0cc0800000000000000
+      internalID: -3742721823914784285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_wheel green wave effect 1_2
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 915
+        width: 415
+        height: 392
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08c8e69841ea0cb70800000000000000
+      internalID: 8917318665421884544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_wheel green wave effect 1_3
+      rect:
+        serializedVersion: 2
+        x: 1313
+        y: 776
+        width: 100
+        height: 286
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c8f931eaf63932c0800000000000000
+      internalID: -4451466305530627896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_wheel green wave effect 1_4
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 900
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdc6ca51570f536c0800000000000000
+      internalID: -4164157894768694052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_wheel green wave effect 1_5
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 878
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12636c37f60f162d0800000000000000
+      internalID: -3287081891529345503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_wheel green wave effect 1_6
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 765
+        width: 36
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1b37981bad75ae70800000000000000
+      internalID: 9125838393741622047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_wheel green wave effect 1_7
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 490
+        width: 110
+        height: 281
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bed1fc8a7152bf90800000000000000
+      internalID: -6939394489031991623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_wheel green wave effect 1_8
+      rect:
+        serializedVersion: 2
+        x: 1053
+        y: 311
+        width: 238
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcaec7bdd9781ff40800000000000000
+      internalID: 5760534510445587149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_wheel green wave effect 1_9
+      rect:
+        serializedVersion: 2
+        x: 1271
+        y: 488
+        width: 120
+        height: 254
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 837199b7695b7d920800000000000000
+      internalID: 3015078133471188792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_wheel green wave effect 1_10
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 291
+        width: 317
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 648e30e79e239e720800000000000000
+      internalID: 2875885815475726406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_wheel green wave effect 1_11
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 268
+        width: 326
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f98ccd3fd6dc7d5f0800000000000000
+      internalID: -731890542297954145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Ghost N Goblins_wheel green wave effect 1_0: -5277385597040644814
+      Ghost N Goblins_wheel green wave effect 1_1: -3742721823914784285
+      Ghost N Goblins_wheel green wave effect 1_10: 2875885815475726406
+      Ghost N Goblins_wheel green wave effect 1_11: -731890542297954145
+      Ghost N Goblins_wheel green wave effect 1_2: 8917318665421884544
+      Ghost N Goblins_wheel green wave effect 1_3: -4451466305530627896
+      Ghost N Goblins_wheel green wave effect 1_4: -4164157894768694052
+      Ghost N Goblins_wheel green wave effect 1_5: -3287081891529345503
+      Ghost N Goblins_wheel green wave effect 1_6: 9125838393741622047
+      Ghost N Goblins_wheel green wave effect 1_7: -6939394489031991623
+      Ghost N Goblins_wheel green wave effect 1_8: 5760534510445587149
+      Ghost N Goblins_wheel green wave effect 1_9: 3015078133471188792
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

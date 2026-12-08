@@ -1,0 +1,4511 @@
+fileFormatVersion: 2
+guid: af98d635225b2e34a8b60aaf0006a519
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1076789366115328902
+    second: Ghost N Goblins_Logo_0
+  - first:
+      213: -3036974454334839284
+    second: Ghost N Goblins_Logo_1
+  - first:
+      213: -1629081175629404403
+    second: Ghost N Goblins_Logo_2
+  - first:
+      213: 3862298374018899039
+    second: Ghost N Goblins_Logo_3
+  - first:
+      213: 4118033202918506829
+    second: Ghost N Goblins_Logo_4
+  - first:
+      213: 6918063298862315248
+    second: Ghost N Goblins_Logo_5
+  - first:
+      213: -4223677983474894872
+    second: Ghost N Goblins_Logo_6
+  - first:
+      213: -6116180059396333996
+    second: Ghost N Goblins_Logo_7
+  - first:
+      213: -4860855671080738212
+    second: Ghost N Goblins_Logo_8
+  - first:
+      213: 4958760783256645073
+    second: Ghost N Goblins_Logo_9
+  - first:
+      213: -7504711925096034825
+    second: Ghost N Goblins_Logo_10
+  - first:
+      213: -2206666376144979685
+    second: Ghost N Goblins_Logo_11
+  - first:
+      213: -8835541742439443892
+    second: Ghost N Goblins_Logo_12
+  - first:
+      213: -262193273132935318
+    second: Ghost N Goblins_Logo_13
+  - first:
+      213: -1061172144812561442
+    second: Ghost N Goblins_Logo_14
+  - first:
+      213: -5529439930839685441
+    second: Ghost N Goblins_Logo_15
+  - first:
+      213: 2519212075507979279
+    second: Ghost N Goblins_Logo_16
+  - first:
+      213: -8417937351931414637
+    second: Ghost N Goblins_Logo_17
+  - first:
+      213: 4935409122458553931
+    second: Ghost N Goblins_Logo_18
+  - first:
+      213: -8709839393422111314
+    second: Ghost N Goblins_Logo_19
+  - first:
+      213: -2809693811900867339
+    second: Ghost N Goblins_Logo_20
+  - first:
+      213: -6063891947801142488
+    second: Ghost N Goblins_Logo_21
+  - first:
+      213: 7645330618792204764
+    second: Ghost N Goblins_Logo_22
+  - first:
+      213: 2850984735764333949
+    second: Ghost N Goblins_Logo_23
+  - first:
+      213: 2837936947505323451
+    second: Ghost N Goblins_Logo_24
+  - first:
+      213: 1211834077277011262
+    second: Ghost N Goblins_Logo_25
+  - first:
+      213: -4635005137245006598
+    second: Ghost N Goblins_Logo_26
+  - first:
+      213: 4954102375184171091
+    second: Ghost N Goblins_Logo_27
+  - first:
+      213: 729655353538235272
+    second: Ghost N Goblins_Logo_28
+  - first:
+      213: -4372830532229137183
+    second: Ghost N Goblins_Logo_29
+  - first:
+      213: -3131095216166959995
+    second: Ghost N Goblins_Logo_30
+  - first:
+      213: -905487759208843629
+    second: Ghost N Goblins_Logo_31
+  - first:
+      213: 2066785443717735569
+    second: Ghost N Goblins_Logo_32
+  - first:
+      213: 489880321007286933
+    second: Ghost N Goblins_Logo_33
+  - first:
+      213: -7915234738935699331
+    second: Ghost N Goblins_Logo_34
+  - first:
+      213: 5715414652886682727
+    second: Ghost N Goblins_Logo_35
+  - first:
+      213: 5310337684498897374
+    second: Ghost N Goblins_Logo_36
+  - first:
+      213: -8755798833530458816
+    second: Ghost N Goblins_Logo_37
+  - first:
+      213: -3784455525508853806
+    second: Ghost N Goblins_Logo_38
+  - first:
+      213: -2811962182278867552
+    second: Ghost N Goblins_Logo_39
+  - first:
+      213: 1782644045740724102
+    second: Ghost N Goblins_Logo_40
+  - first:
+      213: -4835327382005136727
+    second: Ghost N Goblins_Logo_41
+  - first:
+      213: 2854133282124707005
+    second: Ghost N Goblins_Logo_42
+  - first:
+      213: 9113717392917507333
+    second: Ghost N Goblins_Logo_43
+  - first:
+      213: 105458769152450779
+    second: Ghost N Goblins_Logo_44
+  - first:
+      213: -8337078330533287019
+    second: Ghost N Goblins_Logo_45
+  - first:
+      213: 5905316409872010490
+    second: Ghost N Goblins_Logo_46
+  - first:
+      213: -2684869295067986217
+    second: Ghost N Goblins_Logo_47
+  - first:
+      213: -7714145615009136322
+    second: Ghost N Goblins_Logo_48
+  - first:
+      213: 5217865002837028471
+    second: Ghost N Goblins_Logo_49
+  - first:
+      213: -1426950727613350016
+    second: Ghost N Goblins_Logo_50
+  - first:
+      213: 7607823174627963097
+    second: Ghost N Goblins_Logo_51
+  - first:
+      213: -2714596282571466742
+    second: Ghost N Goblins_Logo_52
+  - first:
+      213: -8308573538627246818
+    second: Ghost N Goblins_Logo_53
+  - first:
+      213: -7057913787323568068
+    second: Ghost N Goblins_Logo_54
+  - first:
+      213: -1553270610811719691
+    second: Ghost N Goblins_Logo_55
+  - first:
+      213: 3994912982860200913
+    second: Ghost N Goblins_Logo_56
+  - first:
+      213: -2295631161933804872
+    second: Ghost N Goblins_Logo_57
+  - first:
+      213: -8880936928447922486
+    second: Ghost N Goblins_Logo_58
+  - first:
+      213: -7408351130469389365
+    second: Ghost N Goblins_Logo_59
+  - first:
+      213: -7158016091755306255
+    second: Ghost N Goblins_Logo_60
+  - first:
+      213: -4493314390255832606
+    second: Ghost N Goblins_Logo_61
+  - first:
+      213: -1524738558028956737
+    second: Ghost N Goblins_Logo_62
+  - first:
+      213: -1408709868138199215
+    second: Ghost N Goblins_Logo_63
+  - first:
+      213: -6642919848903768484
+    second: Ghost N Goblins_Logo_64
+  - first:
+      213: 1803027419728028438
+    second: Ghost N Goblins_Logo_65
+  - first:
+      213: 2062778563234915632
+    second: Ghost N Goblins_Logo_66
+  - first:
+      213: -9120420581854290124
+    second: Ghost N Goblins_Logo_67
+  - first:
+      213: 247057384605637386
+    second: Ghost N Goblins_Logo_68
+  - first:
+      213: -808198059356843089
+    second: Ghost N Goblins_Logo_69
+  - first:
+      213: -5480305527786482730
+    second: Ghost N Goblins_Logo_70
+  - first:
+      213: -4461096934767566176
+    second: Ghost N Goblins_Logo_71
+  - first:
+      213: 6193438627429565481
+    second: Ghost N Goblins_Logo_72
+  - first:
+      213: -8676621923339735717
+    second: Ghost N Goblins_Logo_73
+  - first:
+      213: 1434198882528255880
+    second: Ghost N Goblins_Logo_74
+  - first:
+      213: 3260575850360750187
+    second: Ghost N Goblins_Logo_75
+  - first:
+      213: 2661646388282896612
+    second: Ghost N Goblins_Logo_76
+  - first:
+      213: -2708945272120624666
+    second: Ghost N Goblins_Logo_77
+  - first:
+      213: 3776702923476186490
+    second: Ghost N Goblins_Logo_78
+  - first:
+      213: -8399102596497309669
+    second: Ghost N Goblins_Logo_79
+  - first:
+      213: -3966440368729956524
+    second: Ghost N Goblins_Logo_80
+  - first:
+      213: 7351785993839761905
+    second: Ghost N Goblins_Logo_81
+  - first:
+      213: 8400352483020902893
+    second: Ghost N Goblins_Logo_82
+  - first:
+      213: 148217570205175009
+    second: Ghost N Goblins_Logo_83
+  - first:
+      213: -275183364523708691
+    second: Ghost N Goblins_Logo_84
+  - first:
+      213: 1239129746813920191
+    second: Ghost N Goblins_Logo_85
+  - first:
+      213: -1675282079026284205
+    second: Ghost N Goblins_Logo_86
+  - first:
+      213: -1555463114358344772
+    second: Ghost N Goblins_Logo_87
+  - first:
+      213: 5856694824142848313
+    second: Ghost N Goblins_Logo_88
+  - first:
+      213: 7665341770575754493
+    second: Ghost N Goblins_Logo_89
+  - first:
+      213: -3471228362882939819
+    second: Ghost N Goblins_Logo_90
+  - first:
+      213: 4097719891518888528
+    second: Ghost N Goblins_Logo_91
+  - first:
+      213: -8113344881030879272
+    second: Ghost N Goblins_Logo_92
+  - first:
+      213: 5701594032042335167
+    second: Ghost N Goblins_Logo_93
+  - first:
+      213: -6366925182608342335
+    second: Ghost N Goblins_Logo_94
+  - first:
+      213: -8139667860588549717
+    second: Ghost N Goblins_Logo_95
+  - first:
+      213: -771767065521742031
+    second: Ghost N Goblins_Logo_96
+  - first:
+      213: 2773952292229152812
+    second: Ghost N Goblins_Logo_97
+  - first:
+      213: -3775376566102890431
+    second: Ghost N Goblins_Logo_98
+  - first:
+      213: 7390902095560908193
+    second: Ghost N Goblins_Logo_99
+  - first:
+      213: 3114474197735047133
+    second: Ghost N Goblins_Logo_100
+  - first:
+      213: 60709162967741399
+    second: Ghost N Goblins_Logo_101
+  - first:
+      213: -592364218328735086
+    second: Ghost N Goblins_Logo_102
+  - first:
+      213: -9182031526244782328
+    second: Ghost N Goblins_Logo_103
+  - first:
+      213: -5822307796661572571
+    second: Ghost N Goblins_Logo_104
+  - first:
+      213: 2635753692084668583
+    second: Ghost N Goblins_Logo_105
+  - first:
+      213: -789162803199635601
+    second: Ghost N Goblins_Logo_106
+  - first:
+      213: -3592572419278764142
+    second: Ghost N Goblins_Logo_107
+  - first:
+      213: 7137862329014168469
+    second: Ghost N Goblins_Logo_108
+  - first:
+      213: -8289442655113877701
+    second: Ghost N Goblins_Logo_109
+  - first:
+      213: 6330246970992793320
+    second: Ghost N Goblins_Logo_110
+  - first:
+      213: 1661274997595750891
+    second: Ghost N Goblins_Logo_111
+  - first:
+      213: -2476457599477748564
+    second: Ghost N Goblins_Logo_112
+  - first:
+      213: -3469832563631489905
+    second: Ghost N Goblins_Logo_113
+  - first:
+      213: -5477249011111178953
+    second: Ghost N Goblins_Logo_114
+  - first:
+      213: -958087702784919523
+    second: Ghost N Goblins_Logo_115
+  - first:
+      213: -7531245438124253215
+    second: Ghost N Goblins_Logo_116
+  - first:
+      213: -3240170695815155145
+    second: Ghost N Goblins_Logo_117
+  - first:
+      213: -7342447281017723604
+    second: Ghost N Goblins_Logo_118
+  - first:
+      213: 3872569402562285308
+    second: Ghost N Goblins_Logo_119
+  - first:
+      213: 5213966399696826556
+    second: Ghost N Goblins_Logo_120
+  - first:
+      213: -1626169291970871230
+    second: Ghost N Goblins_Logo_121
+  - first:
+      213: 3683187366335471710
+    second: Ghost N Goblins_Logo_122
+  - first:
+      213: -4971086974359742946
+    second: Ghost N Goblins_Logo_123
+  - first:
+      213: 1525087445609785963
+    second: Ghost N Goblins_Logo_124
+  - first:
+      213: -1325479652000309552
+    second: Ghost N Goblins_Logo_125
+  - first:
+      213: -4623527052936539931
+    second: Ghost N Goblins_Logo_126
+  - first:
+      213: -3632956918312292767
+    second: Ghost N Goblins_Logo_127
+  - first:
+      213: 4988905722734126141
+    second: Ghost N Goblins_Logo_128
+  - first:
+      213: -6318946764991293546
+    second: Ghost N Goblins_Logo_129
+  - first:
+      213: 1471114635378197977
+    second: Ghost N Goblins_Logo_130
+  - first:
+      213: 2100831920684908274
+    second: Ghost N Goblins_Logo_131
+  - first:
+      213: 2973482510247514316
+    second: Ghost N Goblins_Logo_132
+  - first:
+      213: 7881582472633296617
+    second: Ghost N Goblins_Logo_133
+  - first:
+      213: -4150402167558894372
+    second: Ghost N Goblins_Logo_134
+  - first:
+      213: -556890929872524480
+    second: Ghost N Goblins_Logo_135
+  - first:
+      213: 4456209112176071952
+    second: Ghost N Goblins_Logo_136
+  - first:
+      213: 1243510973235255428
+    second: Ghost N Goblins_Logo_137
+  - first:
+      213: 30463950801510270
+    second: Ghost N Goblins_Logo_138
+  - first:
+      213: 3164192811309935986
+    second: Ghost N Goblins_Logo_139
+  - first:
+      213: -333330627834666430
+    second: Ghost N Goblins_Logo_140
+  - first:
+      213: 8300228679798931262
+    second: Ghost N Goblins_Logo_141
+  - first:
+      213: -6946892897369540612
+    second: Ghost N Goblins_Logo_142
+  - first:
+      213: 970234536349926210
+    second: Ghost N Goblins_Logo_143
+  - first:
+      213: -1547562124812447134
+    second: Ghost N Goblins_Logo_144
+  - first:
+      213: 5717664577111001663
+    second: Ghost N Goblins_Logo_145
+  - first:
+      213: -1381299487088826793
+    second: Ghost N Goblins_Logo_146
+  - first:
+      213: -373622685506980810
+    second: Ghost N Goblins_Logo_147
+  - first:
+      213: 4874669961554699063
+    second: Ghost N Goblins_Logo_148
+  - first:
+      213: 2611170608793286568
+    second: Ghost N Goblins_Logo_149
+  - first:
+      213: 8591289423568907609
+    second: Ghost N Goblins_Logo_150
+  - first:
+      213: 7431159606412826898
+    second: Ghost N Goblins_Logo_151
+  - first:
+      213: 4787931817187206902
+    second: Ghost N Goblins_Logo_152
+  - first:
+      213: 2057452077008496654
+    second: Ghost N Goblins_Logo_153
+  - first:
+      213: 5531088402316030037
+    second: Ghost N Goblins_Logo_154
+  - first:
+      213: 7979408144130554432
+    second: Ghost N Goblins_Logo_155
+  - first:
+      213: -8288931590484738529
+    second: Ghost N Goblins_Logo_156
+  - first:
+      213: -5544644148990900869
+    second: Ghost N Goblins_Logo_157
+  - first:
+      213: 6186962062710671889
+    second: Ghost N Goblins_Logo_158
+  - first:
+      213: -6350440200253843445
+    second: Ghost N Goblins_Logo_159
+  - first:
+      213: -3007735090163838122
+    second: Ghost N Goblins_Logo_160
+  - first:
+      213: -5922245044988771649
+    second: Ghost N Goblins_Logo_161
+  - first:
+      213: 7148462779449472380
+    second: Ghost N Goblins_Logo_162
+  - first:
+      213: 8307674534251402107
+    second: Ghost N Goblins_Logo_163
+  - first:
+      213: -6386061417073491772
+    second: Ghost N Goblins_Logo_164
+  - first:
+      213: 371180043292992223
+    second: Ghost N Goblins_Logo_165
+  - first:
+      213: -2014018438169423972
+    second: Ghost N Goblins_Logo_166
+  - first:
+      213: -1467780731197055664
+    second: Ghost N Goblins_Logo_167
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_0
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 346
+        width: 60
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7c17cec6c97e01f0800000000000000
+      internalID: -1076789366115328902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_1
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 383
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c06af6903df7ad5d0800000000000000
+      internalID: -3036974454334839284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_2
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 348
+        width: 60
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0765505d475469e0800000000000000
+      internalID: -1629081175629404403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_3
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 372
+        width: 23
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5c17f768e3a99530800000000000000
+      internalID: 3862298374018899039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_4
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 367
+        width: 64
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d41c8393161362930800000000000000
+      internalID: 4118033202918506829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_5
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 354
+        width: 37
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f6fa56bae5e10060800000000000000
+      internalID: 6918063298862315248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_6
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 374
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e73755804b7265c0800000000000000
+      internalID: -4223677983474894872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_7
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 385
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45e9a5114a6fe1ba0800000000000000
+      internalID: -6116180059396333996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_8
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 384
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c522ac46585ca8cb0800000000000000
+      internalID: -4860855671080738212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_9
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 350
+        width: 29
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dd6624e8ae01d440800000000000000
+      internalID: 4958760783256645073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_10
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 380
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fd430b0448e9d790800000000000000
+      internalID: -7504711925096034825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_11
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 384
+        width: 16
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1974105f985061e0800000000000000
+      internalID: -2206666376144979685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_12
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 360
+        width: 79
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c42d2c31999d16580800000000000000
+      internalID: -8835541742439443892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_13
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 386
+        width: 19
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a671a647b908c5cf0800000000000000
+      internalID: -262193273132935318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_14
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 384
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edb68ee7e85f541f0800000000000000
+      internalID: -1061172144812561442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_15
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 375
+        width: 31
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb6a07bddab7343b0800000000000000
+      internalID: -5529439930839685441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_16
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 357
+        width: 64
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f04178a090a06f220800000000000000
+      internalID: 2519212075507979279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_17
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 357
+        width: 17
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 397b2ac149a7d2b80800000000000000
+      internalID: -8417937351931414637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_18
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 357
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4e4d5da2781e7440800000000000000
+      internalID: 4935409122458553931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_19
+      rect:
+        serializedVersion: 2
+        x: 889
+        y: 368
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ead0f58e73f602780800000000000000
+      internalID: -8709839393422111314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_20
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 385
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fc190e4d56f109d0800000000000000
+      internalID: -2809693811900867339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_21
+      rect:
+        serializedVersion: 2
+        x: 929
+        y: 375
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82b16feb66ab8dba0800000000000000
+      internalID: -6063891947801142488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_22
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 367
+        width: 33
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd9d68be0bba91a60800000000000000
+      internalID: 7645330618792204764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_23
+      rect:
+        serializedVersion: 2
+        x: 985
+        y: 376
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d754b43138bb09720800000000000000
+      internalID: 2850984735764333949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_24
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 373
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbdd2032e90626720800000000000000
+      internalID: 2837936947505323451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_25
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 357
+        width: 47
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3d3fc63cac41d010800000000000000
+      internalID: 1211834077277011262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_26
+      rect:
+        serializedVersion: 2
+        x: 1122
+        y: 380
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af4966e82672dafb0800000000000000
+      internalID: -4635005137245006598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_27
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 373
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35085cdbcd180c440800000000000000
+      internalID: 4954102375184171091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_28
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 365
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88bcb1c9da1402a00800000000000000
+      internalID: 729655353538235272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_29
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 347
+        width: 48
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ecff779cc59053c0800000000000000
+      internalID: -4372830532229137183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_30
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 376
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 584817a7d7d1c84d0800000000000000
+      internalID: -3131095216166959995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_31
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 375
+        width: 16
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39674e33eaf0f63f0800000000000000
+      internalID: -905487759208843629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_32
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 367
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1946eb72962beac10800000000000000
+      internalID: 2066785443717735569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_33
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 375
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59af7147e876cc600800000000000000
+      internalID: 489880321007286933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_34
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 367
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d78e7ef01ff672290800000000000000
+      internalID: -7915234738935699331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_35
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 373
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76c8f51685b315f40800000000000000
+      internalID: 5715414652886682727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_36
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 376
+        width: 20
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed95de91dfb12b940800000000000000
+      internalID: 5310337684498897374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_37
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 350
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04d23a2e9572d7680800000000000000
+      internalID: -8755798833530458816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_38
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 368
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dfc7cd10c9ea7bc0800000000000000
+      internalID: -3784455525508853806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_39
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 371
+        width: 12
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a59f6b2b47e9f8d0800000000000000
+      internalID: -2811962182278867552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_40
+      rect:
+        serializedVersion: 2
+        x: 723
+        y: 346
+        width: 42
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68f475390593db810800000000000000
+      internalID: 1782644045740724102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_41
+      rect:
+        serializedVersion: 2
+        x: 771
+        y: 348
+        width: 34
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a24dde5d5775ecb0800000000000000
+      internalID: -4835327382005136727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_42
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 351
+        width: 26
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db4b9a6291beb9720800000000000000
+      internalID: 2854133282124707005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_43
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 371
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50da52caead6a7e70800000000000000
+      internalID: 9113717392917507333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_44
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 367
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd028c9113aa67100800000000000000
+      internalID: 105458769152450779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_45
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 373
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59be4fb1e6fbc4c80800000000000000
+      internalID: -8337078330533287019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_46
+      rect:
+        serializedVersion: 2
+        x: 1004
+        y: 351
+        width: 25
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afcc4b0bcf5e3f150800000000000000
+      internalID: 5905316409872010490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_47
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 360
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d68e17e99d6dbad0800000000000000
+      internalID: -2684869295067986217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_48
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 357
+        width: 33
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e314eb73f69d1f490800000000000000
+      internalID: -7714145615009136322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_49
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 362
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77e2b0c1394996840800000000000000
+      internalID: 5217865002837028471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_50
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 354
+        width: 36
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08ffe90afd3723ce0800000000000000
+      internalID: -1426950727613350016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_51
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 357
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d03fad8eda649960800000000000000
+      internalID: 7607823174627963097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_52
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 357
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a085bb44011d35ad0800000000000000
+      internalID: -2714596282571466742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_53
+      rect:
+        serializedVersion: 2
+        x: 853
+        y: 349
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e15a9e7236402bc80800000000000000
+      internalID: -8308573538627246818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_54
+      rect:
+        serializedVersion: 2
+        x: 899
+        y: 346
+        width: 26
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c303f3b0ec04d0e90800000000000000
+      internalID: -7057913787323568068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_55
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 367
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ff638aeb9ca17ae0800000000000000
+      internalID: -1553270610811719691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_56
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 362
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1db7af32138c07730800000000000000
+      internalID: 3994912982860200913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_57
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 366
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ba4e99fe974420e0800000000000000
+      internalID: -2295631161933804872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_58
+      rect:
+        serializedVersion: 2
+        x: 1037
+        y: 349
+        width: 36
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ace7633bae290c480800000000000000
+      internalID: -8880936928447922486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_59
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 349
+        width: 18
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcb2201e5ef303990800000000000000
+      internalID: -7408351130469389365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_60
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 354
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f225621a4e99ac90800000000000000
+      internalID: -7158016091755306255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_61
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 357
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e176a06e5a84a1c0800000000000000
+      internalID: -4493314390255832606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_62
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 348
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbbb7512c5a07dae0800000000000000
+      internalID: -1524738558028956737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_63
+      rect:
+        serializedVersion: 2
+        x: 1102
+        y: 355
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 157090ea6d1437ce0800000000000000
+      internalID: -1408709868138199215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_64
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 11
+        width: 1161
+        height: 338
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5603b6d79b9fc3a0800000000000000
+      internalID: -6642919848903768484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_65
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 349
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 613ad29a2e3a50910800000000000000
+      internalID: 1803027419728028438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_66
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 343
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03568e79c2670ac10800000000000000
+      internalID: 2062778563234915632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_67
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 340
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43fd9688dc1cd6180800000000000000
+      internalID: -9120420581854290124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_68
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 341
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0b5e80e169bd6300800000000000000
+      internalID: 247057384605637386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_69
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 48
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa310e3a524b8c4f0800000000000000
+      internalID: -808198059356843089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_70
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 42
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d35dab882b02f3b0800000000000000
+      internalID: -5480305527786482730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_71
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 57
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a2689649fff612c0800000000000000
+      internalID: -4461096934767566176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_72
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 43
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9244f1e0e9383f550800000000000000
+      internalID: 6193438627429565481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_73
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 59
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5de7f8d452769780800000000000000
+      internalID: -8676621923339735717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_74
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 56
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88fdb52f84c47e310800000000000000
+      internalID: 1434198882528255880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_75
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 23
+        width: 29
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6048fbe574ef3d20800000000000000
+      internalID: 3260575850360750187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_76
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 36
+        width: 18
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e0bd43c94110f420800000000000000
+      internalID: 2661646388282896612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_77
+      rect:
+        serializedVersion: 2
+        x: 377
+        y: 52
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e9b64ba0a4e76ad0800000000000000
+      internalID: -2708945272120624666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_78
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 57
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a753aff8c4b896430800000000000000
+      internalID: 3776702923476186490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_79
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 57
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1087b750b4607b80800000000000000
+      internalID: -8399102596497309669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_80
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 49
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45fd41fef7f54f8c0800000000000000
+      internalID: -3966440368729956524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_81
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 59
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f9d283f86ac60660800000000000000
+      internalID: 7351785993839761905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_82
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 43
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de1188a831c049470800000000000000
+      internalID: 8400352483020902893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_83
+      rect:
+        serializedVersion: 2
+        x: 779
+        y: 52
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ec0d8548139e0200800000000000000
+      internalID: 148217570205175009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_84
+      rect:
+        serializedVersion: 2
+        x: 857
+        y: 58
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deea77d103a5e2cf0800000000000000
+      internalID: -275183364523708691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_85
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 56
+        width: 18
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb3a67580f5423110800000000000000
+      internalID: 1239129746813920191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_86
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 39
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3597f0d33d330c8e0800000000000000
+      internalID: -1675282079026284205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_87
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 47
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb3b277e982e96ae0800000000000000
+      internalID: -1555463114358344772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_88
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 39
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93147e699e8274150800000000000000
+      internalID: 5856694824142848313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_89
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 40
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df4b1254ab3c06a60800000000000000
+      internalID: 7665341770575754493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_90
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 40
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5540a100238b3dfc0800000000000000
+      internalID: -3471228362882939819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_91
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 25
+        width: 29
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05a190bd7860ed830800000000000000
+      internalID: 4097719891518888528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_92
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 37
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d7abe921db976f80800000000000000
+      internalID: -8113344881030879272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_93
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 45
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbbde555091202f40800000000000000
+      internalID: 5701594032042335167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_94
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 22
+        width: 39
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c20423a74324a7a0800000000000000
+      internalID: -6366925182608342335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_95
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 40
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba9a4f3e4371a0f80800000000000000
+      internalID: -8139667860588549717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_96
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 46
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13f1b3261f12a45f0800000000000000
+      internalID: -771767065521742031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_97
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 43
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c20033aa9ee0f7620800000000000000
+      internalID: 2773952292229152812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_98
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 46
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1486a14140b2b9bc0800000000000000
+      internalID: -3775376566102890431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_99
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 22
+        width: 27
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ad19971c42c19660800000000000000
+      internalID: 7390902095560908193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_100
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 39
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddffd1a18c5d83b20800000000000000
+      internalID: 3114474197735047133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_101
+      rect:
+        serializedVersion: 2
+        x: 749
+        y: 43
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d3bd4d79aea7d000800000000000000
+      internalID: 60709162967741399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_102
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 39
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2922dd4c1ef77c7f0800000000000000
+      internalID: -592364218328735086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_103
+      rect:
+        serializedVersion: 2
+        x: 779
+        y: 34
+        width: 18
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80fedb1b9fed29080800000000000000
+      internalID: -9182031526244782328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_104
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 30
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52ceff628e1033fa0800000000000000
+      internalID: -5822307796661572571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_105
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 42
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a88124a404149420800000000000000
+      internalID: 2635753692084668583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_106
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 40
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6f85559c945c05f0800000000000000
+      internalID: -789162803199635601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_107
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 47
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 297060f3b6e942ec0800000000000000
+      internalID: -3592572419278764142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_108
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 44
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59b288068f7ce0360800000000000000
+      internalID: 7137862329014168469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_109
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 43
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3767f313dbf5fc80800000000000000
+      internalID: -8289442655113877701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_110
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 39
+        width: 16
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e6948eb41e89d750800000000000000
+      internalID: 6330246970992793320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_111
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 18
+        width: 32
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be1cee9fec80e0710800000000000000
+      internalID: 1661274997595750891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_112
+      rect:
+        serializedVersion: 2
+        x: 1109
+        y: 44
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cacefc12fead1add0800000000000000
+      internalID: -2476457599477748564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_113
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 40
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8c79a6daada8dfc0800000000000000
+      internalID: -3469832563631489905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_114
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 35
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73dcb5a4b07ecf3b0800000000000000
+      internalID: -5477249011111178953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_115
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 30
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d18b5db7f4034b2f0800000000000000
+      internalID: -958087702784919523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_116
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 26
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ef92502d24ab7790800000000000000
+      internalID: -7531245438124253215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_117
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 26
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 732be485be99803d0800000000000000
+      internalID: -3240170695815155145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_118
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 23
+        width: 18
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c25e7e099136a1a90800000000000000
+      internalID: -7342447281017723604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_119
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 21
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfe85c79a512eb530800000000000000
+      internalID: 3872569402562285308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_120
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 30
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb070c4d0dabb5840800000000000000
+      internalID: 5213966399696826556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_121
+      rect:
+        serializedVersion: 2
+        x: 515
+        y: 34
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2408d6f05afae69e0800000000000000
+      internalID: -1626169291970871230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_122
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 35
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e50e1a3356f4d1330800000000000000
+      internalID: 3683187366335471710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_123
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 22
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1657b91cb6230bb0800000000000000
+      internalID: -4971086974359742946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_124
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 31
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6aaaf693f23a2510800000000000000
+      internalID: 1525087445609785963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_125
+      rect:
+        serializedVersion: 2
+        x: 749
+        y: 33
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0de53897743fa9de0800000000000000
+      internalID: -1325479652000309552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_126
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 38
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e01f4054aee5dfb0800000000000000
+      internalID: -4623527052936539931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_127
+      rect:
+        serializedVersion: 2
+        x: 831
+        y: 34
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16ea2b75ee4259dc0800000000000000
+      internalID: -3632956918312292767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_128
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 31
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d342b7d82572c3540800000000000000
+      internalID: 4988905722734126141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_129
+      rect:
+        serializedVersion: 2
+        x: 894
+        y: 34
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 697171e75679e48a0800000000000000
+      internalID: -6318946764991293546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_130
+      rect:
+        serializedVersion: 2
+        x: 907
+        y: 10
+        width: 47
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d5889177f27a6410800000000000000
+      internalID: 1471114635378197977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_131
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 10
+        width: 25
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2feb93d4087a72d10800000000000000
+      internalID: 2100831920684908274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_132
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 39
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc0d321c69ee34920800000000000000
+      internalID: 2973482510247514316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_133
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 36
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e6a04d1081016d60800000000000000
+      internalID: 7881582472633296617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_134
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 18
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdc04a7e73fc666c0800000000000000
+      internalID: -4150402167558894372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_135
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 6
+        width: 40
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04baf4a56a68548f0800000000000000
+      internalID: -556890929872524480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_136
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 12
+        width: 26
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0151d18d392a7dd30800000000000000
+      internalID: 4456209112176071952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_137
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 24
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 488dcf944a6d14110800000000000000
+      internalID: 1243510973235255428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_138
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 22
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7f9af54dca3c6000800000000000000
+      internalID: 30463950801510270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_139
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 25
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27d29f6e89879eb20800000000000000
+      internalID: 3164192811309935986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_140
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 27
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 242282f5f85cf5bf0800000000000000
+      internalID: -333330627834666430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_141
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 15
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3fbcedf106503370800000000000000
+      internalID: 8300228679798931262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_142
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 24
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf7ba9f47bda79f90800000000000000
+      internalID: -6946892897369540612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_143
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 22
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24304f79b27f67d00800000000000000
+      internalID: 970234536349926210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_144
+      rect:
+        serializedVersion: 2
+        x: 837
+        y: 27
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26294b26274f58ae0800000000000000
+      internalID: -1547562124812447134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_145
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 21
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3a098fa3a9395f40800000000000000
+      internalID: 5717664577111001663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_146
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 31
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75624a75f63a4dce0800000000000000
+      internalID: -1381299487088826793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_147
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 22
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6343456a520a0daf0800000000000000
+      internalID: -373622685506980810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_148
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 23
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7332cbfb08e46a340800000000000000
+      internalID: 4874669961554699063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_149
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 15
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a7701985ddbc3420800000000000000
+      internalID: 2611170608793286568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_150
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 16
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95d256e46346a3770800000000000000
+      internalID: 8591289423568907609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_151
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 14
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 219d7714a48c02760800000000000000
+      internalID: 7431159606412826898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_152
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 14
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f6eb34ce96227240800000000000000
+      internalID: 4787931817187206902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_153
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 19
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e082b7063c98d8c10800000000000000
+      internalID: 2057452077008496654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_154
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5507451d89f52cc40800000000000000
+      internalID: 5531088402316030037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_155
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 13
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04ab2cc2e6d8cbe60800000000000000
+      internalID: 7979408144130554432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_156
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 22
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1eb4a592acc7fc80800000000000000
+      internalID: -8288931590484738529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_157
+      rect:
+        serializedVersion: 2
+        x: 833
+        y: 14
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b750375f5877d03b0800000000000000
+      internalID: -5544644148990900869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_158
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 17
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11a00b257318cd550800000000000000
+      internalID: 6186962062710671889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_159
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 14
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b085280b844bed7a0800000000000000
+      internalID: -6350440200253843445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_160
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 21
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6539e440fd06246d0800000000000000
+      internalID: -3007735090163838122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_161
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 12
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb280ac4285ffcda0800000000000000
+      internalID: -5922245044988771649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_162
+      rect:
+        serializedVersion: 2
+        x: 977
+        y: 13
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c75ff231601743360800000000000000
+      internalID: 7148462779449472380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_163
+      rect:
+        serializedVersion: 2
+        x: 1037
+        y: 17
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b731d9319f9ca4370800000000000000
+      internalID: 8307674534251402107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_164
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 11
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c0c189d9f62067a0800000000000000
+      internalID: -6386061417073491772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_165
+      rect:
+        serializedVersion: 2
+        x: 1058
+        y: 16
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd261346842b62500800000000000000
+      internalID: 371180043292992223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_166
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 16
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9f03d5b6e4cc04e0800000000000000
+      internalID: -2014018438169423972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost N Goblins_Logo_167
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 14
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05d16dc933561abe0800000000000000
+      internalID: -1467780731197055664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Ghost N Goblins_Logo_0: -1076789366115328902
+      Ghost N Goblins_Logo_1: -3036974454334839284
+      Ghost N Goblins_Logo_10: -7504711925096034825
+      Ghost N Goblins_Logo_100: 3114474197735047133
+      Ghost N Goblins_Logo_101: 60709162967741399
+      Ghost N Goblins_Logo_102: -592364218328735086
+      Ghost N Goblins_Logo_103: -9182031526244782328
+      Ghost N Goblins_Logo_104: -5822307796661572571
+      Ghost N Goblins_Logo_105: 2635753692084668583
+      Ghost N Goblins_Logo_106: -789162803199635601
+      Ghost N Goblins_Logo_107: -3592572419278764142
+      Ghost N Goblins_Logo_108: 7137862329014168469
+      Ghost N Goblins_Logo_109: -8289442655113877701
+      Ghost N Goblins_Logo_11: -2206666376144979685
+      Ghost N Goblins_Logo_110: 6330246970992793320
+      Ghost N Goblins_Logo_111: 1661274997595750891
+      Ghost N Goblins_Logo_112: -2476457599477748564
+      Ghost N Goblins_Logo_113: -3469832563631489905
+      Ghost N Goblins_Logo_114: -5477249011111178953
+      Ghost N Goblins_Logo_115: -958087702784919523
+      Ghost N Goblins_Logo_116: -7531245438124253215
+      Ghost N Goblins_Logo_117: -3240170695815155145
+      Ghost N Goblins_Logo_118: -7342447281017723604
+      Ghost N Goblins_Logo_119: 3872569402562285308
+      Ghost N Goblins_Logo_12: -8835541742439443892
+      Ghost N Goblins_Logo_120: 5213966399696826556
+      Ghost N Goblins_Logo_121: -1626169291970871230
+      Ghost N Goblins_Logo_122: 3683187366335471710
+      Ghost N Goblins_Logo_123: -4971086974359742946
+      Ghost N Goblins_Logo_124: 1525087445609785963
+      Ghost N Goblins_Logo_125: -1325479652000309552
+      Ghost N Goblins_Logo_126: -4623527052936539931
+      Ghost N Goblins_Logo_127: -3632956918312292767
+      Ghost N Goblins_Logo_128: 4988905722734126141
+      Ghost N Goblins_Logo_129: -6318946764991293546
+      Ghost N Goblins_Logo_13: -262193273132935318
+      Ghost N Goblins_Logo_130: 1471114635378197977
+      Ghost N Goblins_Logo_131: 2100831920684908274
+      Ghost N Goblins_Logo_132: 2973482510247514316
+      Ghost N Goblins_Logo_133: 7881582472633296617
+      Ghost N Goblins_Logo_134: -4150402167558894372
+      Ghost N Goblins_Logo_135: -556890929872524480
+      Ghost N Goblins_Logo_136: 4456209112176071952
+      Ghost N Goblins_Logo_137: 1243510973235255428
+      Ghost N Goblins_Logo_138: 30463950801510270
+      Ghost N Goblins_Logo_139: 3164192811309935986
+      Ghost N Goblins_Logo_14: -1061172144812561442
+      Ghost N Goblins_Logo_140: -333330627834666430
+      Ghost N Goblins_Logo_141: 8300228679798931262
+      Ghost N Goblins_Logo_142: -6946892897369540612
+      Ghost N Goblins_Logo_143: 970234536349926210
+      Ghost N Goblins_Logo_144: -1547562124812447134
+      Ghost N Goblins_Logo_145: 5717664577111001663
+      Ghost N Goblins_Logo_146: -1381299487088826793
+      Ghost N Goblins_Logo_147: -373622685506980810
+      Ghost N Goblins_Logo_148: 4874669961554699063
+      Ghost N Goblins_Logo_149: 2611170608793286568
+      Ghost N Goblins_Logo_15: -5529439930839685441
+      Ghost N Goblins_Logo_150: 8591289423568907609
+      Ghost N Goblins_Logo_151: 7431159606412826898
+      Ghost N Goblins_Logo_152: 4787931817187206902
+      Ghost N Goblins_Logo_153: 2057452077008496654
+      Ghost N Goblins_Logo_154: 5531088402316030037
+      Ghost N Goblins_Logo_155: 7979408144130554432
+      Ghost N Goblins_Logo_156: -8288931590484738529
+      Ghost N Goblins_Logo_157: -5544644148990900869
+      Ghost N Goblins_Logo_158: 6186962062710671889
+      Ghost N Goblins_Logo_159: -6350440200253843445
+      Ghost N Goblins_Logo_16: 2519212075507979279
+      Ghost N Goblins_Logo_160: -3007735090163838122
+      Ghost N Goblins_Logo_161: -5922245044988771649
+      Ghost N Goblins_Logo_162: 7148462779449472380
+      Ghost N Goblins_Logo_163: 8307674534251402107
+      Ghost N Goblins_Logo_164: -6386061417073491772
+      Ghost N Goblins_Logo_165: 371180043292992223
+      Ghost N Goblins_Logo_166: -2014018438169423972
+      Ghost N Goblins_Logo_167: -1467780731197055664
+      Ghost N Goblins_Logo_17: -8417937351931414637
+      Ghost N Goblins_Logo_18: 4935409122458553931
+      Ghost N Goblins_Logo_19: -8709839393422111314
+      Ghost N Goblins_Logo_2: -1629081175629404403
+      Ghost N Goblins_Logo_20: -2809693811900867339
+      Ghost N Goblins_Logo_21: -6063891947801142488
+      Ghost N Goblins_Logo_22: 7645330618792204764
+      Ghost N Goblins_Logo_23: 2850984735764333949
+      Ghost N Goblins_Logo_24: 2837936947505323451
+      Ghost N Goblins_Logo_25: 1211834077277011262
+      Ghost N Goblins_Logo_26: -4635005137245006598
+      Ghost N Goblins_Logo_27: 4954102375184171091
+      Ghost N Goblins_Logo_28: 729655353538235272
+      Ghost N Goblins_Logo_29: -4372830532229137183
+      Ghost N Goblins_Logo_3: 3862298374018899039
+      Ghost N Goblins_Logo_30: -3131095216166959995
+      Ghost N Goblins_Logo_31: -905487759208843629
+      Ghost N Goblins_Logo_32: 2066785443717735569
+      Ghost N Goblins_Logo_33: 489880321007286933
+      Ghost N Goblins_Logo_34: -7915234738935699331
+      Ghost N Goblins_Logo_35: 5715414652886682727
+      Ghost N Goblins_Logo_36: 5310337684498897374
+      Ghost N Goblins_Logo_37: -8755798833530458816
+      Ghost N Goblins_Logo_38: -3784455525508853806
+      Ghost N Goblins_Logo_39: -2811962182278867552
+      Ghost N Goblins_Logo_4: 4118033202918506829
+      Ghost N Goblins_Logo_40: 1782644045740724102
+      Ghost N Goblins_Logo_41: -4835327382005136727
+      Ghost N Goblins_Logo_42: 2854133282124707005
+      Ghost N Goblins_Logo_43: 9113717392917507333
+      Ghost N Goblins_Logo_44: 105458769152450779
+      Ghost N Goblins_Logo_45: -8337078330533287019
+      Ghost N Goblins_Logo_46: 5905316409872010490
+      Ghost N Goblins_Logo_47: -2684869295067986217
+      Ghost N Goblins_Logo_48: -7714145615009136322
+      Ghost N Goblins_Logo_49: 5217865002837028471
+      Ghost N Goblins_Logo_5: 6918063298862315248
+      Ghost N Goblins_Logo_50: -1426950727613350016
+      Ghost N Goblins_Logo_51: 7607823174627963097
+      Ghost N Goblins_Logo_52: -2714596282571466742
+      Ghost N Goblins_Logo_53: -8308573538627246818
+      Ghost N Goblins_Logo_54: -7057913787323568068
+      Ghost N Goblins_Logo_55: -1553270610811719691
+      Ghost N Goblins_Logo_56: 3994912982860200913
+      Ghost N Goblins_Logo_57: -2295631161933804872
+      Ghost N Goblins_Logo_58: -8880936928447922486
+      Ghost N Goblins_Logo_59: -7408351130469389365
+      Ghost N Goblins_Logo_6: -4223677983474894872
+      Ghost N Goblins_Logo_60: -7158016091755306255
+      Ghost N Goblins_Logo_61: -4493314390255832606
+      Ghost N Goblins_Logo_62: -1524738558028956737
+      Ghost N Goblins_Logo_63: -1408709868138199215
+      Ghost N Goblins_Logo_64: -6642919848903768484
+      Ghost N Goblins_Logo_65: 1803027419728028438
+      Ghost N Goblins_Logo_66: 2062778563234915632
+      Ghost N Goblins_Logo_67: -9120420581854290124
+      Ghost N Goblins_Logo_68: 247057384605637386
+      Ghost N Goblins_Logo_69: -808198059356843089
+      Ghost N Goblins_Logo_7: -6116180059396333996
+      Ghost N Goblins_Logo_70: -5480305527786482730
+      Ghost N Goblins_Logo_71: -4461096934767566176
+      Ghost N Goblins_Logo_72: 6193438627429565481
+      Ghost N Goblins_Logo_73: -8676621923339735717
+      Ghost N Goblins_Logo_74: 1434198882528255880
+      Ghost N Goblins_Logo_75: 3260575850360750187
+      Ghost N Goblins_Logo_76: 2661646388282896612
+      Ghost N Goblins_Logo_77: -2708945272120624666
+      Ghost N Goblins_Logo_78: 3776702923476186490
+      Ghost N Goblins_Logo_79: -8399102596497309669
+      Ghost N Goblins_Logo_8: -4860855671080738212
+      Ghost N Goblins_Logo_80: -3966440368729956524
+      Ghost N Goblins_Logo_81: 7351785993839761905
+      Ghost N Goblins_Logo_82: 8400352483020902893
+      Ghost N Goblins_Logo_83: 148217570205175009
+      Ghost N Goblins_Logo_84: -275183364523708691
+      Ghost N Goblins_Logo_85: 1239129746813920191
+      Ghost N Goblins_Logo_86: -1675282079026284205
+      Ghost N Goblins_Logo_87: -1555463114358344772
+      Ghost N Goblins_Logo_88: 5856694824142848313
+      Ghost N Goblins_Logo_89: 7665341770575754493
+      Ghost N Goblins_Logo_9: 4958760783256645073
+      Ghost N Goblins_Logo_90: -3471228362882939819
+      Ghost N Goblins_Logo_91: 4097719891518888528
+      Ghost N Goblins_Logo_92: -8113344881030879272
+      Ghost N Goblins_Logo_93: 5701594032042335167
+      Ghost N Goblins_Logo_94: -6366925182608342335
+      Ghost N Goblins_Logo_95: -8139667860588549717
+      Ghost N Goblins_Logo_96: -771767065521742031
+      Ghost N Goblins_Logo_97: 2773952292229152812
+      Ghost N Goblins_Logo_98: -3775376566102890431
+      Ghost N Goblins_Logo_99: 7390902095560908193
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
