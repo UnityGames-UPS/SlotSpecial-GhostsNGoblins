@@ -8848,8 +8848,8 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1103718699}
   - {fileID: 1340961501}
+  - {fileID: 1103718699}
   - {fileID: 2077860159}
   - {fileID: 2103801737}
   - {fileID: 57238686}
@@ -30948,6 +30948,16 @@ MonoBehaviour:
   ruleSymbol7Text: {fileID: 516646042}
   ruleSymbol8Text: {fileID: 868088779}
   ruleSymbol9Text: {fileID: 1474419506}
+  gngSymbolPayoutTexts:
+  - {fileID: 2037582173}
+  - {fileID: 1762845905}
+  - {fileID: 1956505387}
+  - {fileID: 1230780014}
+  - {fileID: 1517510780}
+  - {fileID: 1572918420}
+  - {fileID: 1523826190}
+  - {fileID: 798902897}
+  - {fileID: 1684900641}
   freeSpinCountContainer: {fileID: 995389093}
   remainingFreeSpinsText: {fileID: 434577407}
   pingText: {fileID: 758464196}
@@ -41771,9 +41781,14 @@ MonoBehaviour:
   popupManager: {fileID: 1363796882}
   slotView: {fileID: 1483144622}
   wheelController: {fileID: 2009160870}
+  ultraWheelControllers:
+  - {fileID: 730000000000000002}
+  - {fileID: 1523828295}
+  - {fileID: 682912693}
   normalSpinDuration: 2.5
   turboSpinDuration: 1.5
   quickSpinCycleDuration: 0.5
+  winSettlementDelay: 2
   bigWinMultiplierThreshold: 5
 --- !u!4 &1206269884
 Transform:
@@ -50652,6 +50667,7 @@ MonoBehaviour:
   winSymbolLoopCount: 3
   winLineBoxToAnimationDelay: 0.05
   phase1TotalWinText: {fileID: 2103801738}
+  winCountUpDuration: 1
   winBoxColumns:
   - rows:
     - {fileID: 219372942}

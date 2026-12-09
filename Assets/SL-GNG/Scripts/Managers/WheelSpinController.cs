@@ -1,5 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Text;
 using UnityEngine;
 using DG.Tweening;
 using System;
@@ -90,6 +92,49 @@ public class WheelSpinController : MonoBehaviour
 
         // Re-align and re-format texts based on the new data
         SetupSegmentTexts();
+    }
+
+    internal void ApplyUltraWheelPrizes(IReadOnlyList<double> prizes)
+    {
+        if (prizes == null || prizes.Count == 0 || prizes.Count > segments.Count)
+        {
+            throw new InvalidOperationException($"Invalid Ultra Wheel prize count for {name}.");
+        }
+
+        var labels = new string[prizes.Count];
+        for (int i = 0; i < prizes.Count; i++)
+        {
+            double prize = prizes[i];
+            if (prize < 0 || double.IsNaN(prize) || double.IsInfinity(prize))
+            {
+                throw new InvalidOperationException($"Invalid Ultra Wheel prize at index {i} for {name}.");
+            }
+
+            string digits = prize.ToString("0.################", CultureInfo.InvariantCulture);
+            var label = new StringBuilder();
+            foreach (char digit in digits)
+            {
+                if (label.Length != 0) label.Append('\n');
+                int spriteIndex = digit == '.' ? 10 : digit - '0';
+                label.Append("<sprite index=").Append(spriteIndex).Append('>');
+            }
+
+            labels[i] = label.ToString();
+        }
+
+        for (int visualIndex = 0; visualIndex < segments.Count; visualIndex++)
+        {
+            var segment = segments[visualIndex];
+            if (segment?.valueText == null || segment.valueText.spriteAsset == null)
+            {
+                throw new InvalidOperationException($"Ultra Wheel wedge {visualIndex} has no sprite label on {name}.");
+            }
+
+            int prizeIndex = visualIndex % prizes.Count;
+            segment.serverIndex = prizeIndex;
+            segment.assignedValue = prizes[prizeIndex];
+            segment.valueText.text = labels[prizeIndex];
+        }
     }
 
     [ContextMenu("Setup Segment Texts")]

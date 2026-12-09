@@ -76,6 +76,8 @@ public class SlotView : MonoBehaviour
 
     [Header("Phase 1 Total Win Presentation")]
     [SerializeField] private TMPro.TMP_Text phase1TotalWinText;
+    [SerializeField, Min(0f), Tooltip("Seconds for the combined GNG win amount to count up from zero.")]
+    private float winCountUpDuration = 3f;
 
     [Header("Win Box Overlays — Col 0..4  (each has 3 rows: 0=top .. 2=bottom)")]
     [SerializeField] private ColumnOverlays[] winBoxColumns = new ColumnOverlays[5];
@@ -884,6 +886,29 @@ public class SlotView : MonoBehaviour
 
     #region Win Line Animation
 
+    internal void ShowGngWin(List<WinLine> winLines, double totalWinAmount)
+    {
+        KillWinTweens();
+        if (phase1TotalWinText != null)
+        {
+            phase1TotalWinText.gameObject.SetActive(true);
+            if (winCountUpDuration > 0f)
+            {
+                phase1TotalWinText.text = "0";
+                var countUp = DOVirtual.Float(0f, 1f, winCountUpDuration, progress =>
+                    phase1TotalWinText.text = (totalWinAmount * progress).ToString("0.###"));
+                winTweens.Add(countUp.SetEase(Ease.Linear));
+            }
+            else
+            {
+                phase1TotalWinText.text = totalWinAmount.ToString("0.###");
+            }
+        }
+
+        AudioManager.Instance?.PlayWinLinePhase1Start();
+        winAnimationCoroutine = StartCoroutine(AnimateWinPositions(GetWinningPositions(winLines), loopUntilNextSpin: true));
+    }
+
     internal void ShowWinLineAnimation(List<WinLine> winLines, System.Action onComplete)
     {
         if (winLines == null || winLines.Count == 0)
@@ -896,24 +921,25 @@ public class SlotView : MonoBehaviour
         winAnimationCoroutine = StartCoroutine(PlayTwoPhaseWinLines(winLines, onComplete));
     }
 
-    private IEnumerator PlayTwoPhaseWinLines(List<WinLine> winLines, System.Action onComplete)
+    private static HashSet<int> GetWinningPositions(List<WinLine> winLines)
     {
-        int rowLimit = (gameManager != null && gameManager.gameConfig != null) ? gameManager.gameConfig.rowCount : 3;
-
-        // ==========================================
-        // PHASE 1: Show all winning icons at once
-        // ==========================================
-        HashSet<int> allWinPositions = new HashSet<int>();
+        var positions = new HashSet<int>();
         foreach (var winLine in winLines)
         {
             if (winLine.positions != null)
             {
-                foreach (int flatIndex in winLine.positions)
-                {
-                    allWinPositions.Add(flatIndex);
-                }
+                positions.UnionWith(winLine.positions);
             }
         }
+        return positions;
+    }
+
+    private IEnumerator PlayTwoPhaseWinLines(List<WinLine> winLines, System.Action onComplete)
+    {
+        // ==========================================
+        // PHASE 1: Show all winning icons at once
+        // ==========================================
+        var allWinPositions = GetWinningPositions(winLines);
 
         Debug.Log($"[PlayTwoPhaseWinLines] Phase 1: Showing all {allWinPositions.Count} winning icons at once for {winLines.Count} win lines");
 
@@ -983,7 +1009,7 @@ public class SlotView : MonoBehaviour
         }
     }
 
-    private IEnumerator AnimateWinPositions(IEnumerable<int> flatPositions)
+    private IEnumerator AnimateWinPositions(IEnumerable<int> flatPositions, bool loopUntilNextSpin = false)
     {
         if (flatPositions == null) yield break;
 
@@ -1043,6 +1069,8 @@ public class SlotView : MonoBehaviour
 
             activeAnims.Add(imageAnim);
 
+            if (loopUntilNextSpin) continue;
+
             imageAnim.onLoopComplete = (currentLoop) =>
             {
                 if (currentLoop >= loopCountTarget)
@@ -1066,7 +1094,7 @@ public class SlotView : MonoBehaviour
             };
         }
 
-        if (winLineBoxToAnimationDelay > 0)
+        if (!loopUntilNextSpin && winLineBoxToAnimationDelay > 0)
         {
             yield return new WaitForSeconds(winLineBoxToAnimationDelay);
         }
@@ -1075,6 +1103,8 @@ public class SlotView : MonoBehaviour
         {
             imageAnim.StartAnimation();
         }
+
+        if (loopUntilNextSpin) yield break;
 
         if (activeAnims.Count > 0)
         {

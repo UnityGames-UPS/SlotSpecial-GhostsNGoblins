@@ -4,6 +4,7 @@ using TMPro;
 using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using UnityEngine.EventSystems;
 
 public class UIManager : MonoBehaviour
@@ -174,6 +175,8 @@ public class UIManager : MonoBehaviour
     [SerializeField] private TMP_Text ruleSymbol7Text;
     [SerializeField] private TMP_Text ruleSymbol8Text;
     [SerializeField] private TMP_Text ruleSymbol9Text;
+    [SerializeField, Tooltip("GNG paytable value labels in symbol ID order, starting at 0.")]
+    private TMP_Text[] gngSymbolPayoutTexts;
 
     [Header("Free Spin Count Display - Game Screen")]
     [SerializeField] private GameObject freeSpinCountContainer;
@@ -571,6 +574,11 @@ public class UIManager : MonoBehaviour
     internal void OnGameInitialized()
     {
         currentWinDisplayValue = 0;
+        if (gameManager.gameConfig.gngFeatures != null)
+        {
+            UpdateGngPaytablePayouts();
+        }
+
         UpdateBetDisplay();
         UpdateBalanceDisplay();
         UpdateWinDisplay(0);
@@ -611,6 +619,13 @@ public class UIManager : MonoBehaviour
         {
             SetSpinStopButtonStates(isSpinningState: true, isInteractable: true);
         }
+    }
+
+    internal void OnGngWinPresentationStarted(double winAmount)
+    {
+        UpdateWinDisplay(winAmount);
+        SetBetControlsEnabled(false);
+        SetSpinStopButtonStates(isSpinningState: false, isInteractable: gameManager.isAutoPlaying);
     }
 
     internal void OnSpinStopping(SpinResult result = null)
@@ -777,8 +792,11 @@ public class UIManager : MonoBehaviour
 
         double totalPay = gameManager.GetTotalPay();
 
-        if (betAmountText) betAmountText.text = FormatAmount(totalPay);
-        if (betAmountTextPortrait) betAmountTextPortrait.text = "TOTAL PAY : " + FormatAmount(totalPay);
+        string displayedPay = gameManager.gameConfig.gngFeatures != null
+            ? totalPay.ToString("0.00#", CultureInfo.InvariantCulture)
+            : FormatAmount(totalPay);
+        if (betAmountText) betAmountText.text = displayedPay;
+        if (betAmountTextPortrait) betAmountTextPortrait.text = "TOTAL PAY : " + displayedPay;
 
         UpdateBetButtonStates();
         UpdateGameRulesDynamicTexts();
@@ -1368,6 +1386,21 @@ public class UIManager : MonoBehaviour
 
     #region Dynamic Game Rules Updates
 
+    private void UpdateGngPaytablePayouts()
+    {
+        if (gngSymbolPayoutTexts == null) return;
+
+        for (int symbolId = 0; symbolId < gngSymbolPayoutTexts.Length; symbolId++)
+        {
+            var label = gngSymbolPayoutTexts[symbolId];
+            var symbol = gameManager.gameConfig.symbols.Find(entry => entry.id == symbolId);
+            if (label == null || symbol?.multipliers == null) continue;
+
+            label.text = string.Join("\n", symbol.multipliers.ConvertAll(amount =>
+                amount.ToString("0.###", CultureInfo.InvariantCulture)));
+        }
+    }
+
     private void UpdateGameRulesDynamicTexts()
     {
         if (gameManager.gameConfig == null) return;
@@ -1376,6 +1409,8 @@ public class UIManager : MonoBehaviour
         {
             totalLineCountText.text = gameManager.gameConfig.paylineCount.ToString();
         }
+
+        if (gameManager.gameConfig.gngFeatures != null) return;
 
         TMP_Text[] symbolTexts = {
             ruleSymbol0Text, ruleSymbol1Text, ruleSymbol2Text, ruleSymbol3Text,

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 #region Server Communication Models
 
@@ -44,6 +45,7 @@ public class ServerGameData
 {
     public List<List<int>> lines;
     public List<double> bets;
+    public List<double> totalBets;
     public double creditDivisor = 25;
     public int totalLines;
 }
@@ -57,6 +59,72 @@ public class ServerFeatures
     public int betMultiplier;
     public int maxWinMultiplier;
     public int minWinMultiplier;
+
+    public WildFeature wild;
+    public TempleRichesFeature templeRiches;
+    public MixedSevensFeature mixedSevens;
+    public ScatterWheelFeature scatterWheel;
+    public UltraWheelFeature ultraWheel;
+
+    internal bool HasGngFeatures => wild != null || templeRiches != null || mixedSevens != null ||
+                                    scatterWheel != null || ultraWheel != null;
+}
+
+[Serializable]
+public class WildFeature
+{
+    public int symbolId;
+    public List<int> multipliers;
+    public int maxCombinedMultiplier;
+}
+
+[Serializable]
+public class TempleRichesFeature
+{
+    public int symbolId;
+    public int multiplier;
+    public List<int> substitutesFor;
+}
+
+[Serializable]
+public class MixedSevensFeature
+{
+    public List<int> symbolIds;
+    public int minMatch;
+    public List<double> payout;
+}
+
+[Serializable]
+public class ScatterWheelFeature
+{
+    public bool enabled;
+    public int symbolId;
+    public int minTrigger;
+    public List<ScatterWheelConfig> wheels;
+}
+
+[Serializable]
+public class ScatterWheelConfig
+{
+    public int reelIndex;
+    public List<double> segments;
+}
+
+[Serializable]
+public class UltraWheelFeature
+{
+    public bool enabled;
+    public int symbolId;
+    public List<int> triggerReels;
+    public List<int> bonusStops;
+    public List<UltraWheelConfig> wheels;
+    public JToken activeState;
+}
+
+[Serializable]
+public class UltraWheelConfig
+{
+    public List<double> segments;
 }
 
 [Serializable]
@@ -120,6 +188,7 @@ public class ServerSymbolInfo
 {
     public int id;
     public string name;
+    public string group;
     public List<double> multiplier; // Keep for fallback compatibility
     public List<double> payout;
     public string description;
@@ -163,6 +232,8 @@ public class ServerPayload
     public bool isRoundOver;                 // True when free spin round is over
     public double totalRoundWin;             // Total round win (at payload level when isRoundOver)
 
+    public List<ServerLineWin> lineWins;
+
     // CNY fields
     public double winAmount;
     public double grandTotalWin;
@@ -171,6 +242,15 @@ public class ServerPayload
     public ServerUSpinResult uSpin;
     public ServerMoneyBagResult moneyBag;
     public ServerFreeGamesResult freeGames;
+}
+
+[Serializable]
+public class ServerLineWin
+{
+    public int lineIndex;
+    public int symbolId;
+    public List<ServerPosition> matchedPositions;
+    public double winInCash;
 }
 
 [Serializable]
@@ -281,7 +361,9 @@ public class GameConfig
     public int paylineCount = 243;
     public List<List<int>> paylines;
     public List<double> availableBets;
+    public List<double> totalBets;
     public List<SymbolInfo> symbols;
+    public ServerFeatures gngFeatures;
 
     // Wild configuration
     public int wildSymbolId = 10;      // Base wild (10)
@@ -306,6 +388,7 @@ public class SymbolInfo
     public int id;
     public string name;
     public List<double> multipliers;
+    public string group;
     public bool isWild;
     public bool isScatter;
     public int wildMultiplier = 1;
@@ -330,6 +413,7 @@ public class SpinResult
     public double winAmount;
     public double grandTotalWin;
     public List<WinLine> winLines;
+    public bool usesGngPaylines;
     public PlayerData playerData;
     public FreeSpinData freeSpinData;
     public ScatterData scatterData;
@@ -472,29 +556,53 @@ public static class InitDataConverter
 {
     internal static GameConfig ConvertToGameConfig(InitData serverData)
     {
+        var gameData = serverData?.gameData;
+        var serverSymbols = serverData?.uiData?.paylines?.symbols;
+        if (gameData?.bets == null || gameData.bets.Count == 0 || serverSymbols == null)
+        {
+            throw new JsonSerializationException("Init must contain bet options and symbol data.");
+        }
+
+        var features = serverData.features;
+        bool hasGngFeatures = features?.HasGngFeatures == true;
+        if (hasGngFeatures &&
+            (gameData.lines == null || gameData.lines.Count != gameData.totalLines ||
+             gameData.lines.Any(line => line == null || line.Count != 5 || line.Any(row => row < 0 || row > 2))))
+        {
+            throw new JsonSerializationException("Invalid paylines for the GNG 5x3 reel grid.");
+        }
+
         var config = new GameConfig
         {
             reelCount = 5,
-            rowCount = (serverData.gameData.totalLines == 243) ? 3 : (serverData.gameData.totalLines == 1024 ? 4 : 3),
-            symbolCount = serverData.uiData.paylines.symbols.Count,
-            paylineCount = serverData.gameData.totalLines,
-            paylines = serverData.gameData.lines,
-            availableBets = serverData.gameData.bets,
-            creditDivisor = (serverData.gameData != null && serverData.gameData.creditDivisor > 0) ? serverData.gameData.creditDivisor : 25,
+            rowCount = hasGngFeatures ? 3 : (gameData.totalLines == 1024 ? 4 : 3),
+            symbolCount = serverSymbols.Count,
+            paylineCount = gameData.totalLines,
+            paylines = gameData.lines,
+            availableBets = gameData.bets,
+            totalBets = gameData.totalBets?.Count == gameData.bets.Count &&
+                        gameData.totalBets.All(bet => bet > 0 && !double.IsInfinity(bet))
+                        ? gameData.totalBets : null,
+            creditDivisor = gameData.creditDivisor > 0 ? gameData.creditDivisor : 25,
+            gngFeatures = hasGngFeatures ? features : null,
             symbols = new List<SymbolInfo>()
         };
 
-        foreach (var serverSymbol in serverData.uiData.paylines.symbols)
+        foreach (var serverSymbol in serverSymbols)
         {
             var symbolInfo = new SymbolInfo
             {
                 id = serverSymbol.id,
                 name = serverSymbol.name,
                 multipliers = new List<double>(),
-                isWild = serverSymbol.name.ToLower().Contains("wild"),
-                isScatter = serverSymbol.name.ToLower().Contains("scatter") || 
-                            serverSymbol.name.ToLower().Contains("uspin") || 
-                            serverSymbol.name.ToLower().Contains("moneybag"),
+                group = serverSymbol.group,
+                isWild = features?.wild != null ? serverSymbol.id == features.wild.symbolId :
+                    serverSymbol.name.ToLower().Contains("wild"),
+                isScatter = hasGngFeatures
+                    ? serverSymbol.id == features.scatterWheel?.symbolId || serverSymbol.id == features.ultraWheel?.symbolId
+                    : serverSymbol.name.ToLower().Contains("scatter") ||
+                      serverSymbol.name.ToLower().Contains("uspin") ||
+                      serverSymbol.name.ToLower().Contains("moneybag"),
                 minMatch = serverSymbol.minMatch
             };
 
@@ -512,13 +620,18 @@ public static class InitDataConverter
             {
                 config.wildSymbolId = symbolInfo.id;
             }
-            if (symbolInfo.isScatter && symbolInfo.name.ToLower().Contains("uspin"))
+            if (!hasGngFeatures && symbolInfo.isScatter && symbolInfo.name.ToLower().Contains("uspin"))
             {
                 config.scatterSymbolId = symbolInfo.id;
             }
         }
 
-        if (serverData.features != null)
+        if (features?.scatterWheel != null)
+        {
+            config.scatterSymbolId = features.scatterWheel.symbolId;
+        }
+
+        if (features != null)
         {
             config.betMultiplier = serverData.features.betMultiplier > 0 ? serverData.features.betMultiplier : 1;
             config.maxWinMultiplier = serverData.features.maxWinMultiplier;
@@ -540,6 +653,11 @@ public static class InitDataConverter
 
     internal static PlayerData ConvertToPlayerData(ServerPlayer serverPlayer, int defaultBetIndex = 0)
     {
+        if (serverPlayer == null)
+        {
+            throw new JsonSerializationException("Init must contain player data.");
+        }
+
         return new PlayerData
         {
             balance = serverPlayer.balance,
@@ -585,7 +703,10 @@ public static class InitDataConverter
             resultMatrix = ConvertReelsToMatrix(serverResponse.payload.reels, serverResponse.matrix, serverResponse.payload.waysWins, gameConfig),
             winAmount = winAmountVal,
             grandTotalWin = grandTotalWinVal,
-            winLines = ConvertWinningLines(serverResponse.payload.waysWins, gameConfig),
+            winLines = serverResponse.payload.lineWins != null
+                ? ConvertPaylineWins(serverResponse.payload.lineWins, gameConfig)
+                : ConvertWinningLines(serverResponse.payload.waysWins, gameConfig),
+            usesGngPaylines = serverResponse.payload.lineWins != null,
 
             playerData = new PlayerData
             {
@@ -705,6 +826,40 @@ public static class InitDataConverter
             matrix.Add(column);
         }
         return matrix;
+    }
+
+    private static List<WinLine> ConvertPaylineWins(List<ServerLineWin> serverLineWins, GameConfig gameConfig)
+    {
+        int reelCount = gameConfig?.reelCount ?? 5;
+        int rowCount = gameConfig?.rowCount ?? 3;
+        var winLines = new List<WinLine>(serverLineWins.Count);
+
+        foreach (var lineWin in serverLineWins)
+        {
+            if (lineWin == null) continue;
+
+            var flatPositions = new List<int>();
+            if (lineWin.matchedPositions != null)
+            {
+                foreach (var position in lineWin.matchedPositions)
+                {
+                    if (position == null || position.row < 0 || position.row >= rowCount ||
+                        position.col < 0 || position.col >= reelCount) continue;
+
+                    flatPositions.Add(position.row * reelCount + position.col);
+                }
+            }
+
+            winLines.Add(new WinLine
+            {
+                lineId = lineWin.lineIndex,
+                symbolId = lineWin.symbolId,
+                positions = flatPositions,
+                winAmount = lineWin.winInCash
+            });
+        }
+
+        return winLines;
     }
 
     private static List<WinLine> ConvertWinningLines(List<ServerWaysWin> serverWaysWins, GameConfig gameConfig)

@@ -10,6 +10,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private PopupManager popupManager;
     [SerializeField] private SlotView slotView;
     [SerializeField] internal WheelSpinController wheelController;
+    [SerializeField, Tooltip("GNG Ultra Wheel controllers in backend wheel order.")]
+    private WheelSpinController[] ultraWheelControllers;
 
     [Header("Spin Settings")]
     [SerializeField] private float normalSpinDuration = 3.5f;
@@ -17,6 +19,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float quickSpinCycleDuration = 0.8f;
 
     [Header("Win Settings")]
+    [SerializeField, Min(0f), Tooltip("Seconds from the start of a GNG win to balance settlement and control unlock or the next Autoplay spin.")]
+    private float winSettlementDelay = 3f;
     [SerializeField] private double bigWinMultiplierThreshold = 500.0;
     public double BigWinMultiplierThreshold => bigWinMultiplierThreshold;
 
@@ -62,6 +66,8 @@ public class GameManager : MonoBehaviour
 
     internal void OnInitDataReceived(GameConfig config, PlayerData player, List<List<int>> initialMatrix)
     {
+        isInitialized = false;
+        currentState = GameState.Initializing;
         gameConfig = config;
         playerData = player;
         currentBetIndex = playerData.currentBetIndex;
@@ -77,10 +83,34 @@ public class GameManager : MonoBehaviour
             wheelController.OverrideSegmentsWithData(gameConfig.uSpinSegments);
         }
 
+        InitializeUltraWheelLabels(config.gngFeatures?.ultraWheel);
+        uiManager.OnGameInitialized();
+
+        initializationFailed = false;
         isInitialized = true;
         currentState = GameState.Idle;
+    }
 
-        uiManager.OnGameInitialized();
+    private void InitializeUltraWheelLabels(UltraWheelFeature feature)
+    {
+        if (feature?.enabled != true) return;
+
+        if (feature.wheels == null || ultraWheelControllers == null ||
+            ultraWheelControllers.Length != feature.wheels.Count)
+        {
+            throw new System.InvalidOperationException("Ultra Wheel data and scene controller counts differ.");
+        }
+
+        for (int i = 0; i < ultraWheelControllers.Length; i++)
+        {
+            var controller = ultraWheelControllers[i];
+            if (controller == null)
+            {
+                throw new System.InvalidOperationException($"Ultra Wheel {i + 1} has no scene controller.");
+            }
+
+            controller.ApplyUltraWheelPrizes(feature.wheels[i]?.segments);
+        }
     }
 
     #endregion
@@ -270,6 +300,18 @@ public class GameManager : MonoBehaviour
 
     private void OnReelsStoppedComplete()
     {
+        if (lastResult?.usesGngPaylines == true && lastResult.winAmount > 0)
+        {
+            currentState = GameState.ShowingWin;
+            uiManager.OnGngWinPresentationStarted(lastResult.winAmount);
+            if (slotView != null)
+            {
+                slotView.ShowGngWin(lastResult.winLines, lastResult.winAmount);
+            }
+            StartCoroutine(SettleGngWin(lastResult));
+            return;
+        }
+
         if (lastResult != null)
         {
             double featureDeferredWin = lastResult.GetTotalFeatureDeferredWins();
@@ -309,6 +351,19 @@ public class GameManager : MonoBehaviour
             uiManager.OnSpinStopping(lastResult);
             currentState = GameState.Idle;
             OnWinAnimationComplete();
+        }
+    }
+
+    private IEnumerator SettleGngWin(SpinResult result)
+    {
+        if (winSettlementDelay > 0f)
+        {
+            yield return new WaitForSeconds(winSettlementDelay);
+        }
+
+        if (currentState == GameState.ShowingWin && lastResult == result)
+        {
+            ProcessSpinResult();
         }
     }
 
@@ -773,6 +828,12 @@ public class GameManager : MonoBehaviour
 
     internal double GetTotalPay()
     {
+        var totalBets = gameConfig?.totalBets;
+        if (totalBets != null && currentBetIndex >= 0 && currentBetIndex < totalBets.Count)
+        {
+            return totalBets[currentBetIndex];
+        }
+
         double divisor = (gameConfig != null && gameConfig.creditDivisor > 0) ? gameConfig.creditDivisor : 25;
         return currentBetAmount * divisor;
     }

@@ -308,6 +308,7 @@ public class SocketIOManager : MonoBehaviour
   private void OnInitReceived(string jsonData)
   {
     Debug.Log($"[SocketIO] Init received: {jsonData}");
+    isInitialized = false;
 
     try
     {
@@ -316,8 +317,6 @@ public class SocketIOManager : MonoBehaviour
       var playerData = InitDataConverter.ConvertToPlayerData(initData.player);
       var initialMatrix = GenerateRandomMatrix(gameConfig.rowCount);
 
-      isInitialized = true;
-
       gameManager.OnInitDataReceived(gameConfig, playerData, initialMatrix);
 
       if (initData.jackpotData != null && initData.jackpotData.values != null && uiManager != null)
@@ -325,6 +324,7 @@ public class SocketIOManager : MonoBehaviour
         uiManager.UpdateJackpotDisplay(initData.jackpotData.values);
       }
 
+      isInitialized = true;
       if (RaycastBlocker) RaycastBlocker.SetActive(false);
 
 #if UNITY_WEBGL && !UNITY_EDITOR
@@ -336,11 +336,14 @@ public class SocketIOManager : MonoBehaviour
     }
     catch (Exception e)
     {
-      Debug.LogError($"[SocketIO] Init parse failed: {e.Message}");
+      Debug.LogError($"[SocketIO] Init failed: {e.Message}");
+      isInitialized = false;
+      gameManager.isInitialized = false;
+      gameManager.currentState = GameState.Initializing;
       gameManager.initializationFailed = true;
       if (popupManager != null)
       {
-        popupManager.ShowServerError("Failed to parse game initialization data.");
+        popupManager.ShowServerError("Failed to initialize the game.");
       }
     }
   }
