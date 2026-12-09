@@ -233,6 +233,7 @@ public class ServerPayload
     public double totalRoundWin;             // Total round win (at payload level when isRoundOver)
 
     public List<ServerLineWin> lineWins;
+    public List<ServerWildTransform> wildTransforms;
 
     // CNY fields
     public double winAmount;
@@ -272,6 +273,12 @@ public class ServerPosition
 {
     public int row;
     public int col;
+}
+
+[Serializable]
+public class ServerWildTransform : ServerPosition
+{
+    public int multiplier;
 }
 
 [Serializable]
@@ -413,6 +420,7 @@ public class SpinResult
     public double winAmount;
     public double grandTotalWin;
     public List<WinLine> winLines;
+    public Dictionary<int, int> wildMultipliersByPosition;
     public bool usesGngPaylines;
     public PlayerData playerData;
     public FreeSpinData freeSpinData;
@@ -706,6 +714,7 @@ public static class InitDataConverter
             winLines = serverResponse.payload.lineWins != null
                 ? ConvertPaylineWins(serverResponse.payload.lineWins, gameConfig)
                 : ConvertWinningLines(serverResponse.payload.waysWins, gameConfig),
+            wildMultipliersByPosition = ConvertWildTransforms(serverResponse.payload.wildTransforms, gameConfig),
             usesGngPaylines = serverResponse.payload.lineWins != null,
 
             playerData = new PlayerData
@@ -826,6 +835,24 @@ public static class InitDataConverter
             matrix.Add(column);
         }
         return matrix;
+    }
+
+    private static Dictionary<int, int> ConvertWildTransforms(List<ServerWildTransform> serverTransforms, GameConfig gameConfig)
+    {
+        if (serverTransforms == null || serverTransforms.Count == 0) return null;
+
+        int reelCount = gameConfig?.reelCount ?? 5;
+        int rowCount = gameConfig?.rowCount ?? 3;
+        var multipliers = new Dictionary<int, int>();
+        foreach (var transform in serverTransforms)
+        {
+            if (transform == null || transform.row < 0 || transform.row >= rowCount ||
+                transform.col < 0 || transform.col >= reelCount) continue;
+
+            multipliers[transform.row * reelCount + transform.col] = transform.multiplier;
+        }
+
+        return multipliers;
     }
 
     private static List<WinLine> ConvertPaylineWins(List<ServerLineWin> serverLineWins, GameConfig gameConfig)

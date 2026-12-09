@@ -285,6 +285,12 @@ public class GameManager : MonoBehaviour
                 float quickStopWaitTime = 0.5f;
                 yield return new WaitForSeconds(quickStopWaitTime);
 
+                // GNG win effects use the landed reel cells.
+                if (lastResult?.usesGngPaylines == true && lastResult.winAmount > 0 && slotView.IsSpinning())
+                {
+                    yield return new WaitUntil(() => !slotView.IsSpinning());
+                }
+
                 OnReelsStoppedComplete();
             }
             else
@@ -306,7 +312,7 @@ public class GameManager : MonoBehaviour
             uiManager.OnGngWinPresentationStarted(lastResult.winAmount);
             if (slotView != null)
             {
-                slotView.ShowGngWin(lastResult.winLines, lastResult.winAmount);
+                slotView.ShowGngWin(lastResult.winLines, lastResult.winAmount, lastResult.wildMultipliersByPosition);
             }
             StartCoroutine(SettleGngWin(lastResult));
             return;

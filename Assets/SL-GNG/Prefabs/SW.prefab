@@ -87,7 +87,7 @@ GameObject:
   - component: {fileID: 1100373750733282280}
   - component: {fileID: 7954137320331744276}
   m_Layer: 5
-  m_Name: num1
+  m_Name: wheel3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -312,7 +312,7 @@ GameObject:
   - component: {fileID: 2859650544209248932}
   - component: {fileID: 8896791930400708352}
   m_Layer: 5
-  m_Name: num2
+  m_Name: wheel2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -424,7 +424,7 @@ GameObject:
   - component: {fileID: 3408013483931455665}
   - component: {fileID: 4037364308318956224}
   m_Layer: 5
-  m_Name: num3
+  m_Name: wheel1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -563,11 +563,11 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
-  - {fileID: 2620476260222434500}
-  - {fileID: 55688650800873776}
   - {fileID: 1559596950399805450}
-  - {fileID: 2443345307993692235}
+  - {fileID: 55688650800873776}
+  - {fileID: 2620476260222434500}
   - {fileID: 1013101412894130994}
+  - {fileID: 2443345307993692235}
   m_Father: {fileID: 8343840505550053339}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -595,7 +595,7 @@ GameObject:
   - component: {fileID: 1578268680316406583}
   - component: {fileID: 6297114775292282017}
   m_Layer: 5
-  m_Name: num4
+  m_Name: wheel5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -670,7 +670,7 @@ GameObject:
   - component: {fileID: 4378728763752772525}
   - component: {fileID: 517159868402735149}
   m_Layer: 5
-  m_Name: num5
+  m_Name: wheel4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

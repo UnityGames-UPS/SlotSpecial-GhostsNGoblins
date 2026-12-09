@@ -1,5 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Text;
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
@@ -33,6 +35,16 @@ public class SlotView : MonoBehaviour
 
     // Internal array of animation sprite lists
     private List<Sprite>[] animationSpriteArrays;
+
+    [Header("Wild Multiplier Animations")]
+    [SerializeField, Tooltip("Looping 2x Wild sprite frames, in playback order.")]
+    private List<Sprite> wild2xFrames;
+    [SerializeField, Tooltip("Looping 3x Wild sprite frames, in playback order.")]
+    private List<Sprite> wild3xFrames;
+    [SerializeField, Tooltip("Looping 4x Wild sprite frames, in playback order.")]
+    private List<Sprite> wild4xFrames;
+    [SerializeField, Tooltip("Looping 5x Wild sprite frames, in playback order.")]
+    private List<Sprite> wild5xFrames;
 
     [Header("Reel Containers")]
     [SerializeField] private Transform[] reelTransforms;
@@ -79,8 +91,28 @@ public class SlotView : MonoBehaviour
     [SerializeField, Min(0f), Tooltip("Seconds for the combined GNG win amount to count up from zero.")]
     private float winCountUpDuration = 3f;
 
+    [Header("WinLineText Pop-In")]
+    [SerializeField, Min(0f), Tooltip("Scale when the combined win text first appears. 1 is normal size.")]
+    private float winTextStartScale = 0f;
+    [SerializeField, Min(0f), Tooltip("Scale at the end of the grow phase. 1.2 is 120% of normal size.")]
+    private float winTextOvershootScale = 1.2f;
+    [SerializeField, Min(0f), Tooltip("Scale after the animation settles. 1 is normal size.")]
+    private float winTextSettledScale = 1f;
+    [SerializeField, Min(0f), Tooltip("Seconds to grow from the start scale to the overshoot scale.")]
+    private float winTextGrowDuration = 0.15f;
+    [SerializeField, Min(0f), Tooltip("Seconds to move from the overshoot scale to the settled scale.")]
+    private float winTextSettleDuration = 0.10f;
+
     [Header("Win Box Overlays — Col 0..4  (each has 3 rows: 0=top .. 2=bottom)")]
     [SerializeField] private ColumnOverlays[] winBoxColumns = new ColumnOverlays[5];
+
+    [Header("Win Dimming")]
+    [SerializeField, Tooltip("Reel cell covers ordered left to right, starting at the top row.")]
+    private Image[] winDimCovers = new Image[15];
+    [SerializeField, Range(0f, 1f), Tooltip("Opacity of the gray covers over non-winning cells.")]
+    private float dimStrength = 0.75f;
+    [SerializeField, Tooltip("Render layer for winning symbol animations above the gray covers.")]
+    private RectTransform winSymbolOverlay;
 
     [Header("Win Animation Objects — Col 0..4  (each has 3 rows, contains ImageAnimation component)")]
     [Tooltip("GameObject references for win animations. Each should have an ImageAnimation component attached.")]
@@ -99,6 +131,8 @@ public class SlotView : MonoBehaviour
     private List<Tween> winTweens = new List<Tween>();
     private List<int> reelCycleCount = new List<int>();
     private Coroutine winAnimationCoroutine;
+    private readonly Dictionary<RectTransform, (Transform parent, int siblingIndex, Vector3 anchoredPosition)> winAnimationParents =
+        new Dictionary<RectTransform, (Transform parent, int siblingIndex, Vector3 anchoredPosition)>();
 
 
     internal List<List<int>> currentDisplayMatrix;
@@ -127,6 +161,7 @@ public class SlotView : MonoBehaviour
     {
         DisableColumns(winBoxColumns);
         DisableColumns(winAnimationColumns);
+        UpdateWinDimming(null);
         HidePhase1TotalWinText();
         if (symbolInfoCard) symbolInfoCard.HideCard();
     }
@@ -886,27 +921,78 @@ public class SlotView : MonoBehaviour
 
     #region Win Line Animation
 
-    internal void ShowGngWin(List<WinLine> winLines, double totalWinAmount)
+    internal void ShowGngWin(List<WinLine> winLines, double totalWinAmount, IReadOnlyDictionary<int, int> wildMultipliersByPosition)
     {
         KillWinTweens();
+        var winningPositions = GetWinningPositions(winLines);
+        UpdateWinDimming(winningPositions);
+
         if (phase1TotalWinText != null)
         {
-            phase1TotalWinText.gameObject.SetActive(true);
+            AnimateTextScaleAppear(phase1TotalWinText.transform, winTextStartScale, winTextOvershootScale,
+                winTextSettledScale, winTextGrowDuration, winTextSettleDuration);
             if (winCountUpDuration > 0f)
             {
-                phase1TotalWinText.text = "0";
+                SetGngWinAmount(0);
                 var countUp = DOVirtual.Float(0f, 1f, winCountUpDuration, progress =>
-                    phase1TotalWinText.text = (totalWinAmount * progress).ToString("0.###"));
+                    SetGngWinAmount(totalWinAmount * progress));
                 winTweens.Add(countUp.SetEase(Ease.Linear));
             }
             else
             {
-                phase1TotalWinText.text = totalWinAmount.ToString("0.###");
+                SetGngWinAmount(totalWinAmount);
             }
         }
 
         AudioManager.Instance?.PlayWinLinePhase1Start();
-        winAnimationCoroutine = StartCoroutine(AnimateWinPositions(GetWinningPositions(winLines), loopUntilNextSpin: true));
+        winAnimationCoroutine = StartCoroutine(AnimateWinPositions(winningPositions, loopUntilNextSpin: true,
+            wildMultipliersByPosition: wildMultipliersByPosition));
+    }
+
+    private void SetGngWinAmount(double amount)
+    {
+        if (phase1TotalWinText.spriteAsset == null || amount < 0 || double.IsNaN(amount) || double.IsInfinity(amount))
+        {
+            phase1TotalWinText.text = amount.ToString("0.###");
+            return;
+        }
+
+        const string digitSpacing = "<mspace=0.46em>";
+        string digits = amount.ToString("0.###", CultureInfo.InvariantCulture);
+        var label = new StringBuilder(digitSpacing);
+        foreach (char digit in digits)
+        {
+            if (digit == '.')
+            {
+                label.Append("<mspace=0.24em><sprite index=10>").Append(digitSpacing);
+            }
+            else
+            {
+                label.Append("<sprite index=").Append(digit).Append('>');
+            }
+        }
+
+        phase1TotalWinText.text = label.Append("</mspace>").ToString();
+    }
+
+    private void UpdateWinDimming(HashSet<int> winningPositions)
+    {
+        bool showDimming = winningPositions != null && winningPositions.Count > 0;
+        for (int index = 0; index < winDimCovers.Length; index++)
+        {
+            var cover = winDimCovers[index];
+            if (cover == null) continue;
+
+            bool showCover = showDimming && !winningPositions.Contains(index);
+            if (showCover)
+            {
+                Color color = cover.color;
+                color.a = dimStrength;
+                cover.color = color;
+            }
+
+            cover.gameObject.SetActive(showCover);
+        }
     }
 
     internal void ShowWinLineAnimation(List<WinLine> winLines, System.Action onComplete)
@@ -1009,12 +1095,14 @@ public class SlotView : MonoBehaviour
         }
     }
 
-    private IEnumerator AnimateWinPositions(IEnumerable<int> flatPositions, bool loopUntilNextSpin = false)
+    private IEnumerator AnimateWinPositions(IEnumerable<int> flatPositions, bool loopUntilNextSpin = false,
+        IReadOnlyDictionary<int, int> wildMultipliersByPosition = null)
     {
         if (flatPositions == null) yield break;
 
         int rowLimit = (gameManager != null && gameManager.gameConfig != null) ? gameManager.gameConfig.rowCount : 3;
         int loopCountTarget = (gameManager != null && (gameManager.isInFreeSpins || gameManager.isAutoPlaying)) ? 1 : winSymbolLoopCount;
+        int wildSymbolId = gameManager?.gameConfig?.gngFeatures?.wild?.symbolId ?? 9;
 
         List<ImageAnimation> activeAnims = new List<ImageAnimation>();
         int completedCount = 0;
@@ -1049,8 +1137,18 @@ public class SlotView : MonoBehaviour
             int symbolId = currentDisplayMatrix[col][row];
             if (symbolId < 0 || symbolId >= animationSpriteArrays.Length) continue;
 
-            List<Sprite> animSprites = animationSpriteArrays[symbolId];
+            List<Sprite> animSprites = wildMultipliersByPosition != null && symbolId == wildSymbolId &&
+                wildMultipliersByPosition.TryGetValue(flatIndex, out int multiplier)
+                ? GetWildMultiplierFrames(multiplier)
+                : animationSpriteArrays[symbolId];
             if (animSprites == null || animSprites.Count == 0) continue;
+
+            if (loopUntilNextSpin && winSymbolOverlay != null && animGO.transform is RectTransform animationRect)
+            {
+                winAnimationParents.Add(animationRect,
+                    (animationRect.parent, animationRect.GetSiblingIndex(), animationRect.anchoredPosition3D));
+                animationRect.SetParent(winSymbolOverlay, true);
+            }
 
             imageAnim.textureArray = animSprites;
             imageAnim.doLoopAnimation = true;
@@ -1114,6 +1212,18 @@ public class SlotView : MonoBehaviour
         {
             yield return new WaitForSeconds(winSymbolLoopDuration);
         }
+    }
+
+    private List<Sprite> GetWildMultiplierFrames(int multiplier)
+    {
+        return multiplier switch
+        {
+            2 => wild2xFrames,
+            3 => wild3xFrames,
+            4 => wild4xFrames,
+            5 => wild5xFrames,
+            _ => null
+        };
     }
 
     private void ShowWinLineTextOnIcon(int col, int row, double winAmount)
@@ -1182,16 +1292,23 @@ public class SlotView : MonoBehaviour
         }
     }
 
-    private void AnimateTextScaleAppear(Transform textTransform, float popScale = 1.2f, float durationUp = 0.15f, float durationDown = 0.10f)
+    private void AnimateTextScaleAppear(Transform textTransform, float startScale = 0f, float popScale = 1.2f,
+        float settledScale = 1f, float durationUp = 0.15f, float durationDown = 0.10f)
     {
         if (textTransform == null) return;
         textTransform.DOKill();
-        textTransform.localScale = Vector3.zero;
+        textTransform.localScale = Vector3.one * startScale;
         textTransform.gameObject.SetActive(true);
+
+        if (durationUp <= 0f && durationDown <= 0f)
+        {
+            textTransform.localScale = Vector3.one * settledScale;
+            return;
+        }
 
         Sequence seq = DOTween.Sequence();
         seq.Append(textTransform.DOScale(popScale, durationUp).SetEase(Ease.OutQuad));
-        seq.Append(textTransform.DOScale(1.0f, durationDown).SetEase(Ease.InQuad));
+        seq.Append(textTransform.DOScale(settledScale, durationDown).SetEase(Ease.InQuad));
         winTweens.Add(seq);
     }
     private void EnableWinBox(int col, int row)
@@ -1419,8 +1536,20 @@ public class SlotView : MonoBehaviour
         }
 
         DisableColumns(winBoxColumns);
+        UpdateWinDimming(null);
         HideAllWinLineTexts();
         HidePhase1TotalWinText();
+
+        foreach (var entry in winAnimationParents)
+        {
+            var animationRect = entry.Key;
+            if (animationRect == null || entry.Value.parent == null) continue;
+
+            animationRect.SetParent(entry.Value.parent, true);
+            animationRect.SetSiblingIndex(entry.Value.siblingIndex);
+            animationRect.anchoredPosition3D = entry.Value.anchoredPosition;
+        }
+        winAnimationParents.Clear();
 
         // Restore all symbol image alphas to full opacity
         foreach (var reel in reelImagesList)
