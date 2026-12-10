@@ -234,6 +234,8 @@ public class ServerPayload
 
     public List<ServerLineWin> lineWins;
     public List<ServerWildTransform> wildTransforms;
+    public ServerScatterWheelResult scatterWheel;
+    public List<int> curiosityColumns;
 
     // CNY fields
     public double winAmount;
@@ -279,6 +281,29 @@ public class ServerPosition
 public class ServerWildTransform : ServerPosition
 {
     public int multiplier;
+}
+
+[Serializable]
+public class ServerScatterWheelResult
+{
+    public bool triggered;
+    public int count;
+    public List<ServerPosition> positions;
+    public List<ServerScatterWheelSpin> spins;
+    public double winInCash;
+}
+
+[Serializable]
+public class ServerScatterWheelSpin : ServerPosition
+{
+    public int wheelIndex;
+    public int wheel;
+    public int sliceIndex;
+    public double? wheelMultiplier;
+    public double? credits;
+    public double winInCash;
+
+    public double WedgeValue => wheelMultiplier ?? credits ?? 0;
 }
 
 [Serializable]
@@ -421,6 +446,8 @@ public class SpinResult
     public double grandTotalWin;
     public List<WinLine> winLines;
     public Dictionary<int, int> wildMultipliersByPosition;
+    public ServerScatterWheelResult scatterWheel;
+    public List<int> curiosityColumns; // Backend reel numbers are 1-based.
     public bool usesGngPaylines;
     public PlayerData playerData;
     public FreeSpinData freeSpinData;
@@ -680,7 +707,9 @@ public static class InitDataConverter
     {
         double winAmountVal = serverResponse.payload.winAmount > 0 ? serverResponse.payload.winAmount : serverResponse.payload.totalWin;
         double totalPay = (gameConfig != null && gameConfig.creditDivisor > 0) ? betAmount * gameConfig.creditDivisor : betAmount * 25;
-        double newBalance = serverResponse.player?.balance ?? CalculateNewBalance(currentBalance, totalPay, winAmountVal);
+        var scatterWheel = serverResponse.payload.scatterWheel;
+        double scatterWin = scatterWheel?.triggered == true ? scatterWheel.winInCash : 0;
+        double newBalance = serverResponse.player?.balance ?? CalculateNewBalance(currentBalance, totalPay, winAmountVal + scatterWin);
 
         int spinsRemaining = 0;
         int spinsUsed = 0;
@@ -704,7 +733,7 @@ public static class InitDataConverter
 
         double grandTotalWinVal = serverResponse.payload.grandTotalWin > 0 
             ? serverResponse.payload.grandTotalWin 
-            : (winAmountVal + (serverResponse.payload.moneyBag != null && serverResponse.payload.moneyBag.result != null ? serverResponse.payload.moneyBag.result.winInCash : 0) + (serverResponse.payload.uSpin != null && serverResponse.payload.uSpin.result != null ? serverResponse.payload.uSpin.result.winInCash : 0));
+            : (winAmountVal + scatterWin + (serverResponse.payload.moneyBag != null && serverResponse.payload.moneyBag.result != null ? serverResponse.payload.moneyBag.result.winInCash : 0) + (serverResponse.payload.uSpin != null && serverResponse.payload.uSpin.result != null ? serverResponse.payload.uSpin.result.winInCash : 0));
 
         var result = new SpinResult
         {
@@ -715,6 +744,8 @@ public static class InitDataConverter
                 ? ConvertPaylineWins(serverResponse.payload.lineWins, gameConfig)
                 : ConvertWinningLines(serverResponse.payload.waysWins, gameConfig),
             wildMultipliersByPosition = ConvertWildTransforms(serverResponse.payload.wildTransforms, gameConfig),
+            scatterWheel = scatterWheel,
+            curiosityColumns = serverResponse.payload.curiosityColumns,
             usesGngPaylines = serverResponse.payload.lineWins != null,
 
             playerData = new PlayerData

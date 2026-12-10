@@ -202,18 +202,7 @@ public class WheelSpinController : MonoBehaviour
         float targetSegmentAngle = (targetIndex * segmentAngle) + alignmentOffset;
         float wheelLocalAngle = startOffsetAngle - targetSegmentAngle;
         
-        // 2. Get the direction from the wheel center to the arrow
-        // (arrow - wheel) gives the vector pointing toward the winning spot on the wheel's edge
-        Transform parent = wheelRect.parent;
-        Vector3 worldWinningDir = (arrowRect.position - wheelRect.position).normalized;
-        Vector3 localWinningDir = parent != null ? parent.InverseTransformDirection(worldWinningDir) : worldWinningDir;
-        
-        if (localWinningDir.sqrMagnitude < 0.1f) localWinningDir = Vector3.right;
-        
-        float arrowAngle = Mathf.Atan2(localWinningDir.y, localWinningDir.x) * Mathf.Rad2Deg;
-        
-        // 3. The target local rotation for the wheel
-        float finalTargetLocalRotation = arrowAngle - wheelLocalAngle;
+        float finalTargetLocalRotation = CalculateStopRotation(wheelRect, arrowRect, wheelLocalAngle);
 
         // 5. Calculate total rotation for Tweening
         float currentLocalRotation = wheelRect.localEulerAngles.z;
@@ -225,7 +214,7 @@ public class WheelSpinController : MonoBehaviour
         // Add extra spins
         float totalRotation = targetAbs - (extraSpins * 360f);
 
-        Debug.Log($"[WheelSpin] Target Index: {targetIndex}, Arrow Angle: {arrowAngle:F1}, Target Local Z: {finalTargetLocalRotation:F1}, Total Rotation: {totalRotation:F1}");
+        Debug.Log($"[WheelSpin] Target Index: {targetIndex}, Target Local Z: {finalTargetLocalRotation:F1}, Total Rotation: {totalRotation:F1}");
 
         float lastAngle = wheelRect.localEulerAngles.z;
         float accumulatedAngleChange = 0f;
@@ -255,6 +244,16 @@ public class WheelSpinController : MonoBehaviour
 
         isSpinning = false;
         onComplete?.Invoke();
+    }
+
+    internal static float CalculateStopRotation(RectTransform wheel, RectTransform pointer, float sliceAngle)
+    {
+        Transform parent = wheel.parent;
+        Vector3 worldDirection = (pointer.position - wheel.position).normalized;
+        Vector3 localDirection = parent != null ? parent.InverseTransformDirection(worldDirection) : worldDirection;
+        if (localDirection.sqrMagnitude < 0.1f) localDirection = Vector3.right;
+
+        return Mathf.Atan2(localDirection.y, localDirection.x) * Mathf.Rad2Deg - sliceAngle;
     }
 
 

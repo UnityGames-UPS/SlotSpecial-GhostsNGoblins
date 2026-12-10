@@ -5,6 +5,7 @@ using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Text;
 using UnityEngine.EventSystems;
 
 public class UIManager : MonoBehaviour
@@ -64,6 +65,12 @@ public class UIManager : MonoBehaviour
 
     [Header("Universal Win Popup")]
     [SerializeField] private GameObject universalWinPopup;
+    [SerializeField] private GameObject scatterWheelPopup;
+    [SerializeField] private GameObject scatterWheelPopupContent;
+    [SerializeField, Min(0f), Tooltip("Seconds for the Scatter popup to grow to its scene scale.")]
+    private float scatterPopupGrowDuration = 0.30f;
+    [SerializeField, Min(0f), Tooltip("Seconds for the Scatter popup to shrink to zero.")]
+    private float scatterPopupShrinkDuration = 0.30f;
     [SerializeField] private RectTransform universalWinPopupRect;
     [SerializeField] private GameObject uwpCongratulationsTitle;
     [SerializeField] private GameObject uwpYouWonSubtitle;
@@ -236,6 +243,8 @@ public class UIManager : MonoBehaviour
     private System.Action universalWinPopupCallback;
     private Coroutine uwpAutoCloseCoroutine;
     private Tween uwpWinTween;
+    private Sequence scatterPopupSequence;
+    private Vector3 scatterPopupOpenScale;
     [SerializeField] private float uwpAutoCloseDelay = 5f;
 
     private void Awake()
@@ -283,6 +292,7 @@ public class UIManager : MonoBehaviour
     private void OnDisable()
     {
         OrientationChange.OnOrientationChanged -= HandleOrientationChangedForWheelButtons;
+        HideScatterWheelPopup();
     }
 
     private void HandleOrientationChangedForWheelButtons(OrientationChange.OrientationMode mode, int width, int height)
@@ -319,6 +329,7 @@ public class UIManager : MonoBehaviour
         if (uwpWinTween != null) { uwpWinTween.Kill(); uwpWinTween = null; }
         if (starFountain != null) starFountain.StopStarBurst();
         if (universalWinPopup) universalWinPopup.SetActive(false);
+        HideScatterWheelPopup();
 
         if (freeSpinCountContainer) freeSpinCountContainer.SetActive(false);
         StopWheelBonusEffects();
@@ -621,11 +632,84 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    internal void OnGngWinPresentationStarted(double winAmount)
+    internal void OnGngWinPresentationStarted(double winAmount, bool allowAutoplayStop = true)
     {
         UpdateWinDisplay(winAmount);
         SetBetControlsEnabled(false);
-        SetSpinStopButtonStates(isSpinningState: false, isInteractable: gameManager.isAutoPlaying);
+        SetSpinStopButtonStates(isSpinningState: false, isInteractable: allowAutoplayStop && gameManager.isAutoPlaying);
+    }
+
+    internal IEnumerator ShowScatterWheelPopup(double winAmount, float duration)
+    {
+        HideScatterWheelPopup();
+        if (scatterWheelPopup == null || duration <= 0f) yield break;
+
+        float growDuration = Mathf.Max(0f, scatterPopupGrowDuration);
+        float shrinkDuration = Mathf.Max(0f, scatterPopupShrinkDuration);
+        float transitionDuration = growDuration + shrinkDuration;
+        if (transitionDuration > duration)
+        {
+            growDuration *= duration / transitionDuration;
+            shrinkDuration = duration - growDuration;
+        }
+
+        float countUpDuration = duration - shrinkDuration;
+        var popupTransform = scatterWheelPopup.transform;
+        scatterPopupOpenScale = popupTransform.localScale;
+        popupTransform.localScale = Vector3.zero;
+
+        TMP_Text amountText = scatterWheelPopupContent != null
+            ? scatterWheelPopupContent.GetComponentInChildren<TMP_Text>(true)
+            : null;
+        if (amountText != null) SetScatterPopupAmount(amountText, 0);
+        if (scatterWheelPopupContent != null) scatterWheelPopupContent.SetActive(true);
+        scatterWheelPopup.SetActive(true);
+
+        Sequence animation = DOTween.Sequence();
+        scatterPopupSequence = animation;
+        animation.Append(popupTransform.DOScale(scatterPopupOpenScale, growDuration).SetEase(Ease.OutCubic));
+        animation.AppendInterval(Mathf.Max(0f, countUpDuration - growDuration));
+        animation.Append(popupTransform.DOScale(Vector3.zero, shrinkDuration).SetEase(Ease.InCubic));
+        if (amountText != null)
+        {
+            animation.Insert(0f, DOVirtual.Float(0f, 1f, countUpDuration, progress =>
+                SetScatterPopupAmount(amountText, winAmount * progress)).SetEase(Ease.Linear));
+        }
+
+        yield return animation.WaitForCompletion();
+        if (scatterPopupSequence == animation) HideScatterWheelPopup();
+    }
+
+    private void SetScatterPopupAmount(TMP_Text amountText, double amount)
+    {
+        if (amountText.spriteAsset == null || amount < 0 || double.IsNaN(amount) || double.IsInfinity(amount))
+        {
+            amountText.text = FormatAmount(amount);
+            return;
+        }
+
+        string digits = amount.ToString("0.###", CultureInfo.InvariantCulture);
+        var label = new StringBuilder();
+        foreach (char digit in digits)
+        {
+            int spriteIndex = digit == '.' ? 10 : digit - '0';
+            label.Append("<sprite index=").Append(spriteIndex).Append('>');
+        }
+
+        amountText.text = label.ToString();
+    }
+
+    internal void HideScatterWheelPopup()
+    {
+        bool restoreScale = scatterPopupSequence != null;
+        scatterPopupSequence?.Kill();
+        scatterPopupSequence = null;
+        if (scatterWheelPopupContent != null) scatterWheelPopupContent.SetActive(false);
+        if (scatterWheelPopup != null)
+        {
+            scatterWheelPopup.SetActive(false);
+            if (restoreScale) scatterWheelPopup.transform.localScale = scatterPopupOpenScale;
+        }
     }
 
     internal void OnSpinStopping(SpinResult result = null)
@@ -642,7 +726,8 @@ public class UIManager : MonoBehaviour
     {
         if (result != null)
         {
-            double displayWin = (gameManager != null && gameManager.isInFreeSpins) ? result.serverTotalRoundWin : result.winAmount;
+            double displayWin = result.scatterWheel?.triggered == true ? result.grandTotalWin :
+                (gameManager != null && gameManager.isInFreeSpins) ? result.serverTotalRoundWin : result.winAmount;
             UpdateWinDisplay(displayWin);
         }
         UpdateBalanceDisplay();

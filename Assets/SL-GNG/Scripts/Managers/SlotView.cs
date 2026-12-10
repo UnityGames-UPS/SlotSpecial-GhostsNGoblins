@@ -46,6 +46,35 @@ public class SlotView : MonoBehaviour
     [SerializeField, Tooltip("Looping 5x Wild sprite frames, in playback order.")]
     private List<Sprite> wild5xFrames;
 
+    [Header("Scatter Wheel")]
+    [SerializeField] private ScatterWheelView scatterWheelPrefab;
+    [SerializeField, Tooltip("Scatter symbol intro frames in playback order.")]
+    private List<Sprite> scatterIntroFrames;
+    [SerializeField, Min(1f), Tooltip("Frames per second for the one-shot Scatter symbol intro.")]
+    private float scatterIntroFps = 24f;
+    [SerializeField, Min(0f), Tooltip("Seconds for the symbol and wheel crossfades.")]
+    private float scatterFadeDuration = 0.20f;
+    [SerializeField, Min(0f), Tooltip("Seconds after the wheels start before the first wheel reveals its numbers.")]
+    private float scatterNumberRevealDelay = 0.50f;
+    [SerializeField, Min(0f), Tooltip("Seconds between number reveals in reel order.")]
+    private float scatterNumberRevealInterval = 0.20f;
+    [SerializeField, Min(1f), Tooltip("Target scale relative to each wheel prefab's starting size. 1.15 is 115%.")]
+    private float scatterWheelTargetScale = 1.15f;
+    [SerializeField, Min(0f), Tooltip("Seconds for a wheel to grow after its numbers appear.")]
+    private float scatterWheelGrowDuration = 0.25f;
+    [SerializeField, Min(0.01f), Tooltip("Earliest first stop in seconds from the simultaneous start. The slowdown waits for the last growth to finish.")]
+    private float scatterFirstStopTime = 2.50f;
+    [SerializeField, Min(0.01f), Tooltip("Minimum seconds for the first wheel to slow down after all wheels finish growing.")]
+    private float scatterMinimumSlowdownDuration = 0.60f;
+    [SerializeField, Min(0.01f), Tooltip("Seconds between consecutive wheel stops.")]
+    private float scatterStopInterval = 0.35f;
+    [SerializeField, Min(0), Tooltip("Extra full revolutions before landing.")]
+    private int scatterExtraTurns = 2;
+    [SerializeField, Min(0f), Tooltip("Seconds for the winning number to fly to the wheel center.")]
+    private float scatterPrizeTravelDuration = 0.35f;
+    [SerializeField, Min(0f), Tooltip("Seconds for one half of the prize glow pulse.")]
+    private float scatterPrizePulseDuration = 0.35f;
+
     [Header("Reel Containers")]
     [SerializeField] private Transform[] reelTransforms;
 
@@ -66,6 +95,14 @@ public class SlotView : MonoBehaviour
     [SerializeField] private float winPopDuration = 0.4f;
     [SerializeField] private int winPopRepeat = 3;
 
+
+    [Header("Curiosity Reels")]
+    [SerializeField, Min(0f), Tooltip("Extra seconds for each marked reel to spin in Normal and Turbo.")]
+    private float curiosityExtraSpinTime = 1f;
+    [SerializeField, Tooltip("Shared looping reel outline frames in playback order. Leave empty to skip playback.")]
+    private List<Sprite> curiosityOutlineFrames = new List<Sprite>();
+    [SerializeField, Tooltip("Stationary outline animations indexed by reel, left to right.")]
+    private ImageAnimation[] curiosityReelOutlines = new ImageAnimation[5];
 
     [Header("Stop Animation Settings")]
     [SerializeField] private float stopOvershootDistance = 50f;
@@ -103,6 +140,8 @@ public class SlotView : MonoBehaviour
     [SerializeField, Min(0f), Tooltip("Seconds to move from the overshoot scale to the settled scale.")]
     private float winTextSettleDuration = 0.10f;
 
+    internal float WinTextDuration => Mathf.Max(winCountUpDuration, winTextGrowDuration + winTextSettleDuration);
+
     [Header("Win Box Overlays — Col 0..4  (each has 3 rows: 0=top .. 2=bottom)")]
     [SerializeField] private ColumnOverlays[] winBoxColumns = new ColumnOverlays[5];
 
@@ -131,6 +170,7 @@ public class SlotView : MonoBehaviour
     private List<Tween> winTweens = new List<Tween>();
     private List<int> reelCycleCount = new List<int>();
     private Coroutine winAnimationCoroutine;
+    private readonly List<ScatterWheelView> activeScatterWheels = new List<ScatterWheelView>();
     private readonly Dictionary<RectTransform, (Transform parent, int siblingIndex, Vector3 anchoredPosition)> winAnimationParents =
         new Dictionary<RectTransform, (Transform parent, int siblingIndex, Vector3 anchoredPosition)>();
 
@@ -159,6 +199,10 @@ public class SlotView : MonoBehaviour
 
     private void DisableAllOverlays()
     {
+        foreach (var outline in curiosityReelOutlines)
+        {
+            if (outline != null) outline.gameObject.SetActive(false);
+        }
         DisableColumns(winBoxColumns);
         DisableColumns(winAnimationColumns);
         UpdateWinDimming(null);
@@ -521,7 +565,7 @@ public class SlotView : MonoBehaviour
 
     #region Stop Spin
 
-    internal void StopSpin(List<List<int>> resultMatrix, System.Action onComplete)
+    internal void StopSpin(List<List<int>> resultMatrix, System.Action onComplete, List<int> curiosityColumns = null)
     {
         if (!isSpinning)
         {
@@ -534,10 +578,11 @@ public class SlotView : MonoBehaviour
             return;
         }
 
-        StartCoroutine(StopSpinSequence(resultMatrix, onComplete, false));
+        StartCoroutine(StopSpinSequence(resultMatrix, onComplete, false, curiosityColumns));
     }
 
-    private IEnumerator StopSpinSequence(List<List<int>> resultMatrix, System.Action onComplete, bool isQuickStop)
+    private IEnumerator StopSpinSequence(List<List<int>> resultMatrix, System.Action onComplete, bool isQuickStop,
+        List<int> curiosityColumns = null)
     {
         currentDisplayMatrix = resultMatrix;
 
@@ -557,36 +602,38 @@ public class SlotView : MonoBehaviour
             yield return null;
         }
 
+        const int reelCount = 5;
         float stagger = isQuickStop ? quickStopStagger : reelStopStagger;
-
-        for (int col = 0; col < 5; col++)
+        int reelsRemaining = reelCount;
+        for (int col = 0; col < reelCount; col++)
         {
             float delay = col * stagger;
-            StartCoroutine(StopSingleReel(col, resultMatrix[col], delay, isQuickStop));
+            float extraSpinTime = !isQuickStop && curiosityColumns?.Contains(col + 1) == true
+                ? Mathf.Max(0f, curiosityExtraSpinTime)
+                : 0f;
+            StartCoroutine(StopSingleReel(col, resultMatrix[col], delay, extraSpinTime, isQuickStop,
+                () => reelsRemaining--));
         }
 
-        float longestStopTime;
-        if (isQuickStop)
-        {
-            longestStopTime = (4 * stagger) + quickStopDuration;
-        }
-        else
-        {
-            longestStopTime = (4 * stagger) + stopOvershootDuration + stopSettleDuration;
-        }
-
-        yield return new WaitForSeconds(longestStopTime);
-
+        yield return new WaitUntil(() => reelsRemaining == 0);
         isSpinning = false;
 
         onComplete?.Invoke();
     }
 
-    private IEnumerator StopSingleReel(int columnIndex, List<int> targetSymbols, float delay, bool isQuickStop)
+    private IEnumerator StopSingleReel(int columnIndex, List<int> targetSymbols, float delay, float extraSpinTime,
+        bool isQuickStop, System.Action onComplete)
     {
         if (delay > 0)
         {
             yield return new WaitForSeconds(delay);
+        }
+
+        ImageAnimation outline = null;
+        if (extraSpinTime > 0f)
+        {
+            outline = PlayCuriosityOutline(columnIndex);
+            yield return new WaitForSeconds(extraSpinTime);
         }
 
         if (columnIndex < spinTweens.Count && spinTweens[columnIndex] != null)
@@ -625,42 +672,42 @@ public class SlotView : MonoBehaviour
         }
         // ──────────────────────────────────────────────────────────────────
 
-        if (isQuickStop)
+        float overshoot = isQuickStop ? quickStopOvershoot : stopOvershootDistance;
+        float overshootDuration = isQuickStop ? quickStopDuration * 0.3f : stopOvershootDuration;
+        float settleDuration = isQuickStop ? quickStopDuration * 0.7f : stopSettleDuration;
+        Sequence stopSequence = DOTween.Sequence();
+        stopSequence.Append(
+            slotTransform.DOLocalMoveY(middlePosition - overshoot, overshootDuration)
+                .SetEase(Ease.OutQuad)
+        );
+        stopSequence.Append(
+            slotTransform.DOLocalMoveY(middlePosition, settleDuration)
+                .SetEase(Ease.InOutQuad)
+        );
+        stopSequence.OnComplete(() =>
         {
-            Sequence quickStopSequence = DOTween.Sequence();
+            if (outline != null) outline.gameObject.SetActive(false);
+            PlayStopAnimationsForColumn(columnIndex);
+            onComplete?.Invoke();
+        });
+        spinTweens[columnIndex] = stopSequence;
+    }
 
-            quickStopSequence.Append(
-                slotTransform.DOLocalMoveY(middlePosition - quickStopOvershoot, quickStopDuration * 0.3f)
-                    .SetEase(Ease.OutQuad)
-            );
+    private ImageAnimation PlayCuriosityOutline(int columnIndex)
+    {
+        if (columnIndex >= curiosityReelOutlines.Length || curiosityOutlineFrames == null ||
+            curiosityOutlineFrames.Count == 0 || curiosityOutlineFrames.Exists(frame => frame == null))
+            return null;
 
-            quickStopSequence.Append(
-                slotTransform.DOLocalMoveY(middlePosition, quickStopDuration * 0.7f)
-                    .SetEase(Ease.InOutQuad)
-            );
+        var outline = curiosityReelOutlines[columnIndex];
+        if (outline == null) return null;
 
-            quickStopSequence.OnComplete(() => PlayStopAnimationsForColumn(columnIndex));
-
-            spinTweens[columnIndex] = quickStopSequence;
-        }
-        else
-        {
-            Sequence stopSequence = DOTween.Sequence();
-
-            stopSequence.Append(
-                slotTransform.DOLocalMoveY(middlePosition - stopOvershootDistance, stopOvershootDuration)
-                    .SetEase(Ease.OutQuad)
-            );
-
-            stopSequence.Append(
-                slotTransform.DOLocalMoveY(middlePosition, stopSettleDuration)
-                    .SetEase(Ease.InOutQuad)
-            );
-
-            stopSequence.OnComplete(() => PlayStopAnimationsForColumn(columnIndex));
-
-            spinTweens[columnIndex] = stopSequence;
-        }
+        outline.textureArray = curiosityOutlineFrames;
+        // ImageAnimation scales its frame interval by frame count divided by speed.
+        outline.AnimationSpeed = curiosityOutlineFrames.Count;
+        outline.gameObject.SetActive(true);
+        outline.StartAnimation();
+        return outline;
     }
 
     #endregion
@@ -921,6 +968,115 @@ public class SlotView : MonoBehaviour
 
     #region Win Line Animation
 
+    internal IEnumerator ShowScatterWheels(List<ServerScatterWheelSpin> spins)
+    {
+        KillWinTweens();
+        if (spins == null || scatterWheelPrefab == null || winSymbolOverlay == null) yield break;
+
+        var cells = new List<(ServerScatterWheelSpin spin, Image symbol, Image intro)>();
+        var winningPositions = new HashSet<int>();
+        bool hasIntro = scatterIntroFrames != null && scatterIntroFrames.Count > 0;
+        foreach (var spin in spins)
+        {
+            if (!scatterWheelPrefab.CanShow(spin) || spin.col < 0 || spin.col >= reelImagesList.Count ||
+                spin.row < 0 || spin.row >= 3) continue;
+
+            var images = reelImagesList[spin.col].images;
+            if (images == null || images.Count <= 2 + spin.row) continue;
+            var symbol = images[2 + spin.row];
+            if (symbol == null || !winningPositions.Add(spin.row * 5 + spin.col)) continue;
+
+            EnableWinBox(spin.col, spin.row);
+            var animObject = WinBox(winAnimationColumns, spin.col, spin.row);
+            Image intro = hasIntro && animObject != null ? animObject.GetComponent<Image>() : null;
+            if (intro != null)
+            {
+                MoveWinAnimationToOverlay(intro.rectTransform);
+                animObject.SetActive(true);
+                animObject.GetComponent<ImageAnimation>()?.StopAnimation();
+                intro.sprite = scatterIntroFrames[0];
+                intro.color = new Color(intro.color.r, intro.color.g, intro.color.b, scatterFadeDuration > 0f ? 0f : 1f);
+                if (scatterFadeDuration > 0f)
+                {
+                    winTweens.Add(intro.DOFade(1f, scatterFadeDuration));
+                    winTweens.Add(symbol.DOFade(0f, scatterFadeDuration));
+                }
+                else
+                {
+                    symbol.color = new Color(symbol.color.r, symbol.color.g, symbol.color.b, 0f);
+                }
+            }
+
+            cells.Add((spin, symbol, intro));
+        }
+
+        if (cells.Count == 0) yield break;
+        cells.Sort((a, b) => a.spin.col == b.spin.col
+            ? a.spin.row.CompareTo(b.spin.row)
+            : a.spin.col.CompareTo(b.spin.col));
+
+        UpdateWinDimming(winningPositions);
+        if (hasIntro)
+        {
+            float fps = Mathf.Max(1f, scatterIntroFps);
+            float duration = scatterIntroFrames.Count / fps;
+            int frame = 0;
+            for (float elapsed = 0f; elapsed < duration; elapsed += Time.deltaTime)
+            {
+                int nextFrame = Mathf.Min((int)(elapsed * fps), scatterIntroFrames.Count - 1);
+                if (nextFrame != frame)
+                {
+                    frame = nextFrame;
+                    foreach (var cell in cells)
+                    {
+                        if (cell.intro != null) cell.intro.sprite = scatterIntroFrames[frame];
+                    }
+                }
+                yield return null;
+            }
+        }
+
+        var wheels = DOTween.Sequence();
+        float slowdownStartTime = scatterNumberRevealDelay + (cells.Count - 1) * scatterNumberRevealInterval +
+            scatterWheelGrowDuration;
+        float minimumSlowdownDuration = Mathf.Max(0.01f, scatterMinimumSlowdownDuration);
+        float firstStopTime = Mathf.Max(scatterFirstStopTime, slowdownStartTime + minimumSlowdownDuration);
+        for (int i = 0; i < cells.Count; i++)
+        {
+            var cell = cells[i];
+            var wheel = Instantiate(scatterWheelPrefab, winSymbolOverlay);
+            wheel.transform.position = cell.symbol.rectTransform.TransformPoint(cell.symbol.rectTransform.rect.center);
+            activeScatterWheels.Add(wheel);
+            float revealTime = scatterNumberRevealDelay + i * scatterNumberRevealInterval;
+            float stopTime = firstStopTime + i * Mathf.Max(0.01f, scatterStopInterval);
+            wheels.Insert(0f, wheel.CreateSpin(cell.spin, revealTime, slowdownStartTime, stopTime, scatterExtraTurns,
+                scatterFadeDuration, scatterPrizeTravelDuration, scatterPrizePulseDuration));
+            wheels.Insert(revealTime, wheel.transform.DOScale(wheel.transform.localScale * scatterWheelTargetScale,
+                scatterWheelGrowDuration).SetEase(Ease.OutQuad));
+
+            cell.symbol.DOKill();
+            if (cell.intro != null)
+            {
+                cell.intro.DOKill();
+                cell.intro.sprite = scatterIntroFrames[scatterIntroFrames.Count - 1];
+                wheels.Insert(0f, cell.intro.DOFade(0f, Mathf.Min(scatterFadeDuration, stopTime)));
+                cell.symbol.color = new Color(cell.symbol.color.r, cell.symbol.color.g, cell.symbol.color.b, 0f);
+            }
+            else
+            {
+                wheels.Insert(0f, cell.symbol.DOFade(0f, Mathf.Min(scatterFadeDuration, stopTime)));
+            }
+        }
+        winTweens.Add(wheels);
+        AudioManager.Instance?.PlayWheelStart();
+        yield return wheels.WaitForCompletion();
+    }
+
+    internal void ClearScatterWheels()
+    {
+        KillWinTweens();
+    }
+
     internal void ShowGngWin(List<WinLine> winLines, double totalWinAmount, IReadOnlyDictionary<int, int> wildMultipliersByPosition)
     {
         KillWinTweens();
@@ -1145,9 +1301,7 @@ public class SlotView : MonoBehaviour
 
             if (loopUntilNextSpin && winSymbolOverlay != null && animGO.transform is RectTransform animationRect)
             {
-                winAnimationParents.Add(animationRect,
-                    (animationRect.parent, animationRect.GetSiblingIndex(), animationRect.anchoredPosition3D));
-                animationRect.SetParent(winSymbolOverlay, true);
+                MoveWinAnimationToOverlay(animationRect);
             }
 
             imageAnim.textureArray = animSprites;
@@ -1212,6 +1366,13 @@ public class SlotView : MonoBehaviour
         {
             yield return new WaitForSeconds(winSymbolLoopDuration);
         }
+    }
+
+    private void MoveWinAnimationToOverlay(RectTransform animationRect)
+    {
+        winAnimationParents.Add(animationRect,
+            (animationRect.parent, animationRect.GetSiblingIndex(), animationRect.anchoredPosition3D));
+        animationRect.SetParent(winSymbolOverlay, true);
     }
 
     private List<Sprite> GetWildMultiplierFrames(int multiplier)
@@ -1495,6 +1656,14 @@ public class SlotView : MonoBehaviour
             tween?.Kill();
         }
         winTweens.Clear();
+
+        foreach (var wheel in activeScatterWheels)
+        {
+            if (wheel == null) continue;
+            wheel.gameObject.SetActive(false);
+            Destroy(wheel.gameObject);
+        }
+        activeScatterWheels.Clear();
 
         if (stopCoroutine && winAnimationCoroutine != null)
         {

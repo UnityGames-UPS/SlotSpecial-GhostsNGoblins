@@ -21,6 +21,8 @@ public class GameManager : MonoBehaviour
     [Header("Win Settings")]
     [SerializeField, Min(0f), Tooltip("Seconds from the start of a GNG win to balance settlement and control unlock or the next Autoplay spin.")]
     private float winSettlementDelay = 3f;
+    [SerializeField, Min(0f), Tooltip("Total seconds for the Scatter Wheel popup, including grow, payout count-up and shrink.")]
+    private float scatterPopupDuration = 1.50f;
     [SerializeField] private double bigWinMultiplierThreshold = 500.0;
     public double BigWinMultiplierThreshold => bigWinMultiplierThreshold;
 
@@ -50,6 +52,7 @@ public class GameManager : MonoBehaviour
     internal bool initializationFailed;
 
     private Coroutine spinCoroutine;
+    private Coroutine scatterWheelCoroutine;
     private bool stopRequested;
     private bool waitingForSpecialWin;
 
@@ -285,8 +288,7 @@ public class GameManager : MonoBehaviour
                 float quickStopWaitTime = 0.5f;
                 yield return new WaitForSeconds(quickStopWaitTime);
 
-                // GNG win effects use the landed reel cells.
-                if (lastResult?.usesGngPaylines == true && lastResult.winAmount > 0 && slotView.IsSpinning())
+                if (slotView.IsSpinning())
                 {
                     yield return new WaitUntil(() => !slotView.IsSpinning());
                 }
@@ -295,7 +297,7 @@ public class GameManager : MonoBehaviour
             }
             else
             {
-                slotView.StopSpin(lastResult.resultMatrix, OnReelsStoppedComplete);
+                slotView.StopSpin(lastResult.resultMatrix, OnReelsStoppedComplete, lastResult.curiosityColumns);
             }
         }
         else
@@ -306,6 +308,14 @@ public class GameManager : MonoBehaviour
 
     private void OnReelsStoppedComplete()
     {
+        if (lastResult?.scatterWheel?.triggered == true)
+        {
+            currentState = GameState.ShowingWin;
+            uiManager.DisableControlsDuringWinAnimation();
+            scatterWheelCoroutine = StartCoroutine(PresentScatterWheel(lastResult));
+            return;
+        }
+
         if (lastResult?.usesGngPaylines == true && lastResult.winAmount > 0)
         {
             currentState = GameState.ShowingWin;
@@ -357,6 +367,37 @@ public class GameManager : MonoBehaviour
             uiManager.OnSpinStopping(lastResult);
             currentState = GameState.Idle;
             OnWinAnimationComplete();
+        }
+    }
+
+    private IEnumerator PresentScatterWheel(SpinResult result)
+    {
+        if (slotView != null)
+        {
+            yield return slotView.ShowScatterWheels(result.scatterWheel.spins);
+        }
+
+        yield return uiManager.ShowScatterWheelPopup(result.scatterWheel.winInCash, scatterPopupDuration);
+
+        if (result.winAmount > 0)
+        {
+            uiManager.OnGngWinPresentationStarted(result.winAmount, allowAutoplayStop: false);
+            slotView?.ShowGngWin(result.winLines, result.winAmount, result.wildMultipliersByPosition);
+            float lineWinDuration = Mathf.Max(winSettlementDelay, slotView != null ? slotView.WinTextDuration : 0f);
+            if (lineWinDuration > 0f)
+            {
+                yield return new WaitForSeconds(lineWinDuration);
+            }
+        }
+        else
+        {
+            slotView?.ClearScatterWheels();
+        }
+
+        scatterWheelCoroutine = null;
+        if (currentState == GameState.ShowingWin && lastResult == result)
+        {
+            ProcessSpinResult();
         }
     }
 
@@ -809,6 +850,14 @@ public class GameManager : MonoBehaviour
         {
             StopCoroutine(spinCoroutine);
             spinCoroutine = null;
+        }
+
+        if (scatterWheelCoroutine != null)
+        {
+            StopCoroutine(scatterWheelCoroutine);
+            scatterWheelCoroutine = null;
+            uiManager.HideScatterWheelPopup();
+            slotView?.ClearScatterWheels();
         }
 
         wasAutoPlayingBeforeFreeSpins = false;
