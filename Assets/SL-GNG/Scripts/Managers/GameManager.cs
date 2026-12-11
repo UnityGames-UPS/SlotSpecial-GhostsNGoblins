@@ -13,6 +13,14 @@ public class GameManager : MonoBehaviour
     [SerializeField, Tooltip("GNG Ultra Wheel controllers in backend wheel order.")]
     private WheelSpinController[] ultraWheelControllers;
 
+    [Header("Ultra Wheel Stops")]
+    [SerializeField, Min(0f), Tooltip("Minimum seconds from Start until the first selected Ultra Wheel finishes stopping.")]
+    private float ultraWheelMinimumSpinTime = 1.15f;
+    [SerializeField, Min(0.01f), Tooltip("Seconds between Ultra Wheel stops, in descending wheel order.")]
+    private float ultraWheelStopInterval = 0.50f;
+    [SerializeField, Min(0.05f), Tooltip("Seconds each selected wheel takes to slow down onto its winning wedge.")]
+    private float ultraWheelSlowdownDuration = 1.50f;
+
     [Header("Spin Settings")]
     [SerializeField] private float normalSpinDuration = 3.5f;
     [SerializeField] private float turboSpinDuration = 2.0f;
@@ -29,6 +37,7 @@ public class GameManager : MonoBehaviour
     internal GameConfig gameConfig;
     internal PlayerData playerData;
     internal SpinResult lastResult;
+    internal bool HasPendingUltraWheelBonus => lastResult?.ultraWheel?.StartsBonus == true;
 
     internal GameState currentState;
     internal SpinSpeed currentSpinSpeed;
@@ -53,6 +62,11 @@ public class GameManager : MonoBehaviour
 
     private Coroutine spinCoroutine;
     private Coroutine scatterWheelCoroutine;
+    private Coroutine ultraWheelCoroutine;
+    private ServerUltraWheelResult ultraWheelSelection;
+    private double? ultraWheelFinalBalance;
+    private double ultraWheelCashWin;
+    private float ultraWheelSpinStartedAt;
     private bool stopRequested;
     private bool waitingForSpecialWin;
 
@@ -308,11 +322,20 @@ public class GameManager : MonoBehaviour
 
     private void OnReelsStoppedComplete()
     {
+        bool startsUltraWheel = HasPendingUltraWheelBonus;
+        if (startsUltraWheel && isAutoPlaying) StopAutoPlay();
+
         if (lastResult?.scatterWheel?.triggered == true)
         {
             currentState = GameState.ShowingWin;
             uiManager.DisableControlsDuringWinAnimation();
             scatterWheelCoroutine = StartCoroutine(PresentScatterWheel(lastResult));
+            return;
+        }
+
+        if (startsUltraWheel)
+        {
+            BeginUltraWheel(lastResult.ultraWheel);
             return;
         }
 
@@ -379,6 +402,13 @@ public class GameManager : MonoBehaviour
 
         yield return uiManager.ShowScatterWheelPopup(result.scatterWheel.winInCash, scatterPopupDuration);
 
+        if (result.ultraWheel?.StartsBonus == true)
+        {
+            scatterWheelCoroutine = null;
+            BeginUltraWheel(result.ultraWheel);
+            yield break;
+        }
+
         if (result.winAmount > 0)
         {
             uiManager.OnGngWinPresentationStarted(result.winAmount, allowAutoplayStop: false);
@@ -391,7 +421,7 @@ public class GameManager : MonoBehaviour
         }
         else
         {
-            slotView?.ClearScatterWheels();
+            slotView?.ClearFeatureWinOverlays();
         }
 
         scatterWheelCoroutine = null;
@@ -399,6 +429,232 @@ public class GameManager : MonoBehaviour
         {
             ProcessSpinResult();
         }
+    }
+
+    private void BeginUltraWheel(ServerUltraWheelResult trigger)
+    {
+        currentState = GameState.UltraWheelIntro;
+        uiManager.DisableControlsDuringWinAnimation();
+        ultraWheelSelection = null;
+        ultraWheelFinalBalance = null;
+        ultraWheelCoroutine = StartCoroutine(PresentUltraWheelTrigger(trigger));
+    }
+
+    private IEnumerator PresentUltraWheelTrigger(ServerUltraWheelResult trigger)
+    {
+        if (slotView != null)
+        {
+            yield return slotView.ShowUltraWheelTrigger(trigger.positions);
+        }
+
+        yield return uiManager.PresentUltraWheelIntroTitle();
+        currentState = GameState.UltraWheelAwaitingMiniSpin;
+        uiManager.ShowUltraMiniReelPrompt();
+        ultraWheelCoroutine = null;
+    }
+
+    internal bool TryRequestUltraMiniSpin()
+    {
+        if (currentState != GameState.UltraWheelAwaitingMiniSpin) return false;
+        if (!socketManager.isConnected) return true;
+
+        currentState = GameState.UltraWheelMiniReels;
+        uiManager.StartUltraMiniReels();
+        ultraWheelCoroutine = StartCoroutine(FinishUltraMiniReels());
+        socketManager.SendUltraWheelBonusRequest();
+        return true;
+    }
+
+    internal void OnUltraWheelBonusResult(ServerUltraWheelResult result, double? serverBalance, double grandTotalWin)
+    {
+        if (currentState == GameState.UltraWheelSpinning && ultraWheelFinalBalance == null && result.HasWheelPayout)
+        {
+            ReceiveUltraWheelPayout(result, serverBalance, grandTotalWin);
+            return;
+        }
+
+        if (currentState != GameState.UltraWheelMiniReels || ultraWheelSelection != null || !result.HasWheelSelection)
+            return;
+
+        if (!IsValidUltraWheelSelection(result.bonusStop))
+        {
+            popupManager?.ShowServerError("The server returned an invalid Ultra Wheel selection.");
+            return;
+        }
+        ultraWheelSelection = result;
+    }
+
+    private static bool IsValidUltraWheelSelection(IReadOnlyList<int> selection)
+    {
+        if (selection == null || selection.Count == 0 || selection.Count > 3) return false;
+
+        var selectedWheels = new HashSet<int>();
+        foreach (int value in selection)
+        {
+            if (value < 1 || value > 3 || !selectedWheels.Add(value)) return false;
+        }
+        return true;
+    }
+
+    internal bool RejectUltraMiniSpin()
+    {
+        if (currentState != GameState.UltraWheelMiniReels || ultraWheelSelection != null) return false;
+
+        if (ultraWheelCoroutine != null) StopCoroutine(ultraWheelCoroutine);
+        ultraWheelCoroutine = null;
+        currentState = GameState.UltraWheelAwaitingMiniSpin;
+        uiManager.ShowUltraMiniReelLayout();
+        uiManager.ShowUltraMiniReelPrompt();
+        return true;
+    }
+
+    private IEnumerator FinishUltraMiniReels()
+    {
+        yield return new WaitUntil(() => ultraWheelSelection != null);
+        yield return uiManager.PresentUltraMiniReelLanding(ultraWheelSelection.bonusStop);
+        currentState = GameState.UltraWheelAwaitingWheelSpin;
+        uiManager.SetUltraWheelStartInteractable(true);
+        ultraWheelCoroutine = null;
+    }
+
+    internal bool TryRequestUltraWheelSpin()
+    {
+        if (currentState != GameState.UltraWheelAwaitingWheelSpin) return false;
+        if (!socketManager.isConnected) return true;
+
+        currentState = GameState.UltraWheelSpinning;
+        uiManager.SetUltraWheelStartInteractable(false);
+        ultraWheelSpinStartedAt = Time.time;
+        foreach (int wheel in ultraWheelSelection.bonusStop)
+        {
+            ultraWheelControllers[wheel - 1].StartUltraSpin();
+        }
+        socketManager.SendUltraWheelBonusRequest();
+        return true;
+    }
+
+    internal bool RejectUltraWheelSpin()
+    {
+        if (currentState != GameState.UltraWheelSpinning || ultraWheelFinalBalance != null) return false;
+
+        foreach (int wheel in ultraWheelSelection.bonusStop)
+        {
+            ultraWheelControllers[wheel - 1].ResetUltraSpin();
+        }
+        currentState = GameState.UltraWheelAwaitingWheelSpin;
+        uiManager.SetUltraWheelStartInteractable(true);
+        return true;
+    }
+
+    private void ReceiveUltraWheelPayout(ServerUltraWheelResult result, double? serverBalance, double grandTotalWin)
+    {
+        if (!(result.winInCash is double winCash) || winCash < 0 || double.IsNaN(winCash) || double.IsInfinity(winCash) ||
+            !(serverBalance is double balance) || double.IsNaN(balance) || double.IsInfinity(balance) ||
+            !TryGetUltraWheelStops(result, out var stops))
+        {
+            popupManager?.ShowServerError("The server returned an invalid Ultra Wheel payout.");
+            return;
+        }
+
+        ultraWheelFinalBalance = balance;
+        ultraWheelCashWin = winCash;
+        double roundWin = GetUltraRoundWin(lastResult, winCash);
+        if (grandTotalWin > 0 && System.Math.Abs(grandTotalWin - winCash) > 0.000001 &&
+            System.Math.Abs(grandTotalWin - roundWin) > 0.000001)
+        {
+            Debug.LogWarning("[Ultra Wheel] The reported total differs from the bonus payout and the combined round payout.");
+        }
+        ultraWheelCoroutine = StartCoroutine(PresentUltraWheelStops(stops));
+    }
+
+    private bool TryGetUltraWheelStops(ServerUltraWheelResult result,
+        out List<(int wheelIndex, int visualSegment, double wedgeValue)> stops)
+    {
+        stops = new List<(int wheelIndex, int visualSegment, double wedgeValue)>();
+        var selectedWheels = new HashSet<int>(ultraWheelSelection.bonusStop);
+        int count = selectedWheels.Count;
+        if (result.wheelIndex?.Count != count || result.sliceIndex?.Count != count ||
+            result.wheelMultiplier?.Count != count) return false;
+
+        for (int i = 0; i < count; i++)
+        {
+            int index = result.wheelIndex[i];
+            if (index < 0 || index >= ultraWheelControllers.Length || !selectedWheels.Remove(index + 1))
+                return false;
+
+            double wedgeValue = result.wheelMultiplier[i];
+            int visualSegment = ultraWheelControllers[index].FindUltraVisualSegment(result.sliceIndex[i]);
+            if (visualSegment < 0 || wedgeValue < 0 || double.IsNaN(wedgeValue) || double.IsInfinity(wedgeValue))
+                return false;
+
+            stops.Add((index, visualSegment, wedgeValue));
+        }
+        stops.Sort((a, b) => b.wheelIndex.CompareTo(a.wheelIndex));
+        return true;
+    }
+
+    private IEnumerator PresentUltraWheelStops(List<(int wheelIndex, int visualSegment, double wedgeValue)> stops)
+    {
+        float slowdown = Mathf.Max(0.05f, ultraWheelSlowdownDuration);
+        float rollRemaining = ultraWheelMinimumSpinTime - slowdown - (Time.time - ultraWheelSpinStartedAt);
+        if (rollRemaining > 0f) yield return new WaitForSeconds(rollRemaining);
+
+        var prizes = new Dictionary<int, double>();
+        int remainingStops = stops.Count;
+        for (int i = 0; i < stops.Count; i++)
+        {
+            if (i > 0) yield return new WaitForSeconds(Mathf.Max(0.01f, ultraWheelStopInterval));
+
+            var stop = stops[i];
+            prizes.Add(stop.wheelIndex, stop.wedgeValue);
+            ultraWheelControllers[stop.wheelIndex].LandUltraSpin(stop.visualSegment, slowdown, () => remainingStops--);
+        }
+        yield return new WaitUntil(() => remainingStops == 0);
+
+        currentState = GameState.UltraWheelShowingPayout;
+        yield return uiManager.ShowUltraWheelPayout(prizes, ultraWheelCashWin);
+        yield return uiManager.ReturnFromUltraWheels();
+        currentState = GameState.UltraWheelAwaitingTake;
+        uiManager.EnableUltraWheelTake();
+        ultraWheelCoroutine = null;
+    }
+
+    internal bool TryTakeUltraWheel()
+    {
+        if (currentState != GameState.UltraWheelAwaitingTake || ultraWheelFinalBalance == null) return false;
+
+        currentState = GameState.ShowingWin;
+        ultraWheelCoroutine = StartCoroutine(FinishUltraWheelPayout(lastResult, ultraWheelFinalBalance.Value));
+        return true;
+    }
+
+    private IEnumerator FinishUltraWheelPayout(SpinResult result, double serverBalance)
+    {
+        yield return uiManager.AnimateUltraWheelTake();
+
+        uiManager.CloseUltraWheelViews();
+        result.playerData.balance = serverBalance;
+        result.grandTotalWin = GetUltraRoundWin(result, ultraWheelCashWin);
+        ultraWheelFinalBalance = null;
+        ultraWheelSelection = null;
+        ultraWheelCoroutine = null;
+
+        if (result.winAmount > 0)
+        {
+            uiManager.OnGngWinPresentationStarted(result.winAmount, allowAutoplayStop: false);
+            slotView?.ShowGngWin(result.winLines, result.winAmount, result.wildMultipliersByPosition);
+            StartCoroutine(SettleGngWin(result));
+        }
+        else
+        {
+            ProcessSpinResult();
+        }
+    }
+
+    private static double GetUltraRoundWin(SpinResult result, double ultraWin)
+    {
+        double scatterWin = result.scatterWheel?.triggered == true ? result.scatterWheel.winInCash : 0;
+        return result.winAmount + scatterWin + ultraWin;
     }
 
     private IEnumerator SettleGngWin(SpinResult result)
@@ -619,7 +875,8 @@ public class GameManager : MonoBehaviour
     {
         playerData = lastResult.playerData;
 
-        uiManager.OnSpinCompleted(lastResult);
+        // The Ultra Wheel round already displayed each win as it was presented.
+        uiManager.OnSpinCompleted(HasPendingUltraWheelBonus ? null : lastResult);
 
         // Extract server-authoritative values before nullifying lastResult
         int serverSpinsRemaining = lastResult.serverSpinsRemaining;
@@ -857,7 +1114,18 @@ public class GameManager : MonoBehaviour
             StopCoroutine(scatterWheelCoroutine);
             scatterWheelCoroutine = null;
             uiManager.HideScatterWheelPopup();
-            slotView?.ClearScatterWheels();
+            slotView?.ClearFeatureWinOverlays();
+        }
+
+        if (HasPendingUltraWheelBonus)
+        {
+            if (ultraWheelCoroutine != null) StopCoroutine(ultraWheelCoroutine);
+            ultraWheelCoroutine = null;
+            ultraWheelSelection = null;
+            ultraWheelFinalBalance = null;
+            uiManager.CloseUltraWheelViews();
+            slotView?.ClearFeatureWinOverlays();
+            lastResult = null;
         }
 
         wasAutoPlayingBeforeFreeSpins = false;

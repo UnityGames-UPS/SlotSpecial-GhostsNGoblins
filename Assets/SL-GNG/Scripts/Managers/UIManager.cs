@@ -10,6 +10,13 @@ using UnityEngine.EventSystems;
 
 public class UIManager : MonoBehaviour
 {
+    [System.Serializable]
+    private sealed class UltraWheelPayoutIcon
+    {
+        public GameObject icon;
+        public TMP_Text wedgeValueText;
+    }
+
     [Header("References")]
     [SerializeField] private GameManager gameManager;
     [SerializeField] private PopupManager popupManager;
@@ -60,6 +67,60 @@ public class UIManager : MonoBehaviour
     [SerializeField] private Button wheelSpinButtonPortrait2;
     [SerializeField] private Transform wheelTitleTransformPortrait;
     
+    [Header("Ultra Wheel Intro Title")]
+    [SerializeField] private RectTransform ultraWheelIntroTitle;
+    [SerializeField, Min(0f), Tooltip("Seconds for the Ultra Wheel title to grow over the base reels.")]
+    private float ultraWheelTitleGrowDuration = 0.3f;
+    [SerializeField, Min(0f), Tooltip("Seconds to hold the title before showing the mini reels.")]
+    private float ultraWheelTitleHoldDuration = 0.5f;
+    [SerializeField, Min(0f), Tooltip("Seconds for the title to shrink over the mini reels before Part 1 opens.")]
+    private float ultraWheelTitleShrinkDuration = 0.3f;
+
+    private Sequence ultraWheelTitleSequence;
+    private Vector3 ultraWheelTitleHomeScale;
+
+    [Header("Ultra Wheel Mini Reels")]
+    [SerializeField] private CanvasGroup ultraBaseReels;
+    [SerializeField] private GameObject ultraWheelPopupContent;
+    [SerializeField] private GameObject ultraMiniReelPrompt;
+    [SerializeField] private UltraWheelMiniReelView ultraMiniReelView;
+    [SerializeField] private RectTransform ultraWheelScreen;
+    [SerializeField, Min(0f), Tooltip("Seconds for the red mini-reel frame to shake before it slides away.")]
+    private float ultraMiniReelShakeDuration = 0.35f;
+    [SerializeField, Min(0f), Tooltip("Seconds for each slide between the mini reels and the Ultra Wheels.")]
+    private float ultraWheelSlideDuration = 0.45f;
+
+    private Sequence ultraWheelTransition;
+    private bool ultraViewsOpen;
+    private float ultraBaseReelAlpha;
+    private bool ultraBaseReelsBlockedRaycasts;
+    private bool ultraLogoWasVisible;
+    private Vector2 ultraMiniReelsHome;
+    private Vector2 ultraWheelScreenHome;
+    private Vector2 ultraBaseReelsHome;
+    private Vector3 ultraPopupHomeScale;
+    private Tween ultraPopupScaleTween;
+
+    [Header("Ultra Wheel Popup")]
+    [SerializeField] private GameObject ultraWheelPayout;
+    [SerializeField, Tooltip("Payout icons and their labels in Wheel 1, Wheel 2, Wheel 3 order.")]
+    private UltraWheelPayoutIcon[] ultraWheelPayoutIcons;
+    [SerializeField] private TMP_Text ultraWheelTotalWinText;
+    [SerializeField, Min(0f), Tooltip("Seconds for Uni_Popup to grow to its scene scale in either Ultra Wheel part.")]
+    private float ultraPopupGrowDuration = 0.30f;
+    [SerializeField, Min(0f), Tooltip("Seconds for Uni_Popup to shrink to zero when Take is pressed.")]
+    private float ultraPopupShrinkDuration = 0.30f;
+    [SerializeField, Min(0f), Tooltip("Seconds for the Ultra Wheel popup to count up to its cash payout.")]
+    private float ultraWheelCountUpDuration = 1f;
+
+    [Header("Ultra Wheel Return")]
+    [SerializeField, Min(0f), Tooltip("Seconds for the Ultra Wheels to slide down after the payout count-up.")]
+    private float ultraWheelsSlideDownDuration = 0.45f;
+    [SerializeField, Min(0f), Tooltip("Seconds for the base reels to slide up after the Ultra Wheels leave.")]
+    private float ultraBaseReelsSlideUpDuration = 0.45f;
+
+    private Tween ultraWheelCountUp;
+
     [Header("Money Bag Bonus")]
     [SerializeField] private MoneyBagController moneyBagController;
 
@@ -292,6 +353,7 @@ public class UIManager : MonoBehaviour
     private void OnDisable()
     {
         OrientationChange.OnOrientationChanged -= HandleOrientationChangedForWheelButtons;
+        CloseUltraWheelViews();
         HideScatterWheelPopup();
     }
 
@@ -329,6 +391,7 @@ public class UIManager : MonoBehaviour
         if (uwpWinTween != null) { uwpWinTween.Kill(); uwpWinTween = null; }
         if (starFountain != null) starFountain.StopStarBurst();
         if (universalWinPopup) universalWinPopup.SetActive(false);
+        if (ultraWheelPopupContent) ultraWheelPopupContent.SetActive(false);
         HideScatterWheelPopup();
 
         if (freeSpinCountContainer) freeSpinCountContainer.SetActive(false);
@@ -642,6 +705,7 @@ public class UIManager : MonoBehaviour
     internal IEnumerator ShowScatterWheelPopup(double winAmount, float duration)
     {
         HideScatterWheelPopup();
+        UpdateWinDisplay(winAmount);
         if (scatterWheelPopup == null || duration <= 0f) yield break;
 
         float growDuration = Mathf.Max(0f, scatterPopupGrowDuration);
@@ -688,8 +752,18 @@ public class UIManager : MonoBehaviour
             return;
         }
 
-        string digits = amount.ToString("0.###", CultureInfo.InvariantCulture);
-        var label = new StringBuilder();
+        SetPopupNumber(amountText, amount.ToString("0.###", CultureInfo.InvariantCulture));
+    }
+
+    private static void SetPopupNumber(TMP_Text amountText, string digits)
+    {
+        if (amountText.spriteAsset == null || string.IsNullOrEmpty(digits))
+        {
+            amountText.text = digits;
+            return;
+        }
+
+        var label = new StringBuilder(digits.Length * 18);
         foreach (char digit in digits)
         {
             int spriteIndex = digit == '.' ? 10 : digit - '0';
@@ -710,6 +784,255 @@ public class UIManager : MonoBehaviour
             scatterWheelPopup.SetActive(false);
             if (restoreScale) scatterWheelPopup.transform.localScale = scatterPopupOpenScale;
         }
+    }
+
+    internal IEnumerator PresentUltraWheelIntroTitle()
+    {
+        if (ultraWheelIntroTitle == null)
+        {
+            ShowUltraMiniReelLayout();
+            yield break;
+        }
+
+        ultraWheelTitleHomeScale = ultraWheelIntroTitle.localScale;
+        ultraWheelIntroTitle.localScale = Vector3.zero;
+        ultraWheelIntroTitle.gameObject.SetActive(true);
+
+        ultraWheelTitleSequence = DOTween.Sequence();
+        ultraWheelTitleSequence.Append(ultraWheelIntroTitle.DOScale(ultraWheelTitleHomeScale, ultraWheelTitleGrowDuration)
+            .SetEase(Ease.OutCubic));
+        ultraWheelTitleSequence.AppendInterval(ultraWheelTitleHoldDuration);
+        ultraWheelTitleSequence.AppendCallback(ShowUltraMiniReelLayout);
+        ultraWheelTitleSequence.Append(ultraWheelIntroTitle.DOScale(Vector3.zero, ultraWheelTitleShrinkDuration)
+            .SetEase(Ease.InCubic));
+
+        yield return ultraWheelTitleSequence.WaitForCompletion();
+        HideUltraWheelIntroTitle();
+    }
+
+    private void HideUltraWheelIntroTitle()
+    {
+        if (ultraWheelTitleSequence == null) return;
+
+        ultraWheelTitleSequence.Kill();
+        ultraWheelTitleSequence = null;
+        if (ultraWheelIntroTitle != null)
+        {
+            ultraWheelIntroTitle.gameObject.SetActive(false);
+            ultraWheelIntroTitle.localScale = ultraWheelTitleHomeScale;
+        }
+    }
+
+    internal void ShowUltraMiniReelLayout()
+    {
+        if (!ultraViewsOpen)
+        {
+            ultraViewsOpen = true;
+            ultraBaseReelAlpha = ultraBaseReels.alpha;
+            ultraBaseReelsBlockedRaycasts = ultraBaseReels.blocksRaycasts;
+            ultraLogoWasVisible = gameLogoObject != null && gameLogoObject.activeSelf;
+            ultraMiniReelsHome = ((RectTransform)ultraMiniReelView.transform).anchoredPosition;
+            ultraWheelScreenHome = ultraWheelScreen.anchoredPosition;
+            ultraBaseReelsHome = ((RectTransform)ultraBaseReels.transform).anchoredPosition;
+            ultraPopupHomeScale = UltraPopupRoot.localScale;
+            ultraBaseReels.alpha = 0f;
+            ultraBaseReels.blocksRaycasts = false;
+            if (gameLogoObject != null) gameLogoObject.SetActive(false);
+        }
+
+        HideScatterWheelPopup();
+        ultraWheelPayout.SetActive(false);
+        ultraMiniReelView.ShowPrompt();
+    }
+
+    internal void ShowUltraMiniReelPrompt()
+    {
+        ultraMiniReelPrompt.SetActive(true);
+        OpenUltraPopup();
+        SetBetControlsEnabled(false);
+        SetSpinStopButtonStates(isSpinningState: false, isInteractable: true);
+    }
+
+    internal void StartUltraMiniReels()
+    {
+        HideUltraPopup();
+        SetSpinStopButtonStates(isSpinningState: false, isInteractable: false);
+        ultraMiniReelView.StartRolling();
+    }
+
+    internal IEnumerator PresentUltraMiniReelLanding(IReadOnlyList<int> selectedWheels)
+    {
+        yield return ultraMiniReelView.Land(selectedWheels);
+
+        var miniReels = (RectTransform)ultraMiniReelView.transform;
+        float slideDistance = UltraWheelSlideDistance;
+        ultraWheelScreen.anchoredPosition = ultraWheelScreenHome + Vector2.down * slideDistance;
+
+        ultraWheelTransition = DOTween.Sequence();
+        if (ultraMiniReelShakeDuration > 0f)
+        {
+            ultraWheelTransition.Append(miniReels.DOShakeAnchorPos(ultraMiniReelShakeDuration,
+                new Vector2(14f, 4f), vibrato: 15, snapping: false));
+        }
+        ultraWheelTransition.Append(miniReels.DOAnchorPosY(ultraMiniReelsHome.y - slideDistance, ultraWheelSlideDuration)
+            .SetEase(Ease.InQuad));
+        ultraWheelTransition.AppendCallback(() =>
+        {
+            miniReels.gameObject.SetActive(false);
+            ultraWheelScreen.gameObject.SetActive(true);
+        });
+        ultraWheelTransition.Append(ultraWheelScreen.DOAnchorPos(ultraWheelScreenHome, ultraWheelSlideDuration)
+            .SetEase(Ease.OutQuad));
+        yield return ultraWheelTransition.WaitForCompletion();
+        ultraWheelTransition = null;
+
+        SetButtonActive(spinButton, spinButtonPortrait, false);
+        SetButtonActive(wheelSpinButton, wheelSpinButtonPortrait, true);
+        SetButtonInteractable(wheelSpinButton, wheelSpinButtonPortrait, false);
+    }
+
+    internal void SetUltraWheelStartInteractable(bool interactable)
+    {
+        SetButtonInteractable(wheelSpinButton, wheelSpinButtonPortrait, interactable);
+    }
+
+    internal IEnumerator ShowUltraWheelPayout(IReadOnlyDictionary<int, double> prizes, double winAmount)
+    {
+        UpdateWinDisplay(winAmount);
+        for (int i = 0; i < ultraWheelPayoutIcons.Length; i++)
+        {
+            bool selected = prizes.TryGetValue(i, out double value);
+            var payoutIcon = ultraWheelPayoutIcons[i];
+            payoutIcon.icon.SetActive(true);
+            SetPopupNumber(payoutIcon.wedgeValueText, selected
+                ? value.ToString("0.################", CultureInfo.InvariantCulture)
+                : string.Empty);
+        }
+
+        SetButtonActive(wheelSpinButton, wheelSpinButtonPortrait, false);
+        SetButtonActive(uwpTakeButton, uwpTakeButtonPortrait, true);
+        SetButtonInteractable(uwpTakeButton, uwpTakeButtonPortrait, false);
+        SetPopupNumber(ultraWheelTotalWinText, "0.00");
+        ultraWheelPayout.SetActive(true);
+        Tween opening = OpenUltraPopup();
+
+        if (ultraWheelCountUpDuration > 0f)
+        {
+            ultraWheelCountUp = DOVirtual.Float(0f, 1f, ultraWheelCountUpDuration, progress =>
+                SetPopupNumber(ultraWheelTotalWinText, (winAmount * progress).ToString("0.00#", CultureInfo.InvariantCulture)))
+                .SetEase(Ease.Linear);
+            yield return ultraWheelCountUp.WaitForCompletion();
+            ultraWheelCountUp = null;
+        }
+
+        SetPopupNumber(ultraWheelTotalWinText, winAmount.ToString("0.00#", CultureInfo.InvariantCulture));
+        if (opening != null && opening.IsActive()) yield return opening.WaitForCompletion();
+    }
+
+    internal IEnumerator ReturnFromUltraWheels()
+    {
+        var baseReels = (RectTransform)ultraBaseReels.transform;
+        baseReels.anchoredPosition = ultraBaseReelsHome + Vector2.down * UltraWheelSlideDistance;
+
+        ultraWheelTransition = DOTween.Sequence();
+        ultraWheelTransition.Append(ultraWheelScreen.DOAnchorPosY(
+            ultraWheelScreenHome.y - UltraWheelSlideDistance, ultraWheelsSlideDownDuration).SetEase(Ease.InQuad));
+        ultraWheelTransition.AppendCallback(() =>
+        {
+            ultraWheelScreen.gameObject.SetActive(false);
+            ultraBaseReels.alpha = ultraBaseReelAlpha;
+        });
+        ultraWheelTransition.Append(baseReels.DOAnchorPos(ultraBaseReelsHome, ultraBaseReelsSlideUpDuration)
+            .SetEase(Ease.OutQuad));
+        yield return ultraWheelTransition.WaitForCompletion();
+        ultraWheelTransition = null;
+
+        if (gameLogoObject != null) gameLogoObject.SetActive(ultraLogoWasVisible);
+    }
+
+    internal IEnumerator AnimateUltraWheelTake()
+    {
+        SetButtonInteractable(uwpTakeButton, uwpTakeButtonPortrait, false);
+        Tween closing = AnimateUltraPopupScale(Vector3.zero, ultraPopupShrinkDuration, Ease.InCubic);
+        if (closing != null && closing.IsActive()) yield return closing.WaitForCompletion();
+    }
+
+    internal void EnableUltraWheelTake()
+    {
+        SetButtonInteractable(uwpTakeButton, uwpTakeButtonPortrait, true);
+    }
+
+    private Transform UltraPopupRoot => ultraWheelPopupContent.transform.parent;
+    private float UltraWheelSlideDistance => ultraWheelScreen.rect.height + Mathf.Abs(ultraWheelScreenHome.y);
+
+    private Tween OpenUltraPopup()
+    {
+        UltraPopupRoot.localScale = Vector3.zero;
+        ultraWheelPopupContent.SetActive(true);
+        UltraPopupRoot.gameObject.SetActive(true);
+        return AnimateUltraPopupScale(ultraPopupHomeScale, ultraPopupGrowDuration, Ease.OutCubic);
+    }
+
+    private Tween AnimateUltraPopupScale(Vector3 targetScale, float duration, Ease ease)
+    {
+        ultraPopupScaleTween?.Kill();
+        ultraPopupScaleTween = null;
+        if (duration <= 0f)
+        {
+            UltraPopupRoot.localScale = targetScale;
+            return null;
+        }
+
+        ultraPopupScaleTween = UltraPopupRoot.DOScale(targetScale, duration).SetEase(ease);
+        return ultraPopupScaleTween;
+    }
+
+    private void HideUltraPopup()
+    {
+        ultraPopupScaleTween?.Kill();
+        ultraPopupScaleTween = null;
+        // The popup may already be destroyed when OnDisable runs during scene unload.
+        Transform popupRoot = ultraWheelPopupContent != null ? UltraPopupRoot : null;
+        if (popupRoot != null) popupRoot.gameObject.SetActive(false);
+        if (ultraMiniReelPrompt != null) ultraMiniReelPrompt.SetActive(false);
+        if (ultraWheelPayout != null) ultraWheelPayout.SetActive(false);
+        if (ultraWheelPopupContent != null) ultraWheelPopupContent.SetActive(false);
+        if (popupRoot != null) popupRoot.localScale = ultraPopupHomeScale;
+    }
+
+    internal void CloseUltraWheelViews()
+    {
+        HideUltraWheelIntroTitle();
+        if (!ultraViewsOpen) return;
+
+        ultraViewsOpen = false;
+        ultraWheelTransition?.Kill();
+        ultraWheelTransition = null;
+        ultraWheelCountUp?.Kill();
+        ultraWheelCountUp = null;
+        SetButtonActive(uwpTakeButton, uwpTakeButtonPortrait, false);
+        HideUltraPopup();
+        if (ultraMiniReelView != null)
+        {
+            ultraMiniReelView.gameObject.SetActive(false);
+            ((RectTransform)ultraMiniReelView.transform).anchoredPosition = ultraMiniReelsHome;
+        }
+
+        if (ultraWheelScreen != null)
+        {
+            ultraWheelScreen.gameObject.SetActive(false);
+            ultraWheelScreen.anchoredPosition = ultraWheelScreenHome;
+        }
+
+        if (ultraBaseReels != null)
+        {
+            ultraBaseReels.alpha = ultraBaseReelAlpha;
+            ultraBaseReels.blocksRaycasts = ultraBaseReelsBlockedRaycasts;
+            ((RectTransform)ultraBaseReels.transform).anchoredPosition = ultraBaseReelsHome;
+        }
+
+        if (gameLogoObject != null) gameLogoObject.SetActive(ultraLogoWasVisible);
+        SetButtonActive(wheelSpinButton, wheelSpinButtonPortrait, false);
     }
 
     internal void OnSpinStopping(SpinResult result = null)
@@ -787,6 +1110,8 @@ public class UIManager : MonoBehaviour
 
     public void OnSpinButtonPressed()
     {
+        if (gameManager.TryRequestUltraMiniSpin()) return;
+
         if (gameManager.isAutoPlaying)
         {
             AudioManager.Instance?.PlayAutoplayStop();
@@ -1572,6 +1897,12 @@ public class UIManager : MonoBehaviour
 
     private void OnWheelSpinClicked()
     {
+        if (ultraViewsOpen)
+        {
+            gameManager.TryRequestUltraWheelSpin();
+            return;
+        }
+
         if (wheelSpinTriggered) return;
         wheelSpinTriggered = true;
         SetButtonInteractable(wheelSpinButton, wheelSpinButtonPortrait, false);
@@ -2018,6 +2349,12 @@ public class UIManager : MonoBehaviour
     {
         AudioManager.Instance?.StopWinObjectBg();
         AudioManager.Instance?.PlayTakeButton();
+        if (ultraViewsOpen)
+        {
+            gameManager.TryTakeUltraWheel();
+            return;
+        }
+
         CloseUniversalWinPopup();
     }
 

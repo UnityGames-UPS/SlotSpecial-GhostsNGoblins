@@ -12,6 +12,7 @@ public class WheelSpinControllerEditor : Editor
     SerializedProperty spinDuration;
     SerializedProperty extraSpins;
     SerializedProperty spinEase;
+    SerializedProperty ultraSecondsPerTurn;
     SerializedProperty alignmentOffset;
     SerializedProperty textRadius;
     SerializedProperty faceOutward;
@@ -25,6 +26,7 @@ public class WheelSpinControllerEditor : Editor
         spinDuration = serializedObject.FindProperty("spinDuration");
         extraSpins = serializedObject.FindProperty("extraSpins");
         spinEase = serializedObject.FindProperty("spinEase");
+        ultraSecondsPerTurn = serializedObject.FindProperty("ultraSecondsPerTurn");
         alignmentOffset = serializedObject.FindProperty("alignmentOffset");
         textRadius = serializedObject.FindProperty("textRadius");
         faceOutward = serializedObject.FindProperty("faceOutward");
@@ -39,10 +41,15 @@ public class WheelSpinControllerEditor : Editor
         EditorGUILayout.PropertyField(arrowRect);
 
         EditorGUILayout.Space();
-        EditorGUILayout.LabelField("Spin Settings", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField("BonusSpin Settings", EditorStyles.boldLabel);
         EditorGUILayout.PropertyField(spinDuration);
         EditorGUILayout.PropertyField(extraSpins);
         EditorGUILayout.PropertyField(spinEase);
+
+        EditorGUILayout.Space();
+        EditorGUILayout.LabelField("Ultra Wheel Spin", EditorStyles.boldLabel);
+        EditorGUILayout.PropertyField(ultraSecondsPerTurn,
+            new GUIContent("Seconds per Turn", ultraSecondsPerTurn.tooltip));
 
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Angle Settings", EditorStyles.boldLabel);

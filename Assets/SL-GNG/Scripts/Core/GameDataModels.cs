@@ -235,6 +235,7 @@ public class ServerPayload
     public List<ServerLineWin> lineWins;
     public List<ServerWildTransform> wildTransforms;
     public ServerScatterWheelResult scatterWheel;
+    public ServerUltraWheelResult ultraWheel;
     public List<int> curiosityColumns;
 
     // CNY fields
@@ -291,6 +292,24 @@ public class ServerScatterWheelResult
     public List<ServerPosition> positions;
     public List<ServerScatterWheelSpin> spins;
     public double winInCash;
+}
+
+[Serializable]
+public class ServerUltraWheelResult
+{
+    public bool triggered;
+    public bool active;
+    public string stage;
+    public List<ServerPosition> positions;
+    public List<int> bonusStop;
+    public List<int> wheelIndex;
+    public List<int> sliceIndex;
+    public List<double> wheelMultiplier;
+    public double? winInCash;
+
+    public bool StartsBonus => triggered && active && stage == "BONUS_STOP";
+    public bool HasWheelSelection => active && stage == "WHEEL_SPIN";
+    public bool HasWheelPayout => !active && stage == "COMPLETED";
 }
 
 [Serializable]
@@ -446,6 +465,7 @@ public class SpinResult
     public double grandTotalWin;
     public List<WinLine> winLines;
     public Dictionary<int, int> wildMultipliersByPosition;
+    public ServerUltraWheelResult ultraWheel;
     public ServerScatterWheelResult scatterWheel;
     public List<int> curiosityColumns; // Backend reel numbers are 1-based.
     public bool usesGngPaylines;
@@ -561,7 +581,14 @@ public enum GameState
     Spinning,
     Stopping,
     ShowingWin,
-    FreeSpinMode
+    FreeSpinMode,
+    UltraWheelIntro,
+    UltraWheelAwaitingMiniSpin,
+    UltraWheelMiniReels,
+    UltraWheelAwaitingWheelSpin,
+    UltraWheelSpinning,
+    UltraWheelShowingPayout,
+    UltraWheelAwaitingTake
 }
 
 public enum SpinSpeed
@@ -745,6 +772,7 @@ public static class InitDataConverter
                 : ConvertWinningLines(serverResponse.payload.waysWins, gameConfig),
             wildMultipliersByPosition = ConvertWildTransforms(serverResponse.payload.wildTransforms, gameConfig),
             scatterWheel = scatterWheel,
+            ultraWheel = serverResponse.payload.ultraWheel,
             curiosityColumns = serverResponse.payload.curiosityColumns,
             usesGngPaylines = serverResponse.payload.lineWins != null,
 

@@ -363,7 +363,17 @@ public class SocketIOManager : MonoBehaviour
 
       if (!serverResponse.success)
       {
-        Debug.LogError("[SocketIO] Spin failed");
+        if (gameManager.RejectUltraMiniSpin() || gameManager.RejectUltraWheelSpin())
+          popupManager?.ShowErrorPopup("Ultra Wheel", "The bonus spin could not be started.", false);
+        else
+          Debug.LogError("[SocketIO] Spin failed");
+        return;
+      }
+
+      var ultraWheel = serverResponse.payload?.ultraWheel;
+      if (serverResponse.matrix == null && serverResponse.payload?.reels == null && ultraWheel != null)
+      {
+        gameManager.OnUltraWheelBonusResult(ultraWheel, serverResponse.player?.balance, serverResponse.payload.grandTotalWin);
         return;
       }
 
@@ -406,7 +416,7 @@ public class SocketIOManager : MonoBehaviour
     {
       var syncData = JsonConvert.DeserializeObject<BalanceSyncData>(jsonData);
 
-      if (gameManager != null && gameManager.playerData != null)
+      if (gameManager != null && gameManager.playerData != null && !gameManager.HasPendingUltraWheelBonus)
       {
         gameManager.playerData.balance = syncData.balance;
 
@@ -601,6 +611,11 @@ public class SocketIOManager : MonoBehaviour
   #endregion
 
   #region Spin Request
+
+  internal void SendUltraWheelBonusRequest()
+  {
+    gameSocket.Emit("request", "{\"type\":\"BONUS\",\"payload\":{}}");
+  }
 
   internal void SendSpinRequest(int betIndex, bool isFreeSpin)
   {

@@ -48,9 +48,17 @@ public class WheelSpinController : MonoBehaviour
     [Tooltip("Fine-tune the landing position. Positive shifts clockwise.")]
     [SerializeField] private float alignmentOffset = 0f;
 
+    [Header("Ultra Wheel Spin")]
+    [SerializeField, Min(0.05f), Tooltip("Seconds per full turn while this Ultra Wheel is rolling at full speed.")]
+    private float ultraSecondsPerTurn = 0.2875f;
+
     private float segmentAngle;
     private bool isSpinning;
     private int currentTargetIndex = -1;
+    private Tween ultraWheelRotation;
+    private bool ultraSpinActive;
+    private Quaternion ultraWheelRestRotation;
+    private float ultraTurnDuration;
 
     internal bool IsSpinning => isSpinning;
     internal List<WheelSegmentData> SegmentDataList => segments;
@@ -198,11 +206,7 @@ public class WheelSpinController : MonoBehaviour
         currentTargetIndex = targetIndex;
         AudioManager.Instance?.PlayWheelStart();
 
-        // 1. Calculate the angle for the target segment relative to the wheel's local zero
-        float targetSegmentAngle = (targetIndex * segmentAngle) + alignmentOffset;
-        float wheelLocalAngle = startOffsetAngle - targetSegmentAngle;
-        
-        float finalTargetLocalRotation = CalculateStopRotation(wheelRect, arrowRect, wheelLocalAngle);
+        float finalTargetLocalRotation = GetTargetRotation(targetIndex);
 
         // 5. Calculate total rotation for Tweening
         float currentLocalRotation = wheelRect.localEulerAngles.z;
@@ -244,6 +248,74 @@ public class WheelSpinController : MonoBehaviour
 
         isSpinning = false;
         onComplete?.Invoke();
+    }
+
+    internal int FindUltraVisualSegment(int serverSliceIndex)
+    {
+        return segments.FindIndex(segment => segment.serverIndex == serverSliceIndex);
+    }
+
+    internal void StartUltraSpin()
+    {
+        if (isSpinning) return;
+
+        ultraSpinActive = true;
+        isSpinning = true;
+        ultraWheelRestRotation = wheelRect.localRotation;
+        currentTargetIndex = -1;
+        ultraTurnDuration = Mathf.Max(0.05f, ultraSecondsPerTurn);
+        float angle = wheelRect.localEulerAngles.z;
+        ultraWheelRotation = wheelRect.DOLocalRotate(new Vector3(0f, 0f, angle - 360f),
+                ultraTurnDuration, RotateMode.FastBeyond360)
+            .SetEase(Ease.Linear)
+            .SetLoops(-1, LoopType.Restart);
+    }
+
+    internal void LandUltraSpin(int targetIndex, float slowdownSeconds, Action onComplete)
+    {
+        ultraWheelRotation?.Kill();
+        currentTargetIndex = targetIndex;
+        float targetAngle = GetTargetRotation(targetIndex);
+        float startAngle = wheelRect.localEulerAngles.z;
+        float distanceToTarget = Mathf.Repeat(startAngle - targetAngle, 360f);
+        // Choose the nearest whole-turn path for an OutQuad ease starting at the rolling speed.
+        float idealDistance = (360f / ultraTurnDuration) * slowdownSeconds * 0.5f;
+        int turns = Mathf.Max(0, Mathf.RoundToInt((idealDistance - distanceToTarget) / 360f));
+        float unwrappedTarget = startAngle - (distanceToTarget + turns * 360f);
+
+        ultraWheelRotation = wheelRect.DOLocalRotate(new Vector3(0f, 0f, unwrappedTarget),
+                slowdownSeconds, RotateMode.FastBeyond360)
+            .SetEase(Ease.OutQuad)
+            .OnComplete(() =>
+            {
+                wheelRect.localRotation = Quaternion.Euler(0f, 0f, targetAngle);
+                ultraWheelRotation = null;
+                isSpinning = false;
+                onComplete?.Invoke();
+            });
+    }
+
+    internal void ResetUltraSpin()
+    {
+        if (!ultraSpinActive) return;
+
+        ultraWheelRotation?.Kill();
+        ultraWheelRotation = null;
+        ultraSpinActive = false;
+        isSpinning = false;
+        currentTargetIndex = -1;
+        wheelRect.localRotation = ultraWheelRestRotation;
+    }
+
+    private void OnDisable()
+    {
+        ResetUltraSpin();
+    }
+
+    private float GetTargetRotation(int targetIndex)
+    {
+        float segmentOffset = targetIndex * segmentAngle + alignmentOffset;
+        return CalculateStopRotation(wheelRect, arrowRect, startOffsetAngle - segmentOffset);
     }
 
     internal static float CalculateStopRotation(RectTransform wheel, RectTransform pointer, float sliceAngle)

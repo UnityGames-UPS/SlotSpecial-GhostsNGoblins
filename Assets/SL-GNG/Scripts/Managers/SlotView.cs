@@ -29,6 +29,15 @@ public class SlotView : MonoBehaviour
     // Internal array built from named sprites
     private Sprite[] symbolSprites;
 
+    [Header("Symbol Win Animations")]
+    [SerializeField] private List<Sprite> orangeEyeWinFrames;
+    [SerializeField] private List<Sprite> blueEyeWinFrames;
+    [SerializeField] private List<Sprite> purpleEyeWinFrames;
+    [SerializeField] private List<Sprite> greenEyeWinFrames;
+    [SerializeField] private List<Sprite> redEyeWinFrames;
+    [SerializeField] private List<Sprite> ghostWinFrames;
+    [SerializeField] private List<Sprite> templeRichesWinFrames;
+
     [Header("Win Animation Sprite Arrays")]
     [Tooltip("Animation sprite arrays for symbols. USpin = ID 11")]
     [SerializeField] private List<Sprite> animSpritesUSpin;           // ID: 11
@@ -45,6 +54,12 @@ public class SlotView : MonoBehaviour
     private List<Sprite> wild4xFrames;
     [SerializeField, Tooltip("Looping 5x Wild sprite frames, in playback order.")]
     private List<Sprite> wild5xFrames;
+
+    [Header("Ultra Wheel Trigger")]
+    [SerializeField, Tooltip("Optional animation frames for the base-reel Ultra Wheel symbol.")]
+    private List<Sprite> ultraWheelTriggerFrames = new List<Sprite>();
+    [SerializeField, Min(0f), Tooltip("Seconds to show the Ultra Wheel trigger win boxes before the mini reels open.")]
+    private float ultraWheelTriggerDuration = 1f;
 
     [Header("Scatter Wheel")]
     [SerializeField] private ScatterWheelView scatterWheelPrefab;
@@ -311,8 +326,16 @@ public class SlotView : MonoBehaviour
 
         // Build the animation sprite arrays
         animationSpriteArrays = new List<Sprite>[13];
-        // Only USpin has an animation in this game
+        animationSpriteArrays[0] = orangeEyeWinFrames;
+        animationSpriteArrays[1] = blueEyeWinFrames;
+        animationSpriteArrays[2] = purpleEyeWinFrames;
+        animationSpriteArrays[3] = greenEyeWinFrames;
+        animationSpriteArrays[4] = redEyeWinFrames;
+        animationSpriteArrays[6] = ghostWinFrames;
+        animationSpriteArrays[10] = templeRichesWinFrames;
+        // Feature animations follow their symbol IDs.
         animationSpriteArrays[11] = animSpritesUSpin;
+        animationSpriteArrays[12] = ultraWheelTriggerFrames;
     }
 
     private void InitializeReels()
@@ -968,6 +991,31 @@ public class SlotView : MonoBehaviour
 
     #region Win Line Animation
 
+    internal IEnumerator ShowUltraWheelTrigger(IReadOnlyList<ServerPosition> positions)
+    {
+        KillWinTweens();
+        var cells = new HashSet<int>();
+        if (positions != null)
+        {
+            foreach (var position in positions)
+            {
+                if (position == null || position.col < 0 || position.col >= currentDisplayMatrix.Count)
+                    continue;
+
+                var column = currentDisplayMatrix[position.col];
+                if (position.row >= 0 && position.row < column.Count && column[position.row] == 12)
+                    cells.Add(position.row * 5 + position.col);
+            }
+        }
+
+        yield return AnimateWinPositions(cells, loopUntilNextSpin: true);
+        if (ultraWheelTriggerDuration > 0f)
+        {
+            yield return new WaitForSeconds(ultraWheelTriggerDuration);
+        }
+        KillWinTweens();
+    }
+
     internal IEnumerator ShowScatterWheels(List<ServerScatterWheelSpin> spins)
     {
         KillWinTweens();
@@ -1072,7 +1120,7 @@ public class SlotView : MonoBehaviour
         yield return wheels.WaitForCompletion();
     }
 
-    internal void ClearScatterWheels()
+    internal void ClearFeatureWinOverlays()
     {
         KillWinTweens();
     }
