@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 using UnityEngine.EventSystems;
+using Spine.Unity;
 
 public class UIManager : MonoBehaviour
 {
@@ -69,15 +70,19 @@ public class UIManager : MonoBehaviour
     
     [Header("Ultra Wheel Intro Title")]
     [SerializeField] private RectTransform ultraWheelIntroTitle;
+    [SerializeField] private SkeletonGraphic ultraWheelIntroBats;
+    [SerializeField, Min(0f), Tooltip("Seconds for the bats to travel from below the screen to above it. The reels switch as the bats cross the center.")]
+    private float ultraWheelBatSweepDuration = 1.5f;
     [SerializeField, Min(0f), Tooltip("Seconds for the Ultra Wheel title to grow over the base reels.")]
     private float ultraWheelTitleGrowDuration = 0.3f;
-    [SerializeField, Min(0f), Tooltip("Seconds to hold the title before showing the mini reels.")]
+    [SerializeField, Min(0f), Tooltip("Seconds to hold the fully grown title when the bat animation is unavailable.")]
     private float ultraWheelTitleHoldDuration = 0.5f;
     [SerializeField, Min(0f), Tooltip("Seconds for the title to shrink over the mini reels before Part 1 opens.")]
     private float ultraWheelTitleShrinkDuration = 0.3f;
 
     private Sequence ultraWheelTitleSequence;
     private Vector3 ultraWheelTitleHomeScale;
+    private Vector2 ultraWheelBatsHomePosition;
 
     [Header("Ultra Wheel Mini Reels")]
     [SerializeField] private CanvasGroup ultraBaseReels;
@@ -794,26 +799,81 @@ public class UIManager : MonoBehaviour
 
     internal IEnumerator PresentUltraWheelIntroTitle()
     {
-        if (ultraWheelIntroTitle == null)
+        HideUltraWheelIntroTitle();
+        Sequence batSweep = CreateUltraWheelBatSweep();
+        if (ultraWheelIntroTitle == null && batSweep == null)
         {
             ShowUltraMiniReelLayout();
             yield break;
         }
 
-        ultraWheelTitleHomeScale = ultraWheelIntroTitle.localScale;
-        ultraWheelIntroTitle.localScale = Vector3.zero;
-        ultraWheelIntroTitle.gameObject.SetActive(true);
+        Sequence intro = DOTween.Sequence();
+        ultraWheelTitleSequence = intro;
+        if (ultraWheelIntroTitle != null)
+        {
+            ultraWheelTitleHomeScale = ultraWheelIntroTitle.localScale;
+            ultraWheelIntroTitle.localScale = Vector3.zero;
+            ultraWheelIntroTitle.gameObject.SetActive(true);
+            intro.Append(ultraWheelIntroTitle.DOScale(ultraWheelTitleHomeScale, ultraWheelTitleGrowDuration)
+                .SetEase(Ease.OutCubic));
+            if (batSweep == null) intro.AppendInterval(ultraWheelTitleHoldDuration);
+        }
 
-        ultraWheelTitleSequence = DOTween.Sequence();
-        ultraWheelTitleSequence.Append(ultraWheelIntroTitle.DOScale(ultraWheelTitleHomeScale, ultraWheelTitleGrowDuration)
-            .SetEase(Ease.OutCubic));
-        ultraWheelTitleSequence.AppendInterval(ultraWheelTitleHoldDuration);
-        ultraWheelTitleSequence.AppendCallback(ShowUltraMiniReelLayout);
-        ultraWheelTitleSequence.Append(ultraWheelIntroTitle.DOScale(Vector3.zero, ultraWheelTitleShrinkDuration)
-            .SetEase(Ease.InCubic));
+        if (batSweep != null)
+            intro.Insert(0f, batSweep);
+        else
+            intro.AppendCallback(ShowUltraMiniReelLayout);
 
-        yield return ultraWheelTitleSequence.WaitForCompletion();
-        HideUltraWheelIntroTitle();
+        if (ultraWheelIntroTitle != null)
+        {
+            intro.Append(ultraWheelIntroTitle.DOScale(Vector3.zero, ultraWheelTitleShrinkDuration)
+                .SetEase(Ease.InCubic));
+        }
+
+        yield return intro.WaitForCompletion();
+        if (ultraWheelTitleSequence == intro) HideUltraWheelIntroTitle();
+    }
+
+    private Sequence CreateUltraWheelBatSweep()
+    {
+        if (ultraWheelIntroBats == null || ultraWheelBatSweepDuration <= 0f) return null;
+
+        var graphic = ultraWheelIntroBats;
+        var clip = graphic.SkeletonDataAsset?.GetSkeletonData(false)?.FindAnimation(graphic.startingAnimation);
+        var canvas = graphic.GetComponentInParent<Canvas>(true);
+        if (clip == null || canvas == null) return null;
+
+        var bats = graphic.rectTransform;
+        var canvasRect = (RectTransform)canvas.rootCanvas.transform;
+        var bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(bats.parent, bats);
+        float canvasBottom = bats.parent.InverseTransformPoint(canvasRect.TransformPoint(0f, canvasRect.rect.yMin, 0f)).y;
+        float canvasTop = bats.parent.InverseTransformPoint(canvasRect.TransformPoint(0f, canvasRect.rect.yMax, 0f)).y;
+        ultraWheelBatsHomePosition = bats.anchoredPosition;
+        float startY = ultraWheelBatsHomePosition.y + canvasBottom - bounds.max.y;
+        float endY = ultraWheelBatsHomePosition.y + canvasTop - bounds.min.y;
+        bats.anchoredPosition = new Vector2(ultraWheelBatsHomePosition.x, startY);
+
+        graphic.gameObject.SetActive(true);
+        var state = graphic.AnimationState;
+        state.ClearTracks();
+        graphic.Skeleton.SetToSetupPose();
+        var track = state.SetAnimation(0, clip, false);
+        track.TimeScale = clip.Duration / ultraWheelBatSweepDuration;
+
+        float reelSwitchTime = Mathf.InverseLerp(startY, endY, ultraWheelBatsHomePosition.y) * ultraWheelBatSweepDuration;
+        var sweep = DOTween.Sequence();
+        sweep.Append(bats.DOAnchorPosY(endY, ultraWheelBatSweepDuration).SetEase(Ease.Linear));
+        sweep.InsertCallback(reelSwitchTime, ShowUltraMiniReelLayout);
+        sweep.AppendCallback(HideUltraWheelBats);
+        return sweep;
+    }
+
+    private void HideUltraWheelBats()
+    {
+        if (ultraWheelIntroBats == null || !ultraWheelIntroBats.gameObject.activeSelf) return;
+
+        ultraWheelIntroBats.gameObject.SetActive(false);
+        ultraWheelIntroBats.rectTransform.anchoredPosition = ultraWheelBatsHomePosition;
     }
 
     private void HideUltraWheelIntroTitle()
@@ -822,6 +882,7 @@ public class UIManager : MonoBehaviour
 
         ultraWheelTitleSequence.Kill();
         ultraWheelTitleSequence = null;
+        HideUltraWheelBats();
         if (ultraWheelIntroTitle != null)
         {
             ultraWheelIntroTitle.gameObject.SetActive(false);
