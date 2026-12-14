@@ -8,6 +8,7 @@ public class ScatterWheelView : MonoBehaviour
 {
     private const int SliceCount = 8;
     private const float SliceAngle = 360f / SliceCount;
+    private const float PrizePulseMinAlpha = 0.60f;
 
     [SerializeField] private RectTransform spinArea;
     [SerializeField] private RectTransform pointer;
@@ -66,7 +67,7 @@ public class ScatterWheelView : MonoBehaviour
         if (prizePulseDuration > 0f)
         {
             sequence.AppendCallback(() =>
-                prizePulse = prizeText.DOColor(Color.white, prizePulseDuration).SetLoops(-1, LoopType.Yoyo));
+                prizePulse = prizeText.DOFade(PrizePulseMinAlpha, prizePulseDuration).SetLoops(-1, LoopType.Yoyo));
         }
         if (fadeDuration > 0f)
         {

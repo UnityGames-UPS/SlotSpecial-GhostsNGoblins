@@ -87,7 +87,7 @@ public class SlotView : MonoBehaviour
     private int scatterExtraTurns = 2;
     [SerializeField, Min(0f), Tooltip("Seconds for the winning number to fly to the wheel center.")]
     private float scatterPrizeTravelDuration = 0.35f;
-    [SerializeField, Min(0f), Tooltip("Seconds for one half of the prize glow pulse.")]
+    [SerializeField, Min(0f), Tooltip("Seconds for one half of the prize text opacity pulse.")]
     private float scatterPrizePulseDuration = 0.35f;
 
     [Header("Reel Containers")]

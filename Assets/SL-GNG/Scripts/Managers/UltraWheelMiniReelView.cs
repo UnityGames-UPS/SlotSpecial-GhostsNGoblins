@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
+using Spine.Unity;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -22,6 +23,7 @@ public class UltraWheelMiniReelView : MonoBehaviour
         internal Coroutine roll;
         internal Tween movement;
         internal int landingSymbol = -1;
+        internal SkeletonGraphic landingAnimation;
     }
 
     [Serializable]
@@ -32,8 +34,8 @@ public class UltraWheelMiniReelView : MonoBehaviour
         [Tooltip("Size of this symbol's image in canvas units, including the sprite's transparent padding.")]
         public Vector2 displaySize;
 
-        [Tooltip("Landing frames in playback order. An empty list uses the static sprite.")]
-        public List<Sprite> landingFrames = new List<Sprite>();
+        [Tooltip("Looping Spine prefab for the landed symbol. Leave empty to show the static sprite.")]
+        public SkeletonGraphic landingAnimationPrefab;
     }
 
     [Header("Mini Reels")]
@@ -57,14 +59,10 @@ public class UltraWheelMiniReelView : MonoBehaviour
     private float reelStopStagger = 0.15f;
 
     [Header("Landing")]
-    [SerializeField, Min(0f), Tooltip("Seconds to hold the landed symbols before the wheel transition.")]
+    [SerializeField, Min(0f), Tooltip("Seconds to hold landed symbols and loop their Spine animations before the wheel transition.")]
     private float landedSymbolHoldDuration = 1f;
-    [SerializeField, Min(1f), Tooltip("Frames per second for the optional landing artwork.")]
-    private float landingFrameRate = 24f;
 
     private float spinStartedAt;
-
-    internal float LandedSymbolHoldDuration => landedSymbolHoldDuration;
 
     private void Awake()
     {
@@ -125,6 +123,7 @@ public class UltraWheelMiniReelView : MonoBehaviour
 
         foreach (var reel in reels)
         {
+            ClearLandingAnimation(reel);
             foreach (var image in reel.symbols) SetImage(image, 0);
         }
     }
@@ -175,19 +174,42 @@ public class UltraWheelMiniReelView : MonoBehaviour
 
     private IEnumerator HoldLandedSymbols(int[] centerSymbols)
     {
-        float start = Time.time;
-        while (Time.time - start < LandedSymbolHoldDuration)
+        if (landedSymbolHoldDuration <= 0f) yield break;
+
+        for (int col = 0; col < reels.Length; col++)
         {
-            int frameIndex = Mathf.FloorToInt((Time.time - start) * Mathf.Max(1f, landingFrameRate));
-            for (int col = 0; col < reels.Length; col++)
+            var style = GetStyle(centerSymbols[col]);
+            if (style == null || style.landingAnimationPrefab == null) continue;
+
+            var reel = reels[col];
+            var center = reel.symbols[1];
+            var animation = Instantiate(style.landingAnimationPrefab, center.rectTransform, false);
+            var track = animation.AnimationState?.GetCurrent(0);
+            if (track == null)
             {
-                var style = GetStyle(centerSymbols[col]);
-                if (style?.landingFrames == null || style.landingFrames.Count == 0) continue;
-                var frame = style.landingFrames[frameIndex % style.landingFrames.Count];
-                reels[col].symbols[1].sprite = frame != null ? frame : style.sprite;
+                animation.gameObject.SetActive(false);
+                Destroy(animation.gameObject);
+                continue;
             }
-            yield return null;
+
+            track.Loop = true;
+            reel.landingAnimation = animation;
+            center.enabled = false;
         }
+
+        yield return new WaitForSeconds(landedSymbolHoldDuration);
+    }
+
+    private void ClearLandingAnimation(ReelColumn reel)
+    {
+        if (reel.landingAnimation == null) return;
+
+        reel.landingAnimation.gameObject.SetActive(false);
+        Destroy(reel.landingAnimation.gameObject);
+        reel.landingAnimation = null;
+
+        var center = reel.symbols[1];
+        center.enabled = center.sprite != null;
     }
 
     private void OnDisable()
@@ -204,6 +226,7 @@ public class UltraWheelMiniReelView : MonoBehaviour
             reel.movement?.Kill();
             reel.movement = null;
             reel.landingSymbol = -1;
+            ClearLandingAnimation(reel);
             reel.strip.anchoredPosition = reel.restPosition;
             if (reel.incoming != null) SetImage(reel.incoming, 0);
         }

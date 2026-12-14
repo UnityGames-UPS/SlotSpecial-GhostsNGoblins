@@ -128,10 +128,6 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject universalWinPopup;
     [SerializeField] private GameObject scatterWheelPopup;
     [SerializeField] private GameObject scatterWheelPopupContent;
-    [SerializeField, Min(0f), Tooltip("Seconds for the Scatter popup to grow to its scene scale.")]
-    private float scatterPopupGrowDuration = 0.30f;
-    [SerializeField, Min(0f), Tooltip("Seconds for the Scatter popup to shrink to zero.")]
-    private float scatterPopupShrinkDuration = 0.30f;
     [SerializeField] private RectTransform universalWinPopupRect;
     [SerializeField] private GameObject uwpCongratulationsTitle;
     [SerializeField] private GameObject uwpYouWonSubtitle;
@@ -144,6 +140,14 @@ public class UIManager : MonoBehaviour
     [SerializeField] private Button uwpTakeButtonPortrait;
     [Header("Universal Win Popup - Star Particle Burst")]
     [SerializeField] private StarFountain starFountain;
+
+    [Header("Scatter Wheel Popup")]
+    [SerializeField, Min(0f), Tooltip("Seconds for the Scatter popup to grow while the prize counts up.")]
+    private float scatterPopupGrowAndCountUpDuration = 2f;
+    [SerializeField, Min(0f), Tooltip("Seconds to hold the popup at full size with the final prize visible.")]
+    private float scatterPopupStayDuration = 0.5f;
+    [SerializeField, Min(0f), Tooltip("Seconds for the Scatter popup to shrink to zero.")]
+    private float scatterPopupShrinkDuration = 0.5f;
 
     [Header("Spin Button")]
     [SerializeField] private Button spinButton;
@@ -702,42 +706,44 @@ public class UIManager : MonoBehaviour
         SetSpinStopButtonStates(isSpinningState: false, isInteractable: allowAutoplayStop && gameManager.isAutoPlaying);
     }
 
-    internal IEnumerator ShowScatterWheelPopup(double winAmount, float duration)
+    internal IEnumerator ShowScatterWheelPopup(double winAmount)
     {
         HideScatterWheelPopup();
         UpdateWinDisplay(winAmount);
-        if (scatterWheelPopup == null || duration <= 0f) yield break;
+        if (scatterWheelPopup == null) yield break;
 
-        float growDuration = Mathf.Max(0f, scatterPopupGrowDuration);
+        float growAndCountUpDuration = Mathf.Max(0f, scatterPopupGrowAndCountUpDuration);
+        float stayDuration = Mathf.Max(0f, scatterPopupStayDuration);
         float shrinkDuration = Mathf.Max(0f, scatterPopupShrinkDuration);
-        float transitionDuration = growDuration + shrinkDuration;
-        if (transitionDuration > duration)
-        {
-            growDuration *= duration / transitionDuration;
-            shrinkDuration = duration - growDuration;
-        }
+        if (growAndCountUpDuration + stayDuration + shrinkDuration <= 0f) yield break;
 
-        float countUpDuration = duration - shrinkDuration;
         var popupTransform = scatterWheelPopup.transform;
         scatterPopupOpenScale = popupTransform.localScale;
-        popupTransform.localScale = Vector3.zero;
+        if (growAndCountUpDuration > 0f) popupTransform.localScale = Vector3.zero;
 
         TMP_Text amountText = scatterWheelPopupContent != null
             ? scatterWheelPopupContent.GetComponentInChildren<TMP_Text>(true)
             : null;
-        if (amountText != null) SetScatterPopupAmount(amountText, 0);
+        if (amountText != null) SetScatterPopupAmount(amountText, growAndCountUpDuration > 0f ? 0 : winAmount);
         if (scatterWheelPopupContent != null) scatterWheelPopupContent.SetActive(true);
         scatterWheelPopup.SetActive(true);
 
         Sequence animation = DOTween.Sequence();
         scatterPopupSequence = animation;
-        animation.Append(popupTransform.DOScale(scatterPopupOpenScale, growDuration).SetEase(Ease.OutCubic));
-        animation.AppendInterval(Mathf.Max(0f, countUpDuration - growDuration));
-        animation.Append(popupTransform.DOScale(Vector3.zero, shrinkDuration).SetEase(Ease.InCubic));
-        if (amountText != null)
+        if (growAndCountUpDuration > 0f)
         {
-            animation.Insert(0f, DOVirtual.Float(0f, 1f, countUpDuration, progress =>
-                SetScatterPopupAmount(amountText, winAmount * progress)).SetEase(Ease.Linear));
+            animation.Append(popupTransform.DOScale(scatterPopupOpenScale, growAndCountUpDuration).SetEase(Ease.OutCubic));
+            if (amountText != null)
+            {
+                animation.Join(DOVirtual.Float(0f, 1f, growAndCountUpDuration, progress =>
+                    SetScatterPopupAmount(amountText, winAmount * progress)).SetEase(Ease.Linear));
+            }
+        }
+
+        animation.AppendInterval(stayDuration);
+        if (shrinkDuration > 0f)
+        {
+            animation.Append(popupTransform.DOScale(Vector3.zero, shrinkDuration).SetEase(Ease.InCubic));
         }
 
         yield return animation.WaitForCompletion();

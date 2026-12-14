@@ -31908,9 +31908,9 @@ MonoBehaviour:
   wheelSpinButtonPortrait2: {fileID: 883457956}
   wheelTitleTransformPortrait: {fileID: 881004714}
   ultraWheelIntroTitle: {fileID: 1193857416}
-  ultraWheelTitleGrowDuration: 0.5
-  ultraWheelTitleHoldDuration: 0.5
-  ultraWheelTitleShrinkDuration: 0.5
+  ultraWheelTitleGrowDuration: 1
+  ultraWheelTitleHoldDuration: 1
+  ultraWheelTitleShrinkDuration: 1
   ultraBaseReels: {fileID: 260048366}
   ultraWheelPopupContent: {fileID: 832273336}
   ultraMiniReelPrompt: {fileID: 1147227648}
@@ -31928,7 +31928,7 @@ MonoBehaviour:
     wedgeValueText: {fileID: 420533961}
   ultraWheelTotalWinText: {fileID: 895692787}
   ultraPopupGrowDuration: 1.5
-  ultraPopupShrinkDuration: 0.5
+  ultraPopupShrinkDuration: 1
   ultraWheelCountUpDuration: 2
   ultraWheelsSlideDownDuration: 0.4
   ultraBaseReelsSlideUpDuration: 0.4
@@ -31936,8 +31936,6 @@ MonoBehaviour:
   universalWinPopup: {fileID: 2134208242}
   scatterWheelPopup: {fileID: 1829927183}
   scatterWheelPopupContent: {fileID: 275379183}
-  scatterPopupGrowDuration: 1.5
-  scatterPopupShrinkDuration: 0.5
   universalWinPopupRect: {fileID: 1762514895}
   uwpCongratulationsTitle: {fileID: 1530662805}
   uwpYouWonSubtitle: {fileID: 1404793015}
@@ -31948,6 +31946,9 @@ MonoBehaviour:
   uwpTakeButton: {fileID: 1729874833}
   uwpTakeButtonPortrait: {fileID: 877728123}
   starFountain: {fileID: 1922287794}
+  scatterPopupGrowAndCountUpDuration: 2
+  scatterPopupStayDuration: 1
+  scatterPopupShrinkDuration: 1
   spinButton: {fileID: 173060499}
   stopButton: {fileID: 344352412}
   spinButtonPortrait: {fileID: 598712220}
@@ -43146,7 +43147,6 @@ MonoBehaviour:
   turboSpinDuration: 1.5
   quickSpinCycleDuration: 0.5
   winSettlementDelay: 0.35
-  scatterPopupDuration: 0.6
   bigWinMultiplierThreshold: 5
 --- !u!4 &1206269884
 Transform:
@@ -44922,7 +44922,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f521a04de7f494272a617b2719edd271, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SocketIOManager
-  testToken: 5ba4105bcfc44758aab2b5640b90e138
+  testToken: 55c070d7cd114694a7484b578a764528
   gameManager: {fileID: 1206269883}
   uiManager: {fileID: 885496184}
   popupManager: {fileID: 1363796882}
@@ -52667,12 +52667,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 2412c2f79ec8f714a85311a587281d08, type: 3}
   scatterIntroFps: 20
   scatterFadeDuration: 0.35
-  scatterNumberRevealDelay: 0.12
-  scatterNumberRevealInterval: 0.15
+  scatterNumberRevealDelay: 0.5
+  scatterNumberRevealInterval: 0.5
   scatterWheelTargetScale: 1.15
-  scatterWheelGrowDuration: 0.15
-  scatterFirstStopTime: 1.2
-  scatterMinimumSlowdownDuration: 0.6
+  scatterWheelGrowDuration: 0.5
+  scatterFirstStopTime: 1.5
+  scatterMinimumSlowdownDuration: 0.65
   scatterStopInterval: 0.2
   scatterExtraTurns: 20
   scatterPrizeTravelDuration: 0.15
@@ -73577,20 +73577,19 @@ MonoBehaviour:
   green:
     sprite: {fileID: 21300000, guid: 20fe1531313d7fd4da5d2736f620be4c, type: 3}
     displaySize: {x: 480.07785, y: 476.5036}
-    landingFrames: []
+    landingAnimationPrefab: {fileID: 1622115549288729483, guid: eddb621c9adefe94d925441433ab87c1, type: 3}
   blue:
     sprite: {fileID: 21300000, guid: 754b72da6e7088440baeb356daeef456, type: 3}
     displaySize: {x: 391.5642, y: 377.60675}
-    landingFrames: []
+    landingAnimationPrefab: {fileID: 2750816185935223982, guid: 6974c336a29b08b4fb1bb69ef5c50028, type: 3}
   red:
     sprite: {fileID: 21300000, guid: a91fe4a58baafc24b8a382f9fc81d70d, type: 3}
     displaySize: {x: 333.71973, y: 376.76385}
-    landingFrames: []
+    landingAnimationPrefab: {fileID: 4277478844796512893, guid: 09cb1acb40cd36147ba36f96bda4fc9a, type: 3}
   minimumSpinDuration: 1
   symbolStepDuration: 0.12
   reelStopStagger: 0.15
   landedSymbolHoldDuration: 2
-  landingFrameRate: 24
 --- !u!114 &2023642316
 MonoBehaviour:
   m_ObjectHideFlags: 0

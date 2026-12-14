@@ -29,8 +29,6 @@ public class GameManager : MonoBehaviour
     [Header("Win Settings")]
     [SerializeField, Min(0f), Tooltip("Seconds from the start of a GNG win to balance settlement and control unlock or the next Autoplay spin.")]
     private float winSettlementDelay = 3f;
-    [SerializeField, Min(0f), Tooltip("Total seconds for the Scatter Wheel popup, including grow, payout count-up and shrink.")]
-    private float scatterPopupDuration = 1.50f;
     [SerializeField] private double bigWinMultiplierThreshold = 500.0;
     public double BigWinMultiplierThreshold => bigWinMultiplierThreshold;
 
@@ -400,7 +398,7 @@ public class GameManager : MonoBehaviour
             yield return slotView.ShowScatterWheels(result.scatterWheel.spins);
         }
 
-        yield return uiManager.ShowScatterWheelPopup(result.scatterWheel.winInCash, scatterPopupDuration);
+        yield return uiManager.ShowScatterWheelPopup(result.scatterWheel.winInCash);
 
         if (result.ultraWheel?.StartsBonus == true)
         {
