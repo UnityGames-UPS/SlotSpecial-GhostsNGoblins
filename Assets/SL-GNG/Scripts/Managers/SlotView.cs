@@ -5,6 +5,7 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
+using Spine.Unity;
 
 public class SlotView : MonoBehaviour
 {
@@ -38,6 +39,12 @@ public class SlotView : MonoBehaviour
     [SerializeField] private List<Sprite> ghostWinFrames;
     [SerializeField] private List<Sprite> templeRichesWinFrames;
 
+    [Header("Spine Symbol Win Animations")]
+    [SerializeField] private SkeletonGraphic mummyWinAnimationPrefab;
+    [SerializeField] private SkeletonGraphic frankensteinWinAnimationPrefab;
+    [SerializeField] private SkeletonGraphic batWinAnimationPrefab;
+    [SerializeField] private SkeletonGraphic ultraWheelTriggerAnimationPrefab;
+
     [Header("Win Animation Sprite Arrays")]
     [Tooltip("Animation sprite arrays for symbols. USpin = ID 11")]
     [SerializeField] private List<Sprite> animSpritesUSpin;           // ID: 11
@@ -56,9 +63,7 @@ public class SlotView : MonoBehaviour
     private List<Sprite> wild5xFrames;
 
     [Header("Ultra Wheel Trigger")]
-    [SerializeField, Tooltip("Optional animation frames for the base-reel Ultra Wheel symbol.")]
-    private List<Sprite> ultraWheelTriggerFrames = new List<Sprite>();
-    [SerializeField, Min(0f), Tooltip("Seconds to show the Ultra Wheel trigger win boxes before the mini reels open.")]
+    [SerializeField, Min(0f), Tooltip("Seconds to animate the Ultra Wheel trigger symbols and their win boxes before the bonus intro.")]
     private float ultraWheelTriggerDuration = 1f;
 
     [Header("Scatter Wheel")]
@@ -186,6 +191,7 @@ public class SlotView : MonoBehaviour
     private List<int> reelCycleCount = new List<int>();
     private Coroutine winAnimationCoroutine;
     private readonly List<ScatterWheelView> activeScatterWheels = new List<ScatterWheelView>();
+    private readonly List<SkeletonGraphic> activeSpineWinAnimations = new List<SkeletonGraphic>();
     private readonly Dictionary<RectTransform, (Transform parent, int siblingIndex, Vector3 anchoredPosition)> winAnimationParents =
         new Dictionary<RectTransform, (Transform parent, int siblingIndex, Vector3 anchoredPosition)>();
 
@@ -335,7 +341,6 @@ public class SlotView : MonoBehaviour
         animationSpriteArrays[10] = templeRichesWinFrames;
         // Feature animations follow their symbol IDs.
         animationSpriteArrays[11] = animSpritesUSpin;
-        animationSpriteArrays[12] = ultraWheelTriggerFrames;
     }
 
     private void InitializeReels()
@@ -1331,15 +1336,17 @@ public class SlotView : MonoBehaviour
             Image symbolImage = reel.images[imageIndex];
             if (symbolImage == null) continue;
 
+            if (col >= currentDisplayMatrix.Count || row >= currentDisplayMatrix[col].Count) continue;
+            int symbolId = currentDisplayMatrix[col][row];
+            if (symbolId < 0 || symbolId >= animationSpriteArrays.Length) continue;
+
+            if (loopUntilNextSpin && TryPlaySpineWinAnimation(symbolId, symbolImage)) continue;
+
             var animGO = WinBox(winAnimationColumns, col, row);
             if (animGO == null) continue;
 
             ImageAnimation imageAnim = animGO.GetComponent<ImageAnimation>();
             if (imageAnim == null) continue;
-
-            if (col >= currentDisplayMatrix.Count || row >= currentDisplayMatrix[col].Count) continue;
-            int symbolId = currentDisplayMatrix[col][row];
-            if (symbolId < 0 || symbolId >= animationSpriteArrays.Length) continue;
 
             List<Sprite> animSprites = wildMultipliersByPosition != null && symbolId == wildSymbolId &&
                 wildMultipliersByPosition.TryGetValue(flatIndex, out int multiplier)
@@ -1414,6 +1421,37 @@ public class SlotView : MonoBehaviour
         {
             yield return new WaitForSeconds(winSymbolLoopDuration);
         }
+    }
+
+    private bool TryPlaySpineWinAnimation(int symbolId, Image symbolImage)
+    {
+        var prefab = symbolId switch
+        {
+            5 => mummyWinAnimationPrefab,
+            7 => frankensteinWinAnimationPrefab,
+            8 => batWinAnimationPrefab,
+            12 => ultraWheelTriggerAnimationPrefab,
+            _ => null
+        };
+        if (prefab == null || winSymbolOverlay == null) return false;
+
+        // Start in the cell's local space so the prefab follows its position and scale.
+        var animation = Instantiate(prefab, symbolImage.rectTransform, false);
+        var track = animation.AnimationState?.GetCurrent(0);
+        if (track == null)
+        {
+            animation.gameObject.SetActive(false);
+            Destroy(animation.gameObject);
+            return false;
+        }
+
+        track.Loop = true;
+        animation.rectTransform.SetParent(winSymbolOverlay, true);
+        activeSpineWinAnimations.Add(animation);
+
+        symbolImage.DOKill();
+        winTweens.Add(symbolImage.DOFade(0f, 0.2f));
+        return true;
     }
 
     private void MoveWinAnimationToOverlay(RectTransform animationRect)
@@ -1712,6 +1750,14 @@ public class SlotView : MonoBehaviour
             Destroy(wheel.gameObject);
         }
         activeScatterWheels.Clear();
+
+        foreach (var animation in activeSpineWinAnimations)
+        {
+            if (animation == null) continue;
+            animation.gameObject.SetActive(false);
+            Destroy(animation.gameObject);
+        }
+        activeSpineWinAnimations.Clear();
 
         if (stopCoroutine && winAnimationCoroutine != null)
         {

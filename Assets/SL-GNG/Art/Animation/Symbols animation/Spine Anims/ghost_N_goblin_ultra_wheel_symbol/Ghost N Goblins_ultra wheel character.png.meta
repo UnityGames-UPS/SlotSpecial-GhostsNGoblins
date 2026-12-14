@@ -1,0 +1,218 @@
+fileFormatVersion: 2
+guid: fcb2ccbab0f28b14b9deec615ded70dc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 186823997984919147
+    second: Ghost N Goblins_ultra wheel character_0
+  - first:
+      213: -5679266056201627956
+    second: Ghost N Goblins_ultra wheel character_1
+  - first:
+      213: 4054818323833908708
+    second: Ghost N Goblins_ultra wheel character_2
+  - first:
+      213: 4899819932338513807
+    second: Ghost N Goblins_ultra wheel character_3
+  - first:
+      213: -8878546312003685410
+    second: Ghost N Goblins_ultra wheel character_4
+  - first:
+      213: -5513491911267618611
+    second: Ghost N Goblins_ultra wheel character_5
+  - first:
+      213: -4039456746103895511
+    second: Ghost N Goblins_ultra wheel character_6
+  - first:
+      213: -2865094765259291746
+    second: Ghost N Goblins_ultra wheel character_7
+  - first:
+      213: 4108488396431231285
+    second: Ghost N Goblins_ultra wheel character_8
+  - first:
+      213: 9027171869217904583
+    second: Ghost N Goblins_ultra wheel character_9
+  - first:
+      213: 6710092887323227670
+    second: Ghost N Goblins_ultra wheel character_10
+  - first:
+      213: -6820627067596993064
+    second: Ghost N Goblins_ultra wheel character_11
+  - first:
+      213: -4502037128193916726
+    second: Ghost N Goblins_ultra wheel character_12
+  - first:
+      213: -4439582717025595298
+    second: Ghost N Goblins_ultra wheel character_13
+  - first:
+      213: 4916432150242554027
+    second: Ghost N Goblins_ultra wheel character_14
+  - first:
+      213: -931219712244908164
+    second: Ghost N Goblins_ultra wheel character_15
+  - first:
+      213: 6952131387542539852
+    second: Ghost N Goblins_ultra wheel character_16
+  - first:
+      213: -7722719998275014639
+    second: Ghost N Goblins_ultra wheel character_17
+  - first:
+      213: 1499003437883040786
+    second: Ghost N Goblins_ultra wheel character_18
+  - first:
+      213: -3980251088486641583
+    second: Ghost N Goblins_ultra wheel character_19
+  - first:
+      213: 5873057395321354119
+    second: Ghost N Goblins_ultra wheel character_20
+  - first:
+      213: -5461167688406214991
+    second: Ghost N Goblins_ultra wheel character_21
+  - first:
+      213: 1609686894466350773
+    second: Ghost N Goblins_ultra wheel character_22
+  - first:
+      213: 4736885457123077989
+    second: Ghost N Goblins_ultra wheel character_23
+  - first:
+      213: -8420837219628386119
+    second: Ghost N Goblins_ultra wheel character_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 0
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
+  nPOTScale: 1
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 0
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  spriteSheet:
+    serializedVersion: 2
+    sprites: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

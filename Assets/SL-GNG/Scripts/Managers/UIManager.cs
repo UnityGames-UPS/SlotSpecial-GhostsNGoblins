@@ -846,11 +846,16 @@ public class UIManager : MonoBehaviour
         var bats = graphic.rectTransform;
         var canvasRect = (RectTransform)canvas.rootCanvas.transform;
         var bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(bats.parent, bats);
-        float canvasBottom = bats.parent.InverseTransformPoint(canvasRect.TransformPoint(0f, canvasRect.rect.yMin, 0f)).y;
-        float canvasTop = bats.parent.InverseTransformPoint(canvasRect.TransformPoint(0f, canvasRect.rect.yMax, 0f)).y;
+        var mask = bats.parent.GetComponent<RectMask2D>();
+        float entryBottom = mask != null
+            ? mask.rectTransform.rect.yMin + mask.padding.y
+            : bats.parent.InverseTransformPoint(canvasRect.TransformPoint(0f, canvasRect.rect.yMin, 0f)).y;
+        float exitTop = mask != null
+            ? mask.rectTransform.rect.yMax - mask.padding.w
+            : bats.parent.InverseTransformPoint(canvasRect.TransformPoint(0f, canvasRect.rect.yMax, 0f)).y;
         ultraWheelBatsHomePosition = bats.anchoredPosition;
-        float startY = ultraWheelBatsHomePosition.y + canvasBottom - bounds.max.y;
-        float endY = ultraWheelBatsHomePosition.y + canvasTop - bounds.min.y;
+        float startY = ultraWheelBatsHomePosition.y + entryBottom - bounds.max.y;
+        float endY = ultraWheelBatsHomePosition.y + exitTop - bounds.min.y;
         bats.anchoredPosition = new Vector2(ultraWheelBatsHomePosition.x, startY);
 
         graphic.gameObject.SetActive(true);
