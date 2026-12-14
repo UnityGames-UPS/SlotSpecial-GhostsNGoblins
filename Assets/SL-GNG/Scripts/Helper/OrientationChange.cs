@@ -120,7 +120,7 @@ public class OrientationChange : MonoBehaviour
     {
         lastWidth = width;
         lastHeight = height;
-        isLandscape = width > height;
+        isLandscape = width >= height;
         bool isMobile = IsMobileDevice();
 
         if (isLandscape)

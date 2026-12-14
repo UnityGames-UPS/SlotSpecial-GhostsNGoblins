@@ -54,9 +54,6 @@ public class OCController : MonoBehaviour
     [SerializeField] private Vector2 landscapeCharPosition = new Vector2(0f, 355f);
     [SerializeField] private Vector2 portraitCharPosition = new Vector2(0f, 500f);
 
-    [Header("Info Page & Guide Settings")]
-    [SerializeField] private RectTransform infoPageScrollObject;
-    [SerializeField] private RectTransform guideScrollObject;
 
     [Header("Animation Settings")]
     [SerializeField] private float transitionDuration = 0.2f;
@@ -113,15 +110,9 @@ public class OCController : MonoBehaviour
             portraitPanelObject.SetActive(isMobilePortrait);
         }
 
-        // 2. Toggle Landscape vs Portrait Background Objects
-        if (landscapeBackground != null)
-        {
-            landscapeBackground.SetActive(!isMobilePortrait);
-        }
-        if (portraitBackground != null)
-        {
-            portraitBackground.SetActive(isMobilePortrait);
-        }
+        // The shared square background stays active in both orientations.
+        // landscapeBackground.SetActive(!isMobilePortrait);
+        // portraitBackground.SetActive(isMobilePortrait);
 
         // Toggle Wheel Landscape vs Portrait Background Objects
         if (wheelLandscapeBackground != null)
@@ -148,14 +139,20 @@ public class OCController : MonoBehaviour
             {
                 if (rect != null)
                 {
+                    // A fully stretched overlay gets its size from its parent.
+                    Vector2 targetSizeDelta = rect.anchorMin == Vector2.zero && rect.anchorMax == Vector2.one
+                        ? Vector2.zero
+                        : targetSize;
+                    if (rect.sizeDelta == targetSizeDelta) continue;
+
                     if (transitionDuration > 0)
                     {
-                        Tween t = rect.DOSizeDelta(targetSize, transitionDuration).SetEase(Ease.OutCubic);
+                        Tween t = rect.DOSizeDelta(targetSizeDelta, transitionDuration).SetEase(Ease.OutCubic);
                         activeTweens.Add(t);
                     }
                     else
                     {
-                        rect.sizeDelta = targetSize;
+                        rect.sizeDelta = targetSizeDelta;
                     }
                 }
             }
@@ -224,39 +221,7 @@ public class OCController : MonoBehaviour
 
 
 
-        // 7. Update Info Page Scroll Object Height (1080 for Landscape, 1920 for Mobile Portrait)
-        if (infoPageScrollObject != null)
-        {
-            float targetHeight = isMobilePortrait ? 1920f : 1080f;
-            Vector2 targetScrollSize = new Vector2(infoPageScrollObject.sizeDelta.x, targetHeight);
-            if (transitionDuration > 0)
-            {
-                Tween scrollTween = infoPageScrollObject.DOSizeDelta(targetScrollSize, transitionDuration).SetEase(Ease.OutCubic);
-                activeTweens.Add(scrollTween);
-            }
-            else
-            {
-                infoPageScrollObject.sizeDelta = targetScrollSize;
-            }
-        }
-
-        // 8. Update Guide Scroll Object Height (1080 for Landscape, 1920 for Mobile Portrait)
-        if (guideScrollObject != null)
-        {
-            float targetHeight = isMobilePortrait ? 1920f : 1080f;
-            Vector2 targetScrollSize = new Vector2(guideScrollObject.sizeDelta.x, targetHeight);
-            if (transitionDuration > 0)
-            {
-                Tween scrollTween = guideScrollObject.DOSizeDelta(targetScrollSize, transitionDuration).SetEase(Ease.OutCubic);
-                activeTweens.Add(scrollTween);
-            }
-            else
-            {
-                guideScrollObject.sizeDelta = targetScrollSize;
-            }
-        }
-
-        // 9. Update Charcter Object Scale and Position
+        // 7. Update Character Object Scale and Position
         if (charObj != null)
         {
             Vector3 targetScale = isMobilePortrait ? portraitCharScale : landscapeCharScale;
