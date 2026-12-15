@@ -91,6 +91,7 @@ public class UltraWheelMiniReelView : MonoBehaviour
 
     internal void StartRolling()
     {
+        AudioManager.Instance?.StartSpinLoop(this);
         spinStartedAt = Time.time;
         foreach (var reel in reels)
         {
@@ -119,6 +120,7 @@ public class UltraWheelMiniReelView : MonoBehaviour
         }
 
         yield return new WaitUntil(() => Array.TrueForAll(reels, reel => reel.roll == null));
+        AudioManager.Instance?.StopSpinLoop(this);
         yield return HoldLandedSymbols(centerSymbols);
 
         foreach (var reel in reels)
@@ -155,6 +157,7 @@ public class UltraWheelMiniReelView : MonoBehaviour
         yield return ShiftReel(reel, 0, stepTime, Ease.Linear);
         yield return ShiftReel(reel, reel.landingSymbol, stepTime, Ease.Linear);
         yield return ShiftReel(reel, 0, stepTime * 2f, Ease.OutQuad);
+        AudioManager.Instance?.PlayReelStop();
         reel.roll = null;
     }
 
@@ -219,6 +222,7 @@ public class UltraWheelMiniReelView : MonoBehaviour
 
     private void StopReels()
     {
+        AudioManager.Instance?.StopSpinLoop(this);
         foreach (var reel in reels)
         {
             if (reel.roll != null) StopCoroutine(reel.roll);

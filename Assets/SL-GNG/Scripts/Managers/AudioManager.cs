@@ -1,3 +1,4 @@
+using DG.Tweening;
 using UnityEngine;
 
 public class AudioManager : MonoBehaviour
@@ -33,6 +34,9 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioSource uiSource;
     [SerializeField] private AudioSource wheelSegmentSource;
     [SerializeField] private AudioSource reserveSource;
+    [SerializeField] private AudioSource spinLoopSource;
+    [SerializeField] private AudioSource roundCueSource;
+    [SerializeField] private AudioSource countUpSource;
 
     [Header("Audio Clips")]
     [SerializeField] private AudioClip clipGameMainBg;
@@ -49,6 +53,25 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip clipWheelSegmentTick;
     [SerializeField] private AudioClip clipWinLinePhase1Start;
     [SerializeField] private AudioClip clipReelStop;
+
+    [Header("GNG Round Sounds")]
+    [SerializeField] private AudioClip clipSpinLoop;
+    [SerializeField] private AudioClip clipTension;
+    [SerializeField] private AudioClip clipScatterSymbolLand;
+    [SerializeField] private AudioClip clipUltraWheelSymbolLand;
+    [SerializeField] private AudioClip clipWildSymbolLand;
+    [SerializeField] private AudioClip clipScatterWheelHit;
+    [SerializeField] private AudioClip clipScatterWheelSpin;
+    [SerializeField] private AudioClip clipWildWin;
+    [SerializeField] private AudioClip clipSmallWinWithCount;
+    [SerializeField] private AudioClip clipCountUp;
+
+    private Component spinLoopOwner;
+    private Tween countUpOwner;
+
+    internal float ScatterWheelHitDuration => clipScatterWheelHit != null ? clipScatterWheelHit.length : 0f;
+    internal float ScatterWheelSpinDuration => clipScatterWheelSpin != null ? clipScatterWheelSpin.length : 0f;
+    internal float SmallWinDuration => clipSmallWinWithCount != null ? clipSmallWinWithCount.length : 0f;
 
     private bool _musicEnabled = true;
     private bool _sfxEnabled   = true;
@@ -104,6 +127,9 @@ public class AudioManager : MonoBehaviour
         if (uiSource           != null) uiSource.volume           = v;
         if (wheelSegmentSource != null) wheelSegmentSource.volume = v;
         if (reserveSource      != null) reserveSource.volume      = v;
+        if (spinLoopSource     != null) spinLoopSource.volume     = v;
+        if (roundCueSource     != null) roundCueSource.volume     = v;
+        if (countUpSource      != null) countUpSource.volume      = v;
     }
 
     /// <summary>
@@ -272,15 +298,7 @@ public class AudioManager : MonoBehaviour
     // 12. Bonus Wheel Spin Segment Tick
     internal void PlayWheelSegmentTick()
     {
-        if (!_sfxEnabled || clipWheelSegmentTick == null) return;
-        if (wheelSegmentSource != null)
-        {
-            wheelSegmentSource.PlayOneShot(clipWheelSegmentTick);
-        }
-        else
-        {
-            PlayUISound(clipWheelSegmentTick);
-        }
+        PlayWheelSound(clipWheelSegmentTick);
     }
 
     // 13. Win Line Phase 1 Start
@@ -292,12 +310,107 @@ public class AudioManager : MonoBehaviour
     // 14. Slot Reel Column Stop Sound
     internal void PlayReelStop()
     {
-        if (!_sfxEnabled || clipReelStop == null) return;
+        PlayWheelSound(clipReelStop);
+    }
 
+    private void PlayWheelSound(AudioClip clip)
+    {
+        if (!_sfxEnabled || clip == null) return;
         if (wheelSegmentSource != null)
-            wheelSegmentSource.PlayOneShot(clipReelStop);
+            wheelSegmentSource.PlayOneShot(clip);
         else
-            PlayUISound(clipReelStop);
+            PlayUISound(clip);
+    }
+
+    internal void StartSpinLoop(Component owner)
+    {
+        StopSource(roundCueSource);
+        PlayRoundSound(spinLoopSource, clipSpinLoop, loop: true);
+        spinLoopOwner = owner;
+    }
+
+    internal void StopSpinLoop(Component owner)
+    {
+        if (spinLoopOwner != owner) return;
+        StopSource(spinLoopSource);
+        spinLoopOwner = null;
+    }
+
+    internal void ScheduleTension(float anticipationStart, float lastLandingTime)
+    {
+        if (clipTension == null) return;
+
+        float startTime = Mathf.Max(anticipationStart, lastLandingTime - clipTension.length);
+        float clipStart = Mathf.Max(0f, clipTension.length - (lastLandingTime - startTime));
+        if (clipStart < clipTension.length)
+            PlayRoundSound(roundCueSource, clipTension, delay: startTime, clipStart: clipStart);
+    }
+
+    internal void StopTension()
+    {
+        if (roundCueSource != null && roundCueSource.clip == clipTension)
+            StopSource(roundCueSource);
+    }
+
+    internal void PlayReelLanding(bool hasScatter, bool hasUltraWheel, bool hasWild, bool alsoPlayReelStop = false)
+    {
+        AudioClip landingClip = hasScatter ? clipScatterSymbolLand : null;
+        if (landingClip == null && hasUltraWheel) landingClip = clipUltraWheelSymbolLand;
+        if (landingClip == null && hasWild) landingClip = clipWildSymbolLand;
+
+        if (alsoPlayReelStop || landingClip == null)
+            PlayReelStop();
+        if (landingClip != null)
+            PlayUISound(landingClip);
+    }
+
+    internal void PlayScatterWheelHit() => PlayRoundSound(roundCueSource, clipScatterWheelHit);
+    internal void PlayScatterWheelSpin() => PlayWheelSound(clipScatterWheelSpin);
+    internal void PlayLineWin(bool includesWild) =>
+        PlayRoundSound(roundCueSource, includesWild ? clipWildWin : clipSmallWinWithCount);
+
+    internal void BindCountUpSound(Tween countUp)
+    {
+        countUp.OnStart(() =>
+        {
+            countUpOwner = countUp;
+            if (clipCountUp != null)
+                PlayRoundSound(countUpSource, clipCountUp, loop: countUp.Duration() > clipCountUp.length + 0.05f);
+        });
+        countUp.onComplete += () => StopCountUp(countUp);
+        countUp.onKill += () => StopCountUp(countUp);
+    }
+
+    internal void StopCountUp(Tween countUp)
+    {
+        if (countUp == null || countUpOwner != countUp) return;
+        StopSource(countUpSource);
+        countUpOwner = null;
+    }
+
+    internal void StopRoundSounds()
+    {
+        StopSource(spinLoopSource);
+        StopSource(roundCueSource);
+        StopSource(countUpSource);
+        StopSource(wheelSegmentSource);
+        spinLoopOwner = null;
+        countUpOwner = null;
+    }
+
+    private void PlayRoundSound(AudioSource source, AudioClip clip, bool loop = false, float delay = 0f, float clipStart = 0f)
+    {
+        if (source == null) return;
+        StopSource(source);
+        if (clip == null) return;
+
+        source.clip = clip;
+        source.loop = loop;
+        source.time = clipStart;
+        if (delay > 0f)
+            source.PlayDelayed(delay);
+        else
+            source.Play();
     }
 
     private bool isForceMuted = false;

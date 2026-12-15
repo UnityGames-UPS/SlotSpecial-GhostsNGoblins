@@ -254,6 +254,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private TMP_Text ruleSymbol9Text;
     [SerializeField, Tooltip("GNG paytable value labels in symbol ID order, starting at 0.")]
     private TMP_Text[] gngSymbolPayoutTexts;
+    [SerializeField] private TMP_Text gngMixedEyesPayoutText;
 
     [Header("Free Spin Count Display - Game Screen")]
     [SerializeField] private GameObject freeSpinCountContainer;
@@ -314,6 +315,7 @@ public class UIManager : MonoBehaviour
     private Coroutine uwpAutoCloseCoroutine;
     private Tween uwpWinTween;
     private Sequence scatterPopupSequence;
+    private Tween scatterPopupCountUp;
     private Vector3 scatterPopupOpenScale;
     [SerializeField] private float uwpAutoCloseDelay = 5f;
 
@@ -520,7 +522,7 @@ public class UIManager : MonoBehaviour
         {
             autoSpinStopButton.onClick.AddListener(() =>
             {
-                AudioManager.Instance?.PlayAutoplayStop();
+                AudioManager.Instance?.PlayButton();
                 gameManager.StopAutoPlay();
             });
         }
@@ -528,7 +530,7 @@ public class UIManager : MonoBehaviour
         {
             autoSpinStopButtonPortrait.onClick.AddListener(() =>
             {
-                AudioManager.Instance?.PlayAutoplayStop();
+                AudioManager.Instance?.PlayButton();
                 gameManager.StopAutoPlay();
             });
         }
@@ -544,10 +546,10 @@ public class UIManager : MonoBehaviour
         if (expandButtonPortrait) expandButtonPortrait.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); OnExpand(); });
         if (shrinkButtonPortrait) shrinkButtonPortrait.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); OnShrink(); });
 
-        if (wheelSpinButton) wheelSpinButton.onClick.AddListener(() => { AudioManager.Instance?.PlayWheelStart(); OnWheelSpinClicked(); });
-        if (wheelSpinButton2) wheelSpinButton2.onClick.AddListener(() => { AudioManager.Instance?.PlayWheelStart(); OnWheelSpinClicked(); });
-        if (wheelSpinButtonPortrait) wheelSpinButtonPortrait.onClick.AddListener(() => { AudioManager.Instance?.PlayWheelStart(); OnWheelSpinClicked(); });
-        if (wheelSpinButtonPortrait2) wheelSpinButtonPortrait2.onClick.AddListener(() => { AudioManager.Instance?.PlayWheelStart(); OnWheelSpinClicked(); });
+        if (wheelSpinButton) wheelSpinButton.onClick.AddListener(OnWheelSpinClicked);
+        if (wheelSpinButton2) wheelSpinButton2.onClick.AddListener(OnWheelSpinClicked);
+        if (wheelSpinButtonPortrait) wheelSpinButtonPortrait.onClick.AddListener(OnWheelSpinClicked);
+        if (wheelSpinButtonPortrait2) wheelSpinButtonPortrait2.onClick.AddListener(OnWheelSpinClicked);
 
         // Take button for universal win popup
         if (uwpTakeButton) uwpTakeButton.onClick.AddListener(OnUniversalWinTakeButtonClicked);
@@ -564,19 +566,19 @@ public class UIManager : MonoBehaviour
 
     private void SetupAutoPlayPanel()
     {
-        if (autoPlay10Button)       autoPlay10Button.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); StartAutoplayWithRounds(10); });
-        if (autoPlay50Button)       autoPlay50Button.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); StartAutoplayWithRounds(50); });
-        if (autoPlay100Button)      autoPlay100Button.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); StartAutoplayWithRounds(100); });
-        if (autoPlay200Button)      autoPlay200Button.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); StartAutoplayWithRounds(200); });
-        if (autoPlay500Button)      autoPlay500Button.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); StartAutoplayWithRounds(500); });
-        if (autoPlayInfiniteButton) autoPlayInfiniteButton.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); StartAutoplayWithRounds(-1); });
+        if (autoPlay10Button)       autoPlay10Button.onClick.AddListener(() => StartAutoplayWithRounds(10));
+        if (autoPlay50Button)       autoPlay50Button.onClick.AddListener(() => StartAutoplayWithRounds(50));
+        if (autoPlay100Button)      autoPlay100Button.onClick.AddListener(() => StartAutoplayWithRounds(100));
+        if (autoPlay200Button)      autoPlay200Button.onClick.AddListener(() => StartAutoplayWithRounds(200));
+        if (autoPlay500Button)      autoPlay500Button.onClick.AddListener(() => StartAutoplayWithRounds(500));
+        if (autoPlayInfiniteButton) autoPlayInfiniteButton.onClick.AddListener(() => StartAutoplayWithRounds(-1));
 
-        if (autoPlay10ButtonPortrait)       autoPlay10ButtonPortrait.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); StartAutoplayWithRounds(10); });
-        if (autoPlay50ButtonPortrait)       autoPlay50ButtonPortrait.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); StartAutoplayWithRounds(50); });
-        if (autoPlay100ButtonPortrait)      autoPlay100ButtonPortrait.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); StartAutoplayWithRounds(100); });
-        if (autoPlay200ButtonPortrait)      autoPlay200ButtonPortrait.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); StartAutoplayWithRounds(200); });
-        if (autoPlay500ButtonPortrait)      autoPlay500ButtonPortrait.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); StartAutoplayWithRounds(500); });
-        if (autoPlayInfiniteButtonPortrait) autoPlayInfiniteButtonPortrait.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); StartAutoplayWithRounds(-1); });
+        if (autoPlay10ButtonPortrait)       autoPlay10ButtonPortrait.onClick.AddListener(() => StartAutoplayWithRounds(10));
+        if (autoPlay50ButtonPortrait)       autoPlay50ButtonPortrait.onClick.AddListener(() => StartAutoplayWithRounds(50));
+        if (autoPlay100ButtonPortrait)      autoPlay100ButtonPortrait.onClick.AddListener(() => StartAutoplayWithRounds(100));
+        if (autoPlay200ButtonPortrait)      autoPlay200ButtonPortrait.onClick.AddListener(() => StartAutoplayWithRounds(200));
+        if (autoPlay500ButtonPortrait)      autoPlay500ButtonPortrait.onClick.AddListener(() => StartAutoplayWithRounds(500));
+        if (autoPlayInfiniteButtonPortrait) autoPlayInfiniteButtonPortrait.onClick.AddListener(() => StartAutoplayWithRounds(-1));
     }
 
     private void SetupSettingsPanel()
@@ -639,7 +641,7 @@ public class UIManager : MonoBehaviour
         if (gameRulesOpenButton) gameRulesOpenButton.onClick.AddListener(OpenGameRulesPanel);
         if (gameRulesOpenButtonPortrait) gameRulesOpenButtonPortrait.onClick.AddListener(OpenGameRulesPanel);
 
-        if (gameRulesBackButton) gameRulesBackButton.onClick.AddListener(() => { AudioManager.Instance?.PlayPopupClose(); CloseGameRulesPanel(); });
+        if (gameRulesBackButton) gameRulesBackButton.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); CloseGameRulesPanel(); });
     }
 
     private void SetupGuidePanel()
@@ -647,7 +649,7 @@ public class UIManager : MonoBehaviour
         if (guideOpenButton) guideOpenButton.onClick.AddListener(OpenGuidePanel);
         if (guideOpenButtonPortrait) guideOpenButtonPortrait.onClick.AddListener(OpenGuidePanel);
 
-        if (guideBackButton) guideBackButton.onClick.AddListener(() => { AudioManager.Instance?.PlayPopupClose(); CloseGuidePanel(); });
+        if (guideBackButton) guideBackButton.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); CloseGuidePanel(); });
     }
 
     #endregion
@@ -740,8 +742,10 @@ public class UIManager : MonoBehaviour
             animation.Append(popupTransform.DOScale(scatterPopupOpenScale, growAndCountUpDuration).SetEase(Ease.OutCubic));
             if (amountText != null)
             {
-                animation.Join(DOVirtual.Float(0f, 1f, growAndCountUpDuration, progress =>
-                    SetScatterPopupAmount(amountText, winAmount * progress)).SetEase(Ease.Linear));
+                scatterPopupCountUp = DOVirtual.Float(0f, 1f, growAndCountUpDuration, progress =>
+                    SetScatterPopupAmount(amountText, winAmount * progress)).SetEase(Ease.Linear);
+                if (winAmount > 0) AudioManager.Instance?.BindCountUpSound(scatterPopupCountUp);
+                animation.Join(scatterPopupCountUp);
             }
         }
 
@@ -787,6 +791,8 @@ public class UIManager : MonoBehaviour
     internal void HideScatterWheelPopup()
     {
         bool restoreScale = scatterPopupSequence != null;
+        AudioManager.Instance?.StopCountUp(scatterPopupCountUp);
+        scatterPopupCountUp = null;
         scatterPopupSequence?.Kill();
         scatterPopupSequence = null;
         if (scatterWheelPopupContent != null) scatterWheelPopupContent.SetActive(false);
@@ -993,6 +999,7 @@ public class UIManager : MonoBehaviour
             ultraWheelCountUp = DOVirtual.Float(0f, 1f, ultraWheelCountUpDuration, progress =>
                 SetPopupNumber(ultraWheelTotalWinText, (winAmount * progress).ToString("0.00#", CultureInfo.InvariantCulture)))
                 .SetEase(Ease.Linear);
+            if (winAmount > 0) AudioManager.Instance?.BindCountUpSound(ultraWheelCountUp);
             yield return ultraWheelCountUp.WaitForCompletion();
             ultraWheelCountUp = null;
         }
@@ -1201,7 +1208,7 @@ public class UIManager : MonoBehaviour
     {
         if (gameManager.isAutoPlaying)
         {
-            AudioManager.Instance?.PlayAutoplayStop();
+            AudioManager.Instance?.PlayButton();
             gameManager.StopAutoPlay();
             return;
         }
@@ -1298,7 +1305,6 @@ public class UIManager : MonoBehaviour
     {
         if (gameManager.currentState == GameState.Idle && !gameManager.isAutoPlaying)
         {
-            AudioManager.Instance?.PlayButton();
             OpenAutoPlayPanel();
         }
     }
@@ -1324,7 +1330,7 @@ public class UIManager : MonoBehaviour
 
     private void CloseAutoPlayPanel()
     {
-        AudioManager.Instance?.PlayPopupClose();
+        AudioManager.Instance?.PlayButton();
 
         if (autoPlayPanelRect)
         {
@@ -1443,6 +1449,7 @@ public class UIManager : MonoBehaviour
     private void CloseSoundPanel()
     {
         if (soundPanel == null || !soundPanel.activeSelf) return;
+        AudioManager.Instance?.PlayButton();
         if (soundPanelRect != null)
         {
             AnimatePopupClose(soundPanelRect, () =>
@@ -1575,6 +1582,7 @@ public class UIManager : MonoBehaviour
 
     private void OpenGameRulesPanel()
     {
+        AudioManager.Instance?.PlayButton();
         if (isSettingsPanelOpen)
         {
             CloseSettingsPanelImmediate();
@@ -1585,6 +1593,7 @@ public class UIManager : MonoBehaviour
     private void ShowGameRulesPanel()
     {
         if (gameRulesPanel == null) return;
+        UpdateGngPaytablePayouts();
         gameRulesPanel.SetActive(true);
     }
 
@@ -1600,6 +1609,7 @@ public class UIManager : MonoBehaviour
 
     private void OpenGuidePanel()
     {
+        AudioManager.Instance?.PlayButton();
         if (isSettingsPanelOpen)
         {
             CloseSettingsPanelImmediate();
@@ -1769,8 +1779,6 @@ public class UIManager : MonoBehaviour
     {
         if (!popupRect) return;
 
-        AudioManager.Instance?.PlayPopupClose();
-
         Sequence closeSeq = DOTween.Sequence();
         closeSeq.Append(popupRect.DOScale(1.1f, 0.1f));
         closeSeq.Append(popupRect.DOScale(0f, 0.2f).SetEase(Ease.InBack));
@@ -1870,17 +1878,39 @@ public class UIManager : MonoBehaviour
 
     private void UpdateGngPaytablePayouts()
     {
-        if (gngSymbolPayoutTexts == null) return;
+        var config = gameManager?.gameConfig;
+        if (config?.gngFeatures == null || gameManager.currentBetAmount <= 0) return;
 
-        for (int symbolId = 0; symbolId < gngSymbolPayoutTexts.Length; symbolId++)
+        double lineBet = gameManager.currentBetAmount;
+        if (gngSymbolPayoutTexts != null && config.symbols != null)
         {
-            var label = gngSymbolPayoutTexts[symbolId];
-            var symbol = gameManager.gameConfig.symbols.Find(entry => entry.id == symbolId);
-            if (label == null || symbol?.multipliers == null) continue;
-
-            label.text = string.Join("\n", symbol.multipliers.ConvertAll(amount =>
-                amount.ToString("0.###", CultureInfo.InvariantCulture)));
+            for (int symbolId = 0; symbolId < gngSymbolPayoutTexts.Length; symbolId++)
+            {
+                var symbol = config.symbols.Find(entry => entry.id == symbolId);
+                SetPaytablePayouts(gngSymbolPayoutTexts[symbolId], symbol?.multipliers, lineBet);
+            }
         }
+
+        // SymbolInfo is already sorted highest match first. Mixed Eyes comes from init in ascending order.
+        SetPaytablePayouts(gngMixedEyesPayoutText, config.gngFeatures.mixedSevens?.payout, lineBet, ascending: true);
+    }
+
+    private static void SetPaytablePayouts(TMP_Text label, IReadOnlyList<double> multipliers, double lineBet, bool ascending = false)
+    {
+        if (label == null) return;
+        if (multipliers == null || multipliers.Count == 0)
+        {
+            label.text = string.Empty;
+            return;
+        }
+
+        var amounts = new string[multipliers.Count];
+        for (int row = 0; row < amounts.Length; row++)
+        {
+            int index = ascending ? amounts.Length - 1 - row : row;
+            amounts[row] = (multipliers[index] * lineBet).ToString("0.00#", CultureInfo.InvariantCulture);
+        }
+        label.text = string.Join("\n", amounts);
     }
 
     private void UpdateGameRulesDynamicTexts()
@@ -1969,6 +1999,7 @@ public class UIManager : MonoBehaviour
 
     private void OnWheelSpinClicked()
     {
+        AudioManager.Instance?.PlayButton();
         if (ultraViewsOpen)
         {
             gameManager.TryRequestUltraWheelSpin();
@@ -2395,6 +2426,7 @@ public class UIManager : MonoBehaviour
                 }
                 uwpWinTween = null;
             });
+            AudioManager.Instance?.BindCountUpSound(uwpWinTween);
         }
 
         if (uwpAutoCloseCoroutine != null) StopCoroutine(uwpAutoCloseCoroutine);
@@ -2420,7 +2452,7 @@ public class UIManager : MonoBehaviour
     private void OnUniversalWinTakeButtonClicked()
     {
         AudioManager.Instance?.StopWinObjectBg();
-        AudioManager.Instance?.PlayTakeButton();
+        AudioManager.Instance?.PlayButton();
         if (ultraViewsOpen)
         {
             gameManager.TryTakeUltraWheel();

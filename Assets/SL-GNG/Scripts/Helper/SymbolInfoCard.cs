@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -131,10 +132,18 @@ public class SymbolInfoCard : MonoBehaviour
     {
         if (infoText == null) return;
 
-        SymbolInfo symbolInfo = null;
-        if (gameManager != null && gameManager.gameConfig != null && gameManager.gameConfig.symbols != null)
+        var config = gameManager?.gameConfig;
+        var symbolInfo = config?.symbols?.Find(symbol => symbol.id == symbolId);
+        if (config?.gngFeatures != null)
         {
-            symbolInfo = gameManager.gameConfig.symbols.Find(s => s.id == symbolId);
+            string description = GetGngDescription(symbolId, config);
+            if (description != null)
+            {
+                infoText.alignment = TextAlignmentOptions.Center;
+                infoText.enableWordWrapping = true;
+                infoText.text = description;
+                return;
+            }
         }
 
         string symbolNameLower = symbolInfo != null ? (symbolInfo.name ?? "").ToLower() : "";
@@ -144,7 +153,7 @@ public class SymbolInfoCard : MonoBehaviour
         bool isUSpin = (symbolId == 11) || symbolNameLower.Contains("uspin");
         bool isMoneyBag = (symbolId == 12) || symbolNameLower.Contains("moneybag") || symbolNameLower.Contains("money bag");
 
-        if (isWild || isUSpin || isMoneyBag)
+        if (config?.gngFeatures == null && (isWild || isUSpin || isMoneyBag))
         {
             // SPECIAL SYMBOL: Text alignment CENTER
             infoText.alignment = TextAlignmentOptions.Center;
@@ -206,6 +215,53 @@ else if (isWild)
                 infoText.text = "";
             }
         }
+    }
+
+    private static string GetGngDescription(int symbolId, GameConfig config)
+    {
+        var features = config.gngFeatures;
+        var wild = features.wild;
+        if (wild?.symbolId == symbolId)
+        {
+            string boost = "Multiplies winning lines.";
+            if (wild.multipliers?.Count > 0)
+            {
+                int min = wild.multipliers.Min();
+                int max = wild.multipliers.Max();
+                boost = min == max ? $"{min}× on wins." : $"{min}×–{max}× on wins.";
+            }
+            string limit = wild.maxCombinedMultiplier > 0 ? $"\n{wild.maxCombinedMultiplier}× max combined." : "";
+            return $"{boost}{limit}\nReplaces Eyes and monsters.";
+        }
+
+        var temple = features.templeRiches;
+        if (temple?.symbolId == symbolId)
+        {
+            var substitutes = temple.substitutesFor?
+                .Select(id => config.symbols?.Find(symbol => symbol.id == id)?.name)
+                .Where(name => !string.IsNullOrEmpty(name))
+                .ToArray();
+            string boost = temple.multiplier > 0 ? $"{temple.multiplier}× when used in a win." : "Multiplies winning lines.";
+            return substitutes?.Length > 0 ? $"{boost}\nReplaces {string.Join(", ", substitutes)}." : boost;
+        }
+
+        var scatter = features.scatterWheel;
+        if (scatter?.symbolId == symbolId)
+        {
+            return scatter.minTrigger > 0
+                ? $"Land {scatter.minTrigger}+ Scatter symbols anywhere to spin the wheels."
+                : "Scatter symbols can trigger the wheels.";
+        }
+
+        var ultra = features.ultraWheel;
+        if (ultra?.symbolId == symbolId)
+        {
+            return ultra.triggerReels?.Count > 0
+                ? $"Land one on each of reels {string.Join(", ", ultra.triggerReels.Select(index => index + 1))} to start the bonus."
+                : "Ultra Wheel symbols can trigger the bonus.";
+        }
+
+        return null;
     }
 
     public void HideCard()

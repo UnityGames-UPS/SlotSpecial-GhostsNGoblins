@@ -81,6 +81,15 @@ public class ScatterWheelView : MonoBehaviour
         spinArea.localRotation = Quaternion.Euler(0f, 0f, angle);
     }
 
+    internal void FinishPrizePulse()
+    {
+        prizePulse?.Kill();
+        prizePulse = null;
+        Color color = prizeText.color;
+        color.a = 1f;
+        prizeText.color = color;
+    }
+
     private void OnDestroy()
     {
         prizePulse?.Kill();

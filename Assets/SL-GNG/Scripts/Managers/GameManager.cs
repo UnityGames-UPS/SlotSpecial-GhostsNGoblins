@@ -150,7 +150,7 @@ public class GameManager : MonoBehaviour
         }
         else
         {
-            AudioManager.Instance?.PlayBetPlusMinus();
+            AudioManager.Instance?.PlayButton();
         }
 
         SetBetIndex(nextIndex);
@@ -174,7 +174,7 @@ public class GameManager : MonoBehaviour
         }
         else
         {
-            AudioManager.Instance?.PlayBetPlusMinus();
+            AudioManager.Instance?.PlayButton();
         }
 
         SetBetIndex(nextIndex);
@@ -340,12 +340,8 @@ public class GameManager : MonoBehaviour
         if (lastResult?.usesGngPaylines == true && lastResult.winAmount > 0)
         {
             currentState = GameState.ShowingWin;
-            uiManager.OnGngWinPresentationStarted(lastResult.winAmount);
-            if (slotView != null)
-            {
-                slotView.ShowGngWin(lastResult.winLines, lastResult.winAmount, lastResult.wildMultipliersByPosition);
-            }
-            StartCoroutine(SettleGngWin(lastResult));
+            float duration = PresentGngLineWin(lastResult);
+            StartCoroutine(SettleGngWin(lastResult, duration));
             return;
         }
 
@@ -409,9 +405,7 @@ public class GameManager : MonoBehaviour
 
         if (result.winAmount > 0)
         {
-            uiManager.OnGngWinPresentationStarted(result.winAmount, allowAutoplayStop: false);
-            slotView?.ShowGngWin(result.winLines, result.winAmount, result.wildMultipliersByPosition);
-            float lineWinDuration = Mathf.Max(winSettlementDelay, slotView != null ? slotView.WinTextDuration : 0f);
+            float lineWinDuration = PresentGngLineWin(result, allowAutoplayStop: false);
             if (lineWinDuration > 0f)
             {
                 yield return new WaitForSeconds(lineWinDuration);
@@ -457,6 +451,7 @@ public class GameManager : MonoBehaviour
         if (!socketManager.isConnected) return true;
 
         currentState = GameState.UltraWheelMiniReels;
+        AudioManager.Instance?.PlaySpinStart();
         uiManager.StartUltraMiniReels();
         ultraWheelCoroutine = StartCoroutine(FinishUltraMiniReels());
         socketManager.SendUltraWheelBonusRequest();
@@ -476,6 +471,7 @@ public class GameManager : MonoBehaviour
 
         if (!IsValidUltraWheelSelection(result.bonusStop))
         {
+            AudioManager.Instance?.StopRoundSounds();
             popupManager?.ShowServerError("The server returned an invalid Ultra Wheel selection.");
             return;
         }
@@ -522,6 +518,7 @@ public class GameManager : MonoBehaviour
 
         currentState = GameState.UltraWheelSpinning;
         uiManager.SetUltraWheelStartInteractable(false);
+        AudioManager.Instance?.StartSpinLoop(this);
         ultraWheelSpinStartedAt = Time.time;
         foreach (int wheel in ultraWheelSelection.bonusStop)
         {
@@ -535,6 +532,7 @@ public class GameManager : MonoBehaviour
     {
         if (currentState != GameState.UltraWheelSpinning || ultraWheelFinalBalance != null) return false;
 
+        AudioManager.Instance?.StopSpinLoop(this);
         foreach (int wheel in ultraWheelSelection.bonusStop)
         {
             ultraWheelControllers[wheel - 1].ResetUltraSpin();
@@ -550,6 +548,7 @@ public class GameManager : MonoBehaviour
             !(serverBalance is double balance) || double.IsNaN(balance) || double.IsInfinity(balance) ||
             !TryGetUltraWheelStops(result, out var stops))
         {
+            AudioManager.Instance?.StopSpinLoop(this);
             popupManager?.ShowServerError("The server returned an invalid Ultra Wheel payout.");
             return;
         }
@@ -609,6 +608,7 @@ public class GameManager : MonoBehaviour
         }
         yield return new WaitUntil(() => remainingStops == 0);
 
+        AudioManager.Instance?.StopSpinLoop(this);
         currentState = GameState.UltraWheelShowingPayout;
         yield return uiManager.ShowUltraWheelPayout(prizes, ultraWheelCashWin);
         yield return uiManager.ReturnFromUltraWheels();
@@ -639,9 +639,8 @@ public class GameManager : MonoBehaviour
 
         if (result.winAmount > 0)
         {
-            uiManager.OnGngWinPresentationStarted(result.winAmount, allowAutoplayStop: false);
-            slotView?.ShowGngWin(result.winLines, result.winAmount, result.wildMultipliersByPosition);
-            StartCoroutine(SettleGngWin(result));
+            float duration = PresentGngLineWin(result, allowAutoplayStop: false);
+            StartCoroutine(SettleGngWin(result, duration));
         }
         else
         {
@@ -655,11 +654,20 @@ public class GameManager : MonoBehaviour
         return result.winAmount + scatterWin + ultraWin;
     }
 
-    private IEnumerator SettleGngWin(SpinResult result)
+    private float PresentGngLineWin(SpinResult result, bool allowAutoplayStop = true)
     {
-        if (winSettlementDelay > 0f)
+        uiManager.OnGngWinPresentationStarted(result.winAmount, allowAutoplayStop);
+        float duration = slotView != null
+            ? slotView.ShowGngWin(result.winLines, result.winAmount, result.wildMultipliersByPosition)
+            : 0f;
+        return Mathf.Max(winSettlementDelay, duration);
+    }
+
+    private IEnumerator SettleGngWin(SpinResult result, float duration)
+    {
+        if (duration > 0f)
         {
-            yield return new WaitForSeconds(winSettlementDelay);
+            yield return new WaitForSeconds(duration);
         }
 
         if (currentState == GameState.ShowingWin && lastResult == result)
@@ -1101,6 +1109,7 @@ public class GameManager : MonoBehaviour
 
     internal void OnDisconnected()
     {
+        AudioManager.Instance?.StopRoundSounds();
         if (spinCoroutine != null)
         {
             StopCoroutine(spinCoroutine);
@@ -1135,6 +1144,11 @@ public class GameManager : MonoBehaviour
         currentState = GameState.Idle;
         // Note: The disconnection popup is shown by SocketIOManager.OnSocketDisconnected()
         // to avoid duplicates. GameManager only cleans up state here.
+    }
+
+    private void OnDisable()
+    {
+        AudioManager.Instance?.StopSpinLoop(this);
     }
 
     internal void ExitGame()

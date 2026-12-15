@@ -68,7 +68,11 @@ public class SocketIOManager : MonoBehaviour
     {
       buttons[i].onClick.RemoveAllListeners();
       string buttonName = buttons[i].name;
-      buttons[i].onClick.AddListener(() => SendJackpotOpen(buttonName));
+      buttons[i].onClick.AddListener(() =>
+      {
+        AudioManager.Instance?.PlayButton();
+        SendJackpotOpen(buttonName);
+      });
     }
   }
 
@@ -366,7 +370,10 @@ public class SocketIOManager : MonoBehaviour
         if (gameManager.RejectUltraMiniSpin() || gameManager.RejectUltraWheelSpin())
           popupManager?.ShowErrorPopup("Ultra Wheel", "The bonus spin could not be started.", false);
         else
+        {
+          AudioManager.Instance?.StopRoundSounds();
           Debug.LogError("[SocketIO] Spin failed");
+        }
         return;
       }
 
@@ -394,6 +401,7 @@ public class SocketIOManager : MonoBehaviour
     }
     catch (Exception e)
     {
+      AudioManager.Instance?.StopRoundSounds();
       Debug.LogError($"[SocketIO] Result parse failed: {e.Message}");
     }
   }

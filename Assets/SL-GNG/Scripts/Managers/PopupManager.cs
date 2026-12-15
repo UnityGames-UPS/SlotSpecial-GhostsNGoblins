@@ -145,13 +145,14 @@ public class PopupManager : MonoBehaviour
 
     private void OnDisconnectionOkClicked()
     {
+        AudioManager.Instance?.PlayButton();
         AnimatePopupClose(disconnectionPopupRect, () =>
         {
             disconnectionPopup.SetActive(false);
             if (currentActivePopup == disconnectionPopup) currentActivePopup = null;
             UpdatePopupParentState();
             ExitGame();
-        });
+        }, playPopupSound: false);
     }
 
     #endregion
@@ -236,6 +237,7 @@ public class PopupManager : MonoBehaviour
 
     private void OnErrorOkClicked()
     {
+        AudioManager.Instance?.PlayButton();
         AnimatePopupClose(errorPopupRect, () =>
         {
             errorPopup.SetActive(false);
@@ -246,7 +248,7 @@ public class PopupManager : MonoBehaviour
             {
                 ExitGame();
             }
-        });
+        }, playPopupSound: false);
     }
 
     #endregion
@@ -460,28 +462,30 @@ public class PopupManager : MonoBehaviour
         currentActivePopup = exitGamePopup;
         exitGamePopup.SetActive(true);
 
-        AnimatePopupOpen(exitGamePopupRect);
+        AnimatePopupOpen(exitGamePopupRect, playPopupSound: false);
     }
 
     private void OnExitGameYesClicked()
     {
+        AudioManager.Instance?.PlayButton();
         AnimatePopupClose(exitGamePopupRect, () =>
         {
             exitGamePopup.SetActive(false);
             if (currentActivePopup == exitGamePopup) currentActivePopup = null;
             UpdatePopupParentState();
             ExitGame();
-        });
+        }, playPopupSound: false);
     }
 
     private void OnExitGameNoClicked()
     {
+        AudioManager.Instance?.PlayButton();
         AnimatePopupClose(exitGamePopupRect, () =>
         {
             exitGamePopup.SetActive(false);
             if (currentActivePopup == exitGamePopup) currentActivePopup = null;
             UpdatePopupParentState();
-        });
+        }, playPopupSound: false);
     }
 
     #endregion
@@ -491,9 +495,10 @@ public class PopupManager : MonoBehaviour
     /// <summary>
     /// Animate popup opening with scale effect
     /// </summary>
-    private void AnimatePopupOpen(RectTransform popupRect)
+    private void AnimatePopupOpen(RectTransform popupRect, bool playPopupSound = true)
     {
-        AudioManager.Instance?.PlayPopupOpenClose();
+        if (playPopupSound)
+            AudioManager.Instance?.PlayPopupOpenClose();
         if (popupRect == null) return;
 
         popupRect.localScale = Vector3.zero;
@@ -503,9 +508,10 @@ public class PopupManager : MonoBehaviour
     /// <summary>
     /// Animate popup closing with scale effect
     /// </summary>
-    private void AnimatePopupClose(RectTransform popupRect, System.Action onComplete)
+    private void AnimatePopupClose(RectTransform popupRect, System.Action onComplete, bool playPopupSound = true)
     {
-        AudioManager.Instance?.PlayPopupOpenClose();
+        if (playPopupSound)
+            AudioManager.Instance?.PlayPopupOpenClose();
         if (popupRect == null)
         {
             onComplete?.Invoke();
