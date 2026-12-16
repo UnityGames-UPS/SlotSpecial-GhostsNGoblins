@@ -477,7 +477,9 @@ public class SlotView : MonoBehaviour
 
         isSpinning = true;
         KillAllTweens();
-        AudioManager.Instance?.StartSpinLoop(this);
+        var audio = AudioManager.Instance;
+        audio?.ResetLandingSoundCount();
+        audio?.StartSpinLoop(this);
 
         DisableAllOverlays();
 
@@ -660,7 +662,7 @@ public class SlotView : MonoBehaviour
                 {
                     landedSymbols.UnionWith(resultMatrix[reel]);
                 }
-                PlayLandingSounds(landedSymbols, alsoPlayReelStop: true);
+                PlayLandingSounds(landedSymbols, reelNumber: null);
             }
         }
 
@@ -697,7 +699,7 @@ public class SlotView : MonoBehaviour
         SetReelSymbols(columnIndex, targetSymbols, false);
 
         if (!isQuickStop)
-            PlayLandingSounds(targetSymbols);
+            PlayLandingSounds(targetSymbols, columnIndex + 1);
 
         float currentY = slotTransform.localPosition.y;
         float targetY = middlePosition;
@@ -731,7 +733,7 @@ public class SlotView : MonoBehaviour
         spinTweens[columnIndex] = stopSequence;
     }
 
-    private void PlayLandingSounds(ICollection<int> symbols, bool alsoPlayReelStop = false)
+    private void PlayLandingSounds(ICollection<int> symbols, int? reelNumber)
     {
         var config = gameManager?.gameConfig;
         var scatter = config?.gngFeatures?.scatterWheel;
@@ -741,7 +743,7 @@ public class SlotView : MonoBehaviour
             scatter?.enabled == true && symbols.Contains(scatter.symbolId),
             ultraWheel?.enabled == true && symbols.Contains(ultraWheel.symbolId),
             symbols.Contains(wildId),
-            alsoPlayReelStop);
+            reelNumber);
     }
 
     private SkeletonGraphic PlayCuriosityOutline(int columnIndex, float duration)

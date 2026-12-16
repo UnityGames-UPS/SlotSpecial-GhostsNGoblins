@@ -66,6 +66,11 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip clipSmallWinWithCount;
     [SerializeField] private AudioClip clipCountUp;
 
+    [Header("Debug Settings")]
+    [SerializeField, Tooltip("Logs each symbol landing sound with its count for the current base spin.")]
+    private bool logLandingSounds = false;
+
+    private int landingSoundCount;
     private Component spinLoopOwner;
     private Tween countUpOwner;
 
@@ -135,22 +140,18 @@ public class AudioManager : MonoBehaviour
     /// <summary>
     /// Uses UI source (AudioSource 2). If busy/playing, falls back to reserve source (AudioSource 4).
     /// </summary>
-    private void PlayUISound(AudioClip clip)
+    private bool PlayUISound(AudioClip clip)
     {
-        if (!_sfxEnabled || clip == null) return;
+        if (!_sfxEnabled || clip == null) return false;
 
-        if (uiSource != null && !uiSource.isPlaying)
-        {
-            uiSource.PlayOneShot(clip);
-        }
-        else if (reserveSource != null)
-        {
-            reserveSource.PlayOneShot(clip);
-        }
-        else if (uiSource != null)
-        {
-            uiSource.PlayOneShot(clip);
-        }
+        AudioSource source = uiSource;
+        if ((source == null || source.isPlaying) && reserveSource != null)
+            source = reserveSource;
+
+        if (source == null || !source.isActiveAndEnabled) return false;
+
+        source.PlayOneShot(clip);
+        return true;
     }
 
     private void PlayLoop(AudioSource source, AudioClip clip)
@@ -352,16 +353,39 @@ public class AudioManager : MonoBehaviour
             StopSource(roundCueSource);
     }
 
-    internal void PlayReelLanding(bool hasScatter, bool hasUltraWheel, bool hasWild, bool alsoPlayReelStop = false)
-    {
-        AudioClip landingClip = hasScatter ? clipScatterSymbolLand : null;
-        if (landingClip == null && hasUltraWheel) landingClip = clipUltraWheelSymbolLand;
-        if (landingClip == null && hasWild) landingClip = clipWildSymbolLand;
+    internal void ResetLandingSoundCount() => landingSoundCount = 0;
 
-        if (alsoPlayReelStop || landingClip == null)
+    internal void PlayReelLanding(bool hasScatter, bool hasUltraWheel, bool hasWild, int? reelNumber)
+    {
+        AudioClip landingClip = null;
+        string landingSymbol = null;
+        if (hasScatter && clipScatterSymbolLand != null)
+        {
+            landingClip = clipScatterSymbolLand;
+            landingSymbol = "Scatter Wheel";
+        }
+        else if (hasUltraWheel && clipUltraWheelSymbolLand != null)
+        {
+            landingClip = clipUltraWheelSymbolLand;
+            landingSymbol = "Ultra Wheel";
+        }
+        else if (hasWild && clipWildSymbolLand != null)
+        {
+            landingClip = clipWildSymbolLand;
+            landingSymbol = "Wild";
+        }
+
+        if (!reelNumber.HasValue || landingClip == null)
             PlayReelStop();
-        if (landingClip != null)
-            PlayUISound(landingClip);
+
+        if (!PlayUISound(landingClip)) return;
+
+        landingSoundCount++;
+        if (logLandingSounds)
+        {
+            string stop = reelNumber.HasValue ? $"Reel {reelNumber.Value}" : "Quick Stop";
+            Debug.Log($"[Landing SFX] #{landingSoundCount} | {stop} | {landingSymbol}", this);
+        }
     }
 
     internal void PlayScatterWheelHit() => PlayRoundSound(roundCueSource, clipScatterWheelHit);
