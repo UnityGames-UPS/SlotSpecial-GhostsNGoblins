@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
@@ -7,20 +6,11 @@ using DG.Tweening;
 using System;
 using TMPro;
 
-public enum WheelSegmentType
-{
-    Multiplier,
-    FreeGames
-}
-
 [Serializable]
 public class WheelSegmentData
 {
-    public WheelSegmentType type;
-    [Tooltip("Only for FreeGames type")] public string featureName; 
     public TextMeshProUGUI valueText;
     
-    [HideInInspector] public double assignedValue;
     public int serverIndex = -1;
 }
 
@@ -37,14 +27,6 @@ public class WheelSpinController : MonoBehaviour
     [Tooltip("Angle where segment[0] center is located. 90 = Top.")]
     [SerializeField] private float startOffsetAngle = 90f;
 
-    [Header("Text Alignment")]
-    [SerializeField] private float textRadius = 250f;
-    [SerializeField] private bool faceOutward = true;
-
-    [Header("Spin Settings")]
-    [SerializeField] private float spinDuration = 5f;
-    [SerializeField] private int extraSpins = 4;
-    [SerializeField] private Ease spinEase = Ease.OutCubic;
     [Tooltip("Fine-tune the landing position. Positive shifts clockwise.")]
     [SerializeField] private float alignmentOffset = 0f;
 
@@ -72,34 +54,6 @@ public class WheelSpinController : MonoBehaviour
     {
         if (segmentCount <= 0) return;
         segmentAngle = 360f / segmentCount;
-    }
-
-    public void OverrideSegmentsWithData(List<USpinSegment> serverSegments)
-    {
-        if (serverSegments == null || segments == null) return;
-
-        foreach (var serverSeg in serverSegments)
-        {
-            if (serverSeg.sliceIndex >= 0 && serverSeg.sliceIndex < segments.Count)
-            {
-                var localSeg = segments[serverSeg.sliceIndex];
-                localSeg.serverIndex = serverSeg.sliceIndex;
-                
-                if (serverSeg.type == "MULTIPLIER")
-                {
-                    localSeg.type = WheelSegmentType.Multiplier;
-                    localSeg.assignedValue = serverSeg.multiplier;
-                }
-                else if (serverSeg.type == "FREE_GAMES")
-                {
-                    localSeg.type = WheelSegmentType.FreeGames;
-                    localSeg.assignedValue = serverSeg.freeGames;
-                }
-            }
-        }
-
-        // Re-align and re-format texts based on the new data
-        SetupSegmentTexts();
     }
 
     internal void ApplyUltraWheelPrizes(IReadOnlyList<double> prizes)
@@ -140,114 +94,8 @@ public class WheelSpinController : MonoBehaviour
 
             int prizeIndex = visualIndex % prizes.Count;
             segment.serverIndex = prizeIndex;
-            segment.assignedValue = prizes[prizeIndex];
             segment.valueText.text = labels[prizeIndex];
         }
-    }
-
-    [ContextMenu("Setup Segment Texts")]
-    public void SetupSegmentTexts()
-    {
-        if (segments == null || segments.Count == 0) return;
-        
-        float angleStep = 360f / segments.Count;
-        
-        for (int i = 0; i < segments.Count; i++)
-        {
-            var segment = segments[i];
-            if (segment.valueText == null) continue;
-            
-            // Format text
-            if (segment.type == WheelSegmentType.Multiplier)
-            {
-                string valStr = "";
-                if (segment.assignedValue > 0)
-                {
-                    valStr = segment.assignedValue.ToString() + "X";
-                }
-                else
-                {
-                    string currentText = segment.valueText.text != null ? segment.valueText.text.Replace("\n", "").Replace("X", "").Trim() : "";
-                    if (string.IsNullOrEmpty(currentText) || currentText.Contains("Free") || currentText.Contains("<")) currentText = "20";
-                    valStr = currentText + "X";
-                }
-                
-                char[] chars = valStr.ToCharArray();
-                segment.valueText.text = string.Join("\n", chars);
-            }
-            else if (segment.type == WheelSegmentType.FreeGames)
-            {
-                segment.valueText.text = "<size= 30>Free</size>\nG\nA\nM\nE\nS";
-            }
-            
-            // Position & Rotation
-            float angle = startOffsetAngle - (i * angleStep) - alignmentOffset;
-            float rad = angle * Mathf.Deg2Rad;
-            
-            Vector3 localDir = new Vector3(Mathf.Cos(rad), Mathf.Sin(rad), 0);
-            segment.valueText.rectTransform.localPosition = localDir * textRadius;
-            
-            float zRot = angle - 90f;
-            if (!faceOutward) zRot += 180f; // Face inward
-            
-            segment.valueText.rectTransform.localRotation = Quaternion.Euler(0, 0, zRot);
-        }
-    }
-
-    internal void SpinToIndex(int targetIndex, Action onComplete = null)
-    {
-        if (isSpinning) return;
-        StartCoroutine(SpinRoutine(targetIndex, onComplete));
-    }
-
-    private IEnumerator SpinRoutine(int targetIndex, Action onComplete)
-    {
-        isSpinning = true;
-        currentTargetIndex = targetIndex;
-        AudioManager.Instance?.PlayWheelStart();
-
-        float finalTargetLocalRotation = GetTargetRotation(targetIndex);
-
-        // 5. Calculate total rotation for Tweening
-        float currentLocalRotation = wheelRect.localEulerAngles.z;
-        
-        // Find the absolute target rotation that is clockwise from current
-        float targetAbs = finalTargetLocalRotation;
-        while (targetAbs > currentLocalRotation) targetAbs -= 360f;
-        
-        // Add extra spins
-        float totalRotation = targetAbs - (extraSpins * 360f);
-
-        Debug.Log($"[WheelSpin] Target Index: {targetIndex}, Target Local Z: {finalTargetLocalRotation:F1}, Total Rotation: {totalRotation:F1}");
-
-        float lastAngle = wheelRect.localEulerAngles.z;
-        float accumulatedAngleChange = 0f;
-        float anglePerSegment = (segments != null && segments.Count > 0) ? (360f / segments.Count) : 20f;
-
-        wheelRect.DORotate(
-            new Vector3(0, 0, totalRotation),
-            spinDuration,
-            RotateMode.FastBeyond360
-        ).SetEase(spinEase).OnUpdate(() =>
-        {
-            float currentAngle = wheelRect.localEulerAngles.z;
-            float delta = Mathf.DeltaAngle(lastAngle, currentAngle);
-            accumulatedAngleChange += Mathf.Abs(delta);
-            if (accumulatedAngleChange >= anglePerSegment)
-            {
-                accumulatedAngleChange %= anglePerSegment;
-                AudioManager.Instance?.PlayWheelSegmentTick();
-            }
-            lastAngle = currentAngle;
-        });
-
-        yield return new WaitForSeconds(spinDuration);
-
-        // Snap to perfect alignment
-        wheelRect.localRotation = Quaternion.Euler(0, 0, finalTargetLocalRotation);
-
-        isSpinning = false;
-        onComplete?.Invoke();
     }
 
     internal int FindUltraVisualSegment(int serverSliceIndex)

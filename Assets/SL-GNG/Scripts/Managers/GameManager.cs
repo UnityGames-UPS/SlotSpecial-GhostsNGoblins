@@ -9,7 +9,6 @@ public class GameManager : MonoBehaviour
     [SerializeField] internal UIManager uiManager;
     [SerializeField] private PopupManager popupManager;
     [SerializeField] private SlotView slotView;
-    [SerializeField] internal WheelSpinController wheelController;
     [SerializeField, Tooltip("GNG Ultra Wheel controllers in backend wheel order.")]
     private WheelSpinController[] ultraWheelControllers;
 
@@ -29,8 +28,6 @@ public class GameManager : MonoBehaviour
     [Header("Win Settings")]
     [SerializeField, Min(0f), Tooltip("Seconds from the start of a GNG win to balance settlement and control unlock or the next Autoplay spin.")]
     private float winSettlementDelay = 3f;
-    [SerializeField] private double bigWinMultiplierThreshold = 500.0;
-    public double BigWinMultiplierThreshold => bigWinMultiplierThreshold;
 
     internal GameConfig gameConfig;
     internal PlayerData playerData;
@@ -46,19 +43,13 @@ public class GameManager : MonoBehaviour
     internal bool isAutoPlaying;
     internal int autoPlayTotalRounds;
     internal int autoPlayRemainingRounds;
-    internal bool wasAutoPlayingBeforeFreeSpins;
-    internal int savedAutoPlayRemainingRounds;
-    internal int savedAutoPlayTotalRounds;
 
-    internal bool isInFreeSpins;
-    internal int freeSpinsRemaining;
-    internal int freeSpinsUsed;
-    internal bool waitingForFreeSpinStart;
 
     internal bool isInitialized;
     internal bool initializationFailed;
 
     private Coroutine spinCoroutine;
+    private Coroutine gngLossCoroutine;
     private Coroutine scatterWheelCoroutine;
     private Coroutine ultraWheelCoroutine;
     private ServerUltraWheelResult ultraWheelSelection;
@@ -66,7 +57,6 @@ public class GameManager : MonoBehaviour
     private double ultraWheelCashWin;
     private float ultraWheelSpinStartedAt;
     private bool stopRequested;
-    private bool waitingForSpecialWin;
 
     #region Initialization
 
@@ -74,7 +64,6 @@ public class GameManager : MonoBehaviour
     {
         currentState = GameState.Initializing;
         currentSpinSpeed = SpinSpeed.Normal;
-        waitingForFreeSpinStart = false;
         isInitialized = false;
         initializationFailed = false;
     }
@@ -91,11 +80,6 @@ public class GameManager : MonoBehaviour
         if (initialMatrix != null && slotView != null)
         {
             slotView.SetInitialMatrix(initialMatrix);
-        }
-
-        if (wheelController != null && gameConfig.uSpinSegments != null)
-        {
-            wheelController.OverrideSegmentsWithData(gameConfig.uSpinSegments);
         }
 
         InitializeUltraWheelLabels(config.gngFeatures?.ultraWheel);
@@ -199,13 +183,11 @@ public class GameManager : MonoBehaviour
     
     internal void RequestSpin()
     {
-        if (waitingForFreeSpinStart) return;
-
         if (currentState != GameState.Idle) return;
         if (!socketManager.isConnected) return;
 
         double totalPay = GetTotalPay();
-        if (!isInFreeSpins && playerData.balance < totalPay)
+        if (playerData.balance < totalPay)
         {
             if (popupManager != null)
             {
@@ -225,7 +207,7 @@ public class GameManager : MonoBehaviour
             {
                 StopAutoPlay();
             }
-            else if (!isInFreeSpins)
+            else
             {
                 stopRequested = true;
                 uiManager.DisableSpinButtonDuringStop();
@@ -244,12 +226,7 @@ public class GameManager : MonoBehaviour
         currentState = GameState.Spinning;
         stopRequested = false;
 
-        // Deduct total pay from balance on spin start (except in free spins)
-        if (!isInFreeSpins)
-        {
-            playerData.balance -= GetTotalPay();
-            if (playerData.balance < 0) playerData.balance = 0;
-        }
+        playerData.balance = System.Math.Max(0, playerData.balance - GetTotalPay());
 
         uiManager.OnSpinStarted();
 
@@ -258,7 +235,7 @@ public class GameManager : MonoBehaviour
             slotView.StartSpin();
         }
 
-        socketManager.SendSpinRequest(currentBetIndex, isInFreeSpins);
+        socketManager.SendSpinRequest(currentBetIndex);
 
         if (spinCoroutine != null)
             StopCoroutine(spinCoroutine);
@@ -337,53 +314,18 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        if (lastResult?.usesGngPaylines == true && lastResult.winAmount > 0)
+        var result = lastResult;
+        if (result == null) return;
+
+        if (result.winAmount > 0)
         {
             currentState = GameState.ShowingWin;
-            float duration = PresentGngLineWin(lastResult);
-            StartCoroutine(SettleGngWin(lastResult, duration));
-            return;
-        }
-
-        if (lastResult != null)
-        {
-            double featureDeferredWin = lastResult.GetTotalFeatureDeferredWins();
-            double reelStopBalance = lastResult.playerData != null ? (lastResult.playerData.balance - featureDeferredWin) : 0;
-
-            playerData = new PlayerData
-            {
-                balance = reelStopBalance,
-                currentBetIndex = lastResult.playerData != null ? lastResult.playerData.currentBetIndex : currentBetIndex
-            };
-        }
-
-        if (lastResult != null && lastResult.winAmount > 0 && lastResult.winLines != null && lastResult.winLines.Count > 0)
-        {
-            double totalPay = GetTotalPay();
-            double multiplier = totalPay > 0 ? (lastResult.winAmount / totalPay) : 0;
-
-            if (multiplier >= bigWinMultiplierThreshold)
-            {
-                uiManager.DisableControlsDuringWinAnimation();
-                currentState = GameState.Idle;
-                slotView.ShowWinLineAnimation(lastResult.winLines, OnWinAnimationComplete);
-                StartCoroutine(TriggerWinPopupWithDelay(1.5f, lastResult));
-            }
-            else
-            {
-                // For normal wins, trigger UI update immediately and enable controls
-                uiManager.OnSpinStopping(lastResult);
-                uiManager.EnableControlsAfterWinAnimation();
-                uiManager.OnSpinCompleted(lastResult);
-                currentState = GameState.Idle;
-                slotView.ShowWinLineAnimation(lastResult.winLines, OnWinAnimationComplete);
-            }
+            float duration = PresentGngLineWin(result);
+            StartCoroutine(SettleGngWin(result, duration));
         }
         else
         {
-            uiManager.OnSpinStopping(lastResult);
-            currentState = GameState.Idle;
-            OnWinAnimationComplete();
+            CompleteGngLoss(result);
         }
     }
 
@@ -654,6 +596,32 @@ public class GameManager : MonoBehaviour
         return result.winAmount + scatterWin + ultraWin;
     }
 
+    private void CompleteGngLoss(SpinResult result)
+    {
+        if (currentState != GameState.Stopping || gngLossCoroutine != null) return;
+
+        if (!isAutoPlaying)
+        {
+            ProcessSpinResult();
+            return;
+        }
+
+        playerData = result.playerData;
+        uiManager.OnSpinStopping(result);
+        gngLossCoroutine = StartCoroutine(SettleGngLossAfterDelay(result));
+    }
+
+    private IEnumerator SettleGngLossAfterDelay(SpinResult result)
+    {
+        yield return new WaitForSeconds(GetNextRoundDelay());
+
+        gngLossCoroutine = null;
+        if (currentState == GameState.Stopping && lastResult == result)
+        {
+            ProcessSpinResult();
+        }
+    }
+
     private float PresentGngLineWin(SpinResult result, bool allowAutoplayStop = true)
     {
         uiManager.OnGngWinPresentationStarted(result.winAmount, allowAutoplayStop);
@@ -676,163 +644,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    private IEnumerator TriggerWinPopupWithDelay(float delay, SpinResult result)
-    {
-        double totalPay = GetTotalPay();
-        double multiplier = totalPay > 0 ? (result.winAmount / totalPay) : 0;
-        if (multiplier < bigWinMultiplierThreshold)
-        {
-            waitingForSpecialWin = false;
-            yield break;
-        }
-
-        waitingForSpecialWin = true;
-
-        yield return new WaitForSeconds(delay);
-
-        if (lastResult == result && multiplier >= bigWinMultiplierThreshold)
-        {
-            uiManager.TriggerBigWinPopup(result, () =>
-            {
-                waitingForSpecialWin = false;
-            });
-        }
-        else
-        {
-            waitingForSpecialWin = false;
-        }
-    }
-
-    private void OnWinAnimationComplete()
-    {
-        if (lastResult != null)
-        {
-            double totalPay = GetTotalPay();
-            double multiplier = totalPay > 0 ? (lastResult.winAmount / totalPay) : 0;
-
-            // Only update UI here if it wasn't already updated in OnReelsStoppedComplete (multiplier < bigWinMultiplierThreshold)
-            if (multiplier >= bigWinMultiplierThreshold)
-            {
-                uiManager.OnSpinStopping(lastResult);
-            }
-        }
-
-        StartCoroutine(ProcessSpecialFeaturesAfterWin());
-    }
-
-    private IEnumerator ProcessSpecialFeaturesAfterWin()
-    {
-        // Wait for special win popup to finish before starting special features
-        while (waitingForSpecialWin || uiManager.IsSpecialWinActive)
-        {
-            yield return null;
-        }
-
-        if (lastResult != null && lastResult.uSpinData != null && lastResult.uSpinData.triggered)
-        {
-            yield return StartCoroutine(DelayUSpinTriggerResult());
-            yield break;
-        }
-
-        if (lastResult != null && lastResult.moneyBagData != null && lastResult.moneyBagData.triggered)
-        {
-            yield return StartCoroutine(DelayMoneyBagTriggerResult());
-            yield break;
-        }
-
-        if (lastResult != null && lastResult.freeSpinData != null && lastResult.freeSpinData.isTriggered && !isInFreeSpins)
-        {
-            yield return StartCoroutine(DelayScatterTriggerResult());
-            yield break;
-        }
-
-        ResumeAfterSpecialFeature();
-    }
-
-    private void ResumeAfterSpecialFeature()
-    {
-        if (isAutoPlaying || isInFreeSpins)
-        {
-            StartCoroutine(DelayBeforeNextRound());
-        }
-        else
-        {
-            ProcessSpinResult();
-        }
-    }
-
-    private IEnumerator DelayScatterTriggerResult()
-    {
-        // Play special feature trigger sound AFTER all reels have stopped
-        AudioManager.Instance?.Play3UspinWinLineLoop();
-
-        // Start scatter animations together AFTER all reels have stopped
-        // Using 4 loops to match the 6-second delay (4 * 1.5s = 6s)
-        slotView.AnimateAllScatters(4);
-
-        // Wait for scatter hit animations to play
-        yield return new WaitForSeconds(3.5f);
-        ProcessSpinResult();
-    }
-
-    private IEnumerator DelayUSpinTriggerResult()
-    {
-        AudioManager.Instance?.Play3UspinWinLineLoop();
-
-        bool animFinished = false;
-        if (slotView != null)
-        {
-            slotView.AnimateUSpinWin(() =>
-            {
-                animFinished = true;
-            });
-        }
-        else
-        {
-            animFinished = true;
-        }
-
-        yield return new WaitUntil(() => animFinished);
-
-        uiManager.TriggerUSpinBonus(lastResult.uSpinData, () =>
-        {
-            AudioManager.Instance?.Stop3UspinWinLineLoop();
-            lastResult.uSpinData.triggered = false;
-            ResumeAfterSpecialFeature();
-        });
-    }
-
-    private IEnumerator DelayMoneyBagTriggerResult()
-    {
-        AudioManager.Instance?.Play3UspinWinLineLoop();
-
-        if (slotView != null)
-        {
-            slotView.AnimateMoneyBagWin();
-        }
-
-        yield return new WaitForSeconds(3.5f);
-
-        uiManager.TriggerMoneyBagBonus(lastResult.moneyBagData, () =>
-        {
-            lastResult.moneyBagData.triggered = false;
-            ResumeAfterSpecialFeature();
-        });
-    }
-
-    private IEnumerator DelayBeforeNextRound()
-    {
-        float delayTime = currentSpinSpeed == SpinSpeed.QuickSpin ? 0.3f : 0.5f;
-        yield return new WaitForSeconds(delayTime);
-
-        // Wait for special win popup using the flag and active state
-        while (waitingForSpecialWin || uiManager.IsSpecialWinActive)
-        {
-            yield return null;
-        }
-
-        ProcessSpinResult();
-    }
+    private float GetNextRoundDelay() => currentSpinSpeed == SpinSpeed.QuickSpin ? 0.3f : 0.5f;
 
     private float GetSpinDuration()
     {
@@ -848,33 +660,6 @@ public class GameManager : MonoBehaviour
     internal void OnSpinResultReceived(SpinResult result)
     {
         lastResult = result;
-
-        // CRITICAL FIX: Update free spin counter IMMEDIATELY when server response arrives
-        // This ensures the display shows the exact server-authoritative played count without lag
-        if (isInFreeSpins && result.serverSpinsRemaining >= 0)
-        {
-            freeSpinsRemaining = result.serverSpinsRemaining;
-            freeSpinsUsed = result.serverSpinsUsed;
-            int displayTotalSpins = result.serverTotalSpins;
-
-            if (result.uSpinData != null && result.uSpinData.triggered && result.uSpinData.freeGamesAwarded > 0)
-            {
-                // Defer adding the newly won free spins to total count until wheel spin completes and user presses Take!
-                displayTotalSpins -= result.uSpinData.freeGamesAwarded;
-                freeSpinsRemaining -= result.uSpinData.freeGamesAwarded;
-            }
-
-            uiManager.UpdateFreeSpinCount(freeSpinsUsed, displayTotalSpins);
-        }
-
-        if (result.winLines != null)
-        {
-            for (int i = 0; i < result.winLines.Count; i++)
-            {
-                var line = result.winLines[i];
-
-            }
-        }
     }
 
     private void ProcessSpinResult()
@@ -884,31 +669,9 @@ public class GameManager : MonoBehaviour
         // The Ultra Wheel round already displayed each win as it was presented.
         uiManager.OnSpinCompleted(HasPendingUltraWheelBonus ? null : lastResult);
 
-        // Extract server-authoritative values before nullifying lastResult
-        int serverSpinsRemaining = lastResult.serverSpinsRemaining;
-        int serverSpinsUsed = lastResult.serverSpinsUsed;
-        double serverTotalRoundWin = lastResult.serverTotalRoundWin;
-        bool isRoundOver = lastResult.isRoundOver;
-
-        // Note: freeSpinsRemaining already updated in OnSpinResultReceived
-        // Keeping this for safety in case OnSpinResultReceived wasn't called
-        if (isInFreeSpins && freeSpinsRemaining != serverSpinsRemaining)
-        {
-            freeSpinsRemaining = serverSpinsRemaining;
-        }
-
-
-        // Check if free spins were just triggered (initial trigger from base game)
-        if (lastResult.freeSpinData != null && lastResult.freeSpinData.isTriggered && !isInFreeSpins)
-        {
-            StartFreeSpins(lastResult.freeSpinData.spinsAwarded);
-            lastResult = null;
-            return;
-        }
-
         lastResult = null;
 
-        if (isAutoPlaying && !isInFreeSpins)
+        if (isAutoPlaying)
         {
             if (autoPlayTotalRounds != -1)
             {
@@ -938,22 +701,6 @@ public class GameManager : MonoBehaviour
                     currentState = GameState.Idle;
                     RequestSpin();
                 }
-            }
-        }
-        else if (isInFreeSpins)
-        {
-            // Free spin counter already updated in OnSpinResultReceived
-            // No need to update again here
-
-            if (isRoundOver || freeSpinsRemaining <= 0)
-            {
-                // Always use server-authoritative spinsUsed
-                EndFreeSpins(serverTotalRoundWin, serverSpinsUsed);
-            }
-            else
-            {
-                currentState = GameState.Idle;
-                StartCoroutine(DelayBeforeNextFreeSpin());
             }
         }
         else
@@ -992,7 +739,6 @@ public class GameManager : MonoBehaviour
         isAutoPlaying = true;
         autoPlayTotalRounds = rounds;
         autoPlayRemainingRounds = rounds;
-        wasAutoPlayingBeforeFreeSpins = false;
 
         uiManager.OnAutoPlayStarted();
         RequestSpin();
@@ -1002,105 +748,8 @@ public class GameManager : MonoBehaviour
     {
         isAutoPlaying = false;
         autoPlayRemainingRounds = 0;
-        wasAutoPlayingBeforeFreeSpins = false;
 
         uiManager.OnAutoPlayStopped();
-    }
-
-    internal bool ShouldResumeAutoPlay()
-    {
-        return wasAutoPlayingBeforeFreeSpins && (savedAutoPlayTotalRounds == -1 || savedAutoPlayRemainingRounds > 0);
-    }
-
-    internal void ResumeAutoPlay()
-    {
-        if (!ShouldResumeAutoPlay()) return;
-
-        int remaining = savedAutoPlayRemainingRounds;
-        int total = savedAutoPlayTotalRounds;
-        wasAutoPlayingBeforeFreeSpins = false;
-
-        if (currentState != GameState.Idle) return;
-
-        double totalPay = GetTotalPay();
-        if (playerData.balance < totalPay)
-        {
-            if (popupManager != null) popupManager.ShowInsufficientFundsError();
-            return;
-        }
-
-        isAutoPlaying = true;
-        autoPlayTotalRounds = total;
-        autoPlayRemainingRounds = remaining;
-
-        uiManager.OnAutoPlayStarted();
-        RequestSpin();
-    }
-
-    #endregion
-
-    #region Free Spins
-
-    private void StartFreeSpins(int spins)
-    {
-        isInFreeSpins = true;
-        freeSpinsRemaining = spins;
-        freeSpinsUsed = 0;
-        waitingForFreeSpinStart = true;
-        AudioManager.Instance?.PlayFreeSpinBg();
-
-        int prevTotal = autoPlayTotalRounds;
-        int prevRemaining = autoPlayRemainingRounds;
-
-        if (isAutoPlaying)
-        {
-            StopAutoPlay();
-            wasAutoPlayingBeforeFreeSpins = true;
-            savedAutoPlayTotalRounds = prevTotal;
-            savedAutoPlayRemainingRounds = (prevTotal != -1) ? (prevRemaining - 1) : -1;
-        }
-
-        uiManager.OnFreeSpinsStarted(spins);
-
-        currentState = GameState.Idle;
-    }
-
-    internal void StartFirstFreeSpin()
-    {
-        waitingForFreeSpinStart = false;
-
-        StartCoroutine(DelayBeforeFirstFreeSpin());
-    }
-
-
-    private IEnumerator DelayBeforeFirstFreeSpin()
-    {
-        yield return new WaitForSeconds(0.5f);
-        RequestSpin();
-    }
-
-    private IEnumerator DelayBeforeNextFreeSpin()
-    {
-        yield return new WaitForSeconds(0.3f);
-
-        // Wait for special win popup if it's still active or pending
-        while (waitingForSpecialWin || uiManager.IsSpecialWinActive)
-        {
-            yield return null;
-        }
-
-        RequestSpin();
-    }
-
-    private void EndFreeSpins(double totalRoundWin, int totalSpinsUsed)
-    {
-        isInFreeSpins = false;
-        freeSpinsRemaining = 0;
-        AudioManager.Instance?.PlayMainBg();
-
-        uiManager.OnFreeSpinsEnded(totalRoundWin, totalSpinsUsed);
-
-        currentState = GameState.Idle;
     }
 
     #endregion
@@ -1114,6 +763,13 @@ public class GameManager : MonoBehaviour
         {
             StopCoroutine(spinCoroutine);
             spinCoroutine = null;
+        }
+
+        if (gngLossCoroutine != null)
+        {
+            StopCoroutine(gngLossCoroutine);
+            gngLossCoroutine = null;
+            lastResult = null;
         }
 
         if (scatterWheelCoroutine != null)
@@ -1135,7 +791,6 @@ public class GameManager : MonoBehaviour
             lastResult = null;
         }
 
-        wasAutoPlayingBeforeFreeSpins = false;
         if (isAutoPlaying)
         {
             StopAutoPlay();
@@ -1182,28 +837,6 @@ public class GameManager : MonoBehaviour
     internal bool IsSpinning()
     {
         return currentState == GameState.Spinning || currentState == GameState.Stopping;
-    }
-
-    /// <summary>
-    /// Returns true if at least one scatter symbol appears anywhere in the result matrix.
-    /// Uses the server-configured scatterSymbolId (default 12) as the reference ID.
-    /// </summary>
-    private bool ResultMatrixHasScatter(List<List<int>> matrix)
-    {
-        if (matrix == null) return false;
-
-        int scatterId = gameConfig != null ? gameConfig.scatterSymbolId : 12;
-
-        foreach (var col in matrix)
-        {
-            if (col == null) continue;
-            foreach (int sym in col)
-            {
-                if (sym == scatterId) return true;
-            }
-        }
-
-        return false;
     }
 
     #endregion

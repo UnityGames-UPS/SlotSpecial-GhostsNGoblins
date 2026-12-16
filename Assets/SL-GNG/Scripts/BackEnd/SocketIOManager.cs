@@ -382,7 +382,7 @@ public class SocketIOManager : MonoBehaviour
       }
 
       var ultraWheel = serverResponse.payload?.ultraWheel;
-      if (serverResponse.matrix == null && serverResponse.payload?.reels == null && ultraWheel != null)
+      if (serverResponse.matrix == null && ultraWheel != null)
       {
         gameManager.OnUltraWheelBonusResult(ultraWheel, serverResponse.player?.balance, serverResponse.payload.grandTotalWin);
         return;
@@ -629,9 +629,9 @@ public class SocketIOManager : MonoBehaviour
     gameSocket.Emit("request", "{\"type\":\"BONUS\",\"payload\":{}}");
   }
 
-  internal void SendSpinRequest(int betIndex, bool isFreeSpin)
+  internal void SendSpinRequest(int betIndex)
   {
-    Debug.Log($"[SocketIO] Spin request: betIndex={betIndex}, isFreeSpin={isFreeSpin}");
+    Debug.Log($"[SocketIO] Spin request: betIndex={betIndex}, isFreeSpin=False");
 
     var request = new SpinRequest
     {
@@ -639,7 +639,7 @@ public class SocketIOManager : MonoBehaviour
       payload = new SpinPayload
       {
         betIndex = betIndex,
-        isFreeSpin = isFreeSpin
+        isFreeSpin = false
       }
     };
 

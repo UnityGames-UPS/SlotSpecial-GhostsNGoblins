@@ -10,7 +10,6 @@ public class OCController : MonoBehaviour
     [SerializeField] private CanvasScaler canvasScaler;
     [SerializeField] private Transform slotObject;
     [SerializeField] private List<RectTransform> resizedObjects = new List<RectTransform>();
-    [SerializeField] private List<RectTransform> squareResizedObjects = new List<RectTransform>();
 
     [Header("Panel Toggle Settings")]
     [SerializeField] private GameObject landscapePanelObject;
@@ -19,8 +18,6 @@ public class OCController : MonoBehaviour
     [Header("Background Toggle Settings")]
     [SerializeField] private GameObject landscapeBackground;
     [SerializeField] private GameObject portraitBackground;
-    [SerializeField] private GameObject wheelLandscapeBackground;
-    [SerializeField] private GameObject wheelPortraitBackground;
 
     [Header("Canvas Scaler Resolutions")]
     [SerializeField] private Vector2 landscapeReferenceResolution = new Vector2(1920f, 1080f);
@@ -29,10 +26,6 @@ public class OCController : MonoBehaviour
     [Header("Resized Object Dimensions")]
     [SerializeField] private Vector2 landscapeResizedObjectSize = new Vector2(1920f, 1080f);
     [SerializeField] private Vector2 portraitResizedObjectSize = new Vector2(1080f, 1920f);
-
-    [Header("Square Resized Object Dimensions")]
-    [SerializeField] private Vector2 landscapeSquareResizedObjectSize = new Vector2(1920f, 1080f);
-    [SerializeField] private Vector2 portraitSquareResizedObjectSize = new Vector2(1920f, 1920f);
 
     [Header("Slot Object Settings")]
     [SerializeField] private Vector3 landscapeSlotScale = Vector3.one;
@@ -114,16 +107,6 @@ public class OCController : MonoBehaviour
         // landscapeBackground.SetActive(!isMobilePortrait);
         // portraitBackground.SetActive(isMobilePortrait);
 
-        // Toggle Wheel Landscape vs Portrait Background Objects
-        if (wheelLandscapeBackground != null)
-        {
-            wheelLandscapeBackground.SetActive(!isMobilePortrait);
-        }
-        if (wheelPortraitBackground != null)
-        {
-            wheelPortraitBackground.SetActive(isMobilePortrait);
-        }
-
         // 3. Update Canvas Scaler Reference Resolution
         if (canvasScaler != null)
         {
@@ -153,27 +136,6 @@ public class OCController : MonoBehaviour
                     else
                     {
                         rect.sizeDelta = targetSizeDelta;
-                    }
-                }
-            }
-        }
-
-        // 4b. Resize Target RectTransforms (1920x1080 Landscape, 1920x1920 Portrait)
-        Vector2 targetSquareSize = isMobilePortrait ? portraitSquareResizedObjectSize : landscapeSquareResizedObjectSize;
-        if (squareResizedObjects != null)
-        {
-            foreach (var rect in squareResizedObjects)
-            {
-                if (rect != null)
-                {
-                    if (transitionDuration > 0)
-                    {
-                        Tween t = rect.DOSizeDelta(targetSquareSize, transitionDuration).SetEase(Ease.OutCubic);
-                        activeTweens.Add(t);
-                    }
-                    else
-                    {
-                        rect.sizeDelta = targetSquareSize;
                     }
                 }
             }
