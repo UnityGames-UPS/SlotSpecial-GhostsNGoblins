@@ -9,6 +9,10 @@ public class WheelSpinControllerEditor : Editor
     SerializedProperty segments;
     SerializedProperty startOffsetAngle;
     SerializedProperty ultraSecondsPerTurn;
+    SerializedProperty ultraLandingAnimation;
+    SerializedProperty ultraLandingPulseImages;
+    SerializedProperty ultraLandingPulseMinimumOpacity;
+    SerializedProperty ultraLandingPulseFadeDuration;
     SerializedProperty alignmentOffset;
 
     private void OnEnable()
@@ -18,6 +22,10 @@ public class WheelSpinControllerEditor : Editor
         segments = serializedObject.FindProperty("segments");
         startOffsetAngle = serializedObject.FindProperty("startOffsetAngle");
         ultraSecondsPerTurn = serializedObject.FindProperty("ultraSecondsPerTurn");
+        ultraLandingAnimation = serializedObject.FindProperty("ultraLandingAnimation");
+        ultraLandingPulseImages = serializedObject.FindProperty("ultraLandingPulseImages");
+        ultraLandingPulseMinimumOpacity = serializedObject.FindProperty("ultraLandingPulseMinimumOpacity");
+        ultraLandingPulseFadeDuration = serializedObject.FindProperty("ultraLandingPulseFadeDuration");
         alignmentOffset = serializedObject.FindProperty("alignmentOffset");
     }
 
@@ -33,6 +41,17 @@ public class WheelSpinControllerEditor : Editor
         EditorGUILayout.LabelField("Ultra Wheel Spin", EditorStyles.boldLabel);
         EditorGUILayout.PropertyField(ultraSecondsPerTurn,
             new GUIContent("Seconds per Turn", ultraSecondsPerTurn.tooltip));
+        EditorGUILayout.PropertyField(ultraLandingAnimation,
+            new GUIContent("Landing Animation", ultraLandingAnimation.tooltip));
+        EditorGUILayout.PropertyField(ultraLandingPulseImages,
+            new GUIContent("Pulse Images", ultraLandingPulseImages.tooltip), includeChildren: true);
+        if (ultraLandingPulseImages.arraySize > 0)
+        {
+            EditorGUILayout.PropertyField(ultraLandingPulseMinimumOpacity,
+                new GUIContent("Minimum Opacity", ultraLandingPulseMinimumOpacity.tooltip));
+            EditorGUILayout.PropertyField(ultraLandingPulseFadeDuration,
+                new GUIContent("Fade Duration", ultraLandingPulseFadeDuration.tooltip));
+        }
 
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Angle Settings", EditorStyles.boldLabel);

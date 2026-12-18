@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
 
@@ -53,6 +54,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip clipTension;
     [SerializeField] private AudioClip clipScatterSymbolLand;
     [SerializeField] private AudioClip clipUltraWheelSymbolLand;
+    [SerializeField] private AudioClip clipUltraWheelPrizeLand;
     [SerializeField] private AudioClip clipWildSymbolLand;
     [SerializeField] private AudioClip clipScatterWheelHit;
     [SerializeField] private AudioClip clipScatterWheelSpin;
@@ -67,9 +69,9 @@ public class AudioManager : MonoBehaviour
     private int landingSoundCount;
     private Component spinLoopOwner;
     private Tween countUpOwner;
+    private readonly List<AudioSource> scatterSpinSources = new();
 
     internal float ScatterWheelHitDuration => clipScatterWheelHit != null ? clipScatterWheelHit.length : 0f;
-    internal float ScatterWheelSpinDuration => clipScatterWheelSpin != null ? clipScatterWheelSpin.length : 0f;
     internal bool HasSmallWinCountSound => clipSmallWinWithCount != null && clipSmallWinWithCount.length > 0f;
 
     private bool _musicEnabled = true;
@@ -129,6 +131,8 @@ public class AudioManager : MonoBehaviour
         if (spinLoopSource     != null) spinLoopSource.volume     = v;
         if (roundCueSource     != null) roundCueSource.volume     = v;
         if (countUpSource      != null) countUpSource.volume      = v;
+        foreach (var source in scatterSpinSources)
+            if (source != null) source.volume = v;
     }
 
     /// <summary>
@@ -262,14 +266,10 @@ public class AudioManager : MonoBehaviour
         spinLoopOwner = null;
     }
 
-    internal void ScheduleTension(float anticipationStart, float lastLandingTime)
+    internal void PlayTension()
     {
-        if (clipTension == null) return;
-
-        float startTime = Mathf.Max(anticipationStart, lastLandingTime - clipTension.length);
-        float clipStart = Mathf.Max(0f, clipTension.length - (lastLandingTime - startTime));
-        if (clipStart < clipTension.length)
-            PlayRoundSound(roundCueSource, clipTension, delay: startTime, clipStart: clipStart);
+        if (clipTension != null)
+            PlayRoundSound(roundCueSource, clipTension);
     }
 
     internal void StopTension()
@@ -313,8 +313,41 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+    internal void PlayUltraWheelPrizeLand() => PlayWheelSound(clipUltraWheelPrizeLand);
     internal void PlayScatterWheelHit() => PlayRoundSound(roundCueSource, clipScatterWheelHit);
-    internal void PlayScatterWheelSpin() => PlayWheelSound(clipScatterWheelSpin);
+    internal void BindScatterWheelSpinSound(Sequence spin, GameObject wheel, float landingTime)
+    {
+        if (clipScatterWheelSpin == null || clipScatterWheelSpin.length <= 0f) return;
+
+        float playbackDuration = Mathf.Min(clipScatterWheelSpin.length, landingTime);
+        AudioSource source = null;
+        spin.InsertCallback(landingTime - playbackDuration, () =>
+        {
+            if (!_sfxEnabled) return;
+
+            source = wheel.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.outputAudioMixerGroup = wheelSegmentSource != null
+                ? wheelSegmentSource.outputAudioMixerGroup : uiSource?.outputAudioMixerGroup;
+            source.volume = _sfxVolume;
+            source.clip = clipScatterWheelSpin;
+            // If the whole spin is shorter than the clip, play its ending.
+            source.timeSamples = Mathf.Clamp(clipScatterWheelSpin.samples -
+                Mathf.CeilToInt(playbackDuration * clipScatterWheelSpin.frequency), 0, clipScatterWheelSpin.samples - 1);
+            scatterSpinSources.Add(source);
+            source.Play();
+        });
+        spin.InsertCallback(landingTime, StopPlayback);
+        spin.onKill += StopPlayback;
+
+        void StopPlayback()
+        {
+            StopSource(source);
+            scatterSpinSources.Remove(source);
+            source = null;
+        }
+    }
+
     internal void PlayLineWin(bool includesWild) =>
         PlayRoundSound(roundCueSource, includesWild ? clipWildWin : clipSmallWinWithCount);
 
@@ -343,11 +376,14 @@ public class AudioManager : MonoBehaviour
         StopSource(roundCueSource);
         StopSource(countUpSource);
         StopSource(wheelSegmentSource);
+        foreach (var source in scatterSpinSources)
+            StopSource(source);
+        scatterSpinSources.Clear();
         spinLoopOwner = null;
         countUpOwner = null;
     }
 
-    private void PlayRoundSound(AudioSource source, AudioClip clip, bool loop = false, float delay = 0f, float clipStart = 0f)
+    private void PlayRoundSound(AudioSource source, AudioClip clip, bool loop = false)
     {
         if (source == null) return;
         StopSource(source);
@@ -355,11 +391,8 @@ public class AudioManager : MonoBehaviour
 
         source.clip = clip;
         source.loop = loop;
-        source.time = clipStart;
-        if (delay > 0f)
-            source.PlayDelayed(delay);
-        else
-            source.Play();
+        source.time = 0f;
+        source.Play();
     }
 
     private bool isForceMuted = false;

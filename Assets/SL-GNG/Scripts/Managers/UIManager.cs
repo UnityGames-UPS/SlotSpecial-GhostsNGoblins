@@ -5,7 +5,6 @@ using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Text;
 using UnityEngine.EventSystems;
 using Spine.Unity;
 
@@ -16,6 +15,12 @@ public class UIManager : MonoBehaviour
     {
         public GameObject icon;
         public TMP_Text wedgeValueText;
+    }
+
+    [System.Serializable]
+    private sealed class ScatterPaytableWheel
+    {
+        public TMP_Text[] segments;
     }
 
     [Header("References")]
@@ -214,6 +219,8 @@ public class UIManager : MonoBehaviour
     [SerializeField, Tooltip("GNG paytable value labels in symbol ID order, starting at 0.")]
     private TMP_Text[] gngSymbolPayoutTexts;
     [SerializeField] private TMP_Text gngMixedEyesPayoutText;
+    [SerializeField, Tooltip("Info Page wheels in reel order. Each wheel's labels run clockwise from the top.")]
+    private ScatterPaytableWheel[] scatterPaytableWheels;
 
     [Header("Ping Display")]
     [SerializeField] private TMP_Text pingText;
@@ -437,7 +444,7 @@ public class UIManager : MonoBehaviour
             autoSpinStopButton.onClick.AddListener(() =>
             {
                 AudioManager.Instance?.PlayButton();
-                gameManager.StopAutoPlay();
+                gameManager.RequestStop();
             });
         }
         if (autoSpinStopButtonPortrait)
@@ -445,7 +452,7 @@ public class UIManager : MonoBehaviour
             autoSpinStopButtonPortrait.onClick.AddListener(() =>
             {
                 AudioManager.Instance?.PlayButton();
-                gameManager.StopAutoPlay();
+                gameManager.RequestStop();
             });
         }
 
@@ -574,6 +581,7 @@ public class UIManager : MonoBehaviour
         if (gameManager.gameConfig.gngFeatures != null)
         {
             UpdateGngPaytablePayouts();
+            UpdateScatterWheelPaytable();
         }
 
         UpdateBetDisplay();
@@ -618,7 +626,8 @@ public class UIManager : MonoBehaviour
         TMP_Text amountText = scatterWheelPopupContent != null
             ? scatterWheelPopupContent.GetComponentInChildren<TMP_Text>(true)
             : null;
-        if (amountText != null) SetScatterPopupAmount(amountText, growAndCountUpDuration > 0f ? 0 : winAmount);
+        var counter = amountText != null ? new WinAmountCounter(amountText, winAmount, "0.###") : null;
+        if (growAndCountUpDuration <= 0f) counter?.ShowFinal();
         if (scatterWheelPopupContent != null) scatterWheelPopupContent.SetActive(true);
         scatterWheelPopup.SetActive(true);
 
@@ -627,10 +636,9 @@ public class UIManager : MonoBehaviour
         if (growAndCountUpDuration > 0f)
         {
             animation.Append(popupTransform.DOScale(scatterPopupOpenScale, growAndCountUpDuration).SetEase(Ease.OutCubic));
-            if (amountText != null)
+            if (counter != null)
             {
-                scatterPopupCountUp = DOVirtual.Float(0f, 1f, growAndCountUpDuration, progress =>
-                    SetScatterPopupAmount(amountText, winAmount * progress)).SetEase(Ease.Linear);
+                scatterPopupCountUp = counter.CreateTween(growAndCountUpDuration);
                 if (winAmount > 0) AudioManager.Instance?.BindCountUpSound(scatterPopupCountUp);
                 animation.Join(scatterPopupCountUp);
             }
@@ -644,35 +652,6 @@ public class UIManager : MonoBehaviour
 
         yield return animation.WaitForCompletion();
         if (scatterPopupSequence == animation) HideScatterWheelPopup();
-    }
-
-    private void SetScatterPopupAmount(TMP_Text amountText, double amount)
-    {
-        if (amountText.spriteAsset == null || amount < 0 || double.IsNaN(amount) || double.IsInfinity(amount))
-        {
-            amountText.text = FormatAmount(amount);
-            return;
-        }
-
-        SetPopupNumber(amountText, amount.ToString("0.###", CultureInfo.InvariantCulture));
-    }
-
-    private static void SetPopupNumber(TMP_Text amountText, string digits)
-    {
-        if (amountText.spriteAsset == null || string.IsNullOrEmpty(digits))
-        {
-            amountText.text = digits;
-            return;
-        }
-
-        var label = new StringBuilder(digits.Length * 18);
-        foreach (char digit in digits)
-        {
-            int spriteIndex = digit == '.' ? 10 : digit - '0';
-            label.Append("<sprite index=").Append(spriteIndex).Append('>');
-        }
-
-        amountText.text = label.ToString();
     }
 
     internal void HideScatterWheelPopup()
@@ -815,13 +794,15 @@ public class UIManager : MonoBehaviour
         ultraMiniReelPrompt.SetActive(true);
         OpenUltraPopup();
         SetBetControlsEnabled(false);
-        SetSpinStopButtonStates(isSpinningState: false, isInteractable: true);
+        SetButtonActive(spinButton, spinButtonPortrait, false);
+        SetButtonActive(wheelSpinButton, wheelSpinButtonPortrait, true);
+        SetUltraWheelStartInteractable(true);
     }
 
     internal void StartUltraMiniReels()
     {
         HideUltraPopup();
-        SetSpinStopButtonStates(isSpinningState: false, isInteractable: false);
+        SetUltraWheelStartInteractable(false);
         ultraMiniReelView.StartRolling();
     }
 
@@ -850,10 +831,6 @@ public class UIManager : MonoBehaviour
             .SetEase(Ease.OutQuad));
         yield return ultraWheelTransition.WaitForCompletion();
         ultraWheelTransition = null;
-
-        SetButtonActive(spinButton, spinButtonPortrait, false);
-        SetButtonActive(wheelSpinButton, wheelSpinButtonPortrait, true);
-        SetButtonInteractable(wheelSpinButton, wheelSpinButtonPortrait, false);
     }
 
     internal void SetUltraWheelStartInteractable(bool interactable)
@@ -869,7 +846,7 @@ public class UIManager : MonoBehaviour
             bool selected = prizes.TryGetValue(i, out double value);
             var payoutIcon = ultraWheelPayoutIcons[i];
             payoutIcon.icon.SetActive(true);
-            SetPopupNumber(payoutIcon.wedgeValueText, selected
+            SpriteNumberText.Set(payoutIcon.wedgeValueText, selected
                 ? value.ToString("0.################", CultureInfo.InvariantCulture)
                 : string.Empty);
         }
@@ -877,21 +854,19 @@ public class UIManager : MonoBehaviour
         SetButtonActive(wheelSpinButton, wheelSpinButtonPortrait, false);
         SetButtonActive(uwpTakeButton, uwpTakeButtonPortrait, true);
         SetButtonInteractable(uwpTakeButton, uwpTakeButtonPortrait, false);
-        SetPopupNumber(ultraWheelTotalWinText, "0.00");
+        var counter = new WinAmountCounter(ultraWheelTotalWinText, winAmount, "0.00#");
         ultraWheelPayout.SetActive(true);
         Tween opening = OpenUltraPopup();
 
         if (ultraWheelCountUpDuration > 0f)
         {
-            ultraWheelCountUp = DOVirtual.Float(0f, 1f, ultraWheelCountUpDuration, progress =>
-                SetPopupNumber(ultraWheelTotalWinText, (winAmount * progress).ToString("0.00#", CultureInfo.InvariantCulture)))
-                .SetEase(Ease.Linear);
+            ultraWheelCountUp = counter.CreateTween(ultraWheelCountUpDuration);
             if (winAmount > 0) AudioManager.Instance?.BindCountUpSound(ultraWheelCountUp);
             yield return ultraWheelCountUp.WaitForCompletion();
             ultraWheelCountUp = null;
         }
 
-        SetPopupNumber(ultraWheelTotalWinText, winAmount.ToString("0.00#", CultureInfo.InvariantCulture));
+        counter.ShowFinal();
         if (opening != null && opening.IsActive()) yield return opening.WaitForCompletion();
     }
 
@@ -1044,12 +1019,10 @@ public class UIManager : MonoBehaviour
 
     public void OnSpinButtonPressed()
     {
-        if (gameManager.TryRequestUltraMiniSpin()) return;
-
         if (gameManager.isAutoPlaying)
         {
             AudioManager.Instance?.PlayAutoplayStop();
-            gameManager.StopAutoPlay();
+            gameManager.RequestStop();
             return;
         }
 
@@ -1064,7 +1037,7 @@ public class UIManager : MonoBehaviour
         if (gameManager.isAutoPlaying)
         {
             AudioManager.Instance?.PlayButton();
-            gameManager.StopAutoPlay();
+            gameManager.RequestStop();
             return;
         }
 
@@ -1074,9 +1047,10 @@ public class UIManager : MonoBehaviour
             if (Time.unscaledTime - lastRapidStopTime < rapidStopCooldown)
                 return;
 
+            if (!gameManager.RequestStop()) return;
+
             lastRapidStopTime = Time.unscaledTime;
             AudioManager.Instance?.PlaySpinStop();
-            gameManager.RequestStop();
         }
     }
 
@@ -1449,6 +1423,7 @@ public class UIManager : MonoBehaviour
     {
         if (gameRulesPanel == null) return;
         UpdateGngPaytablePayouts();
+        UpdateScatterWheelPaytable();
         gameRulesPanel.SetActive(true);
     }
 
@@ -1643,6 +1618,37 @@ public class UIManager : MonoBehaviour
 
     #region Dynamic Game Rules Updates
 
+    private void UpdateScatterWheelPaytable()
+    {
+        if (scatterPaytableWheels == null) return;
+
+        var wheels = gameManager?.gameConfig?.gngFeatures?.scatterWheel?.wheels;
+        for (int reelIndex = 0; reelIndex < scatterPaytableWheels.Length; reelIndex++)
+        {
+            var labels = scatterPaytableWheels[reelIndex]?.segments;
+            if (labels == null) continue;
+
+            var values = wheels?.Find(wheel => wheel?.reelIndex == reelIndex)?.segments;
+            for (int segmentIndex = 0; segmentIndex < labels.Length; segmentIndex++)
+            {
+                var label = labels[segmentIndex];
+                if (label == null) continue;
+
+                if (values == null || segmentIndex >= values.Count)
+                {
+                    label.text = "–";
+                    continue;
+                }
+
+                double value = values[segmentIndex];
+                if (label.spriteAsset != null && value >= 0 && !double.IsInfinity(value))
+                    SpriteNumberText.Set(label, value.ToString("0.################", CultureInfo.InvariantCulture));
+                else
+                    label.text = value.ToString(CultureInfo.InvariantCulture);
+            }
+        }
+    }
+
     private void UpdateGngPaytablePayouts()
     {
         var config = gameManager?.gameConfig;
@@ -1724,6 +1730,8 @@ public class UIManager : MonoBehaviour
 
     private void OnWheelSpinClicked()
     {
+        if (gameManager.TryRequestUltraMiniSpin()) return;
+
         AudioManager.Instance?.PlayButton();
         gameManager.TryRequestUltraWheelSpin();
     }

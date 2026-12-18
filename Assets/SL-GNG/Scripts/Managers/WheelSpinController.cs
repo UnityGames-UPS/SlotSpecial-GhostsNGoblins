@@ -5,6 +5,7 @@ using UnityEngine;
 using DG.Tweening;
 using System;
 using TMPro;
+using UnityEngine.UI;
 
 [Serializable]
 public class WheelSegmentData
@@ -34,10 +35,20 @@ public class WheelSpinController : MonoBehaviour
     [SerializeField, Min(0.05f), Tooltip("Seconds per full turn while this Ultra Wheel is rolling at full speed.")]
     private float ultraSecondsPerTurn = 0.2875f;
 
+    [SerializeField, Tooltip("Full-wheel sprite overlay played from landing until the wheel screen closes.")]
+    private ImageAnimation ultraLandingAnimation;
+    [SerializeField, Tooltip("Images that fade in and out together while the landing animation plays.")]
+    private Image[] ultraLandingPulseImages = Array.Empty<Image>();
+    [SerializeField, Range(0f, 1f), Tooltip("Fraction of the starting opacity. Lower makes the pulse stronger.")]
+    private float ultraLandingPulseMinimumOpacity = 0.6f;
+    [SerializeField, Min(0f), Tooltip("Seconds per fade. Lower pulses faster. Zero turns the pulse off.")]
+    private float ultraLandingPulseFadeDuration = 0.35f;
+
     private float segmentAngle;
     private bool isSpinning;
     private int currentTargetIndex = -1;
     private Tween ultraWheelRotation;
+    private Tween ultraLandingPulse;
     private bool ultraSpinActive;
     private Quaternion ultraWheelRestRotation;
     private float ultraTurnDuration;
@@ -139,8 +150,37 @@ public class WheelSpinController : MonoBehaviour
                 wheelRect.localRotation = Quaternion.Euler(0f, 0f, targetAngle);
                 ultraWheelRotation = null;
                 isSpinning = false;
+                AudioManager.Instance?.PlayUltraWheelPrizeLand();
+                if (ultraLandingAnimation != null && ultraLandingAnimation.textureArray?.Count > 0)
+                {
+                    ultraLandingAnimation.gameObject.SetActive(true);
+                    ultraLandingAnimation.PlayAnimation();
+                    StartLandingPulse();
+                }
                 onComplete?.Invoke();
             });
+    }
+
+    private void StartLandingPulse()
+    {
+        if (ultraLandingPulseImages == null || ultraLandingPulseImages.Length == 0 ||
+            ultraLandingPulseFadeDuration <= 0f) return;
+
+        var pulse = DOTween.Sequence();
+        foreach (var image in ultraLandingPulseImages)
+        {
+            if (image == null) continue;
+            pulse.Join(image.DOFade(image.color.a * ultraLandingPulseMinimumOpacity, ultraLandingPulseFadeDuration)
+                .SetEase(Ease.InOutSine));
+        }
+
+        if (pulse.Duration() <= 0f)
+        {
+            pulse.Kill();
+            return;
+        }
+
+        ultraLandingPulse = pulse.SetLoops(-1, LoopType.Yoyo);
     }
 
     internal void ResetUltraSpin()
@@ -152,6 +192,10 @@ public class WheelSpinController : MonoBehaviour
         ultraSpinActive = false;
         isSpinning = false;
         currentTargetIndex = -1;
+        if (ultraLandingAnimation != null) ultraLandingAnimation.gameObject.SetActive(false);
+        ultraLandingPulse?.Rewind();
+        ultraLandingPulse?.Kill();
+        ultraLandingPulse = null;
         wheelRect.localRotation = ultraWheelRestRotation;
     }
 

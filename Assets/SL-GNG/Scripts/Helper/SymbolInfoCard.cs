@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -192,46 +191,17 @@ public class SymbolInfoCard : MonoBehaviour
     private static string GetGngDescription(int symbolId, GameConfig config)
     {
         var features = config.gngFeatures;
-        var wild = features.wild;
-        if (wild?.symbolId == symbolId)
-        {
-            string boost = "Multiplies winning lines.";
-            if (wild.multipliers?.Count > 0)
-            {
-                int min = wild.multipliers.Min();
-                int max = wild.multipliers.Max();
-                boost = min == max ? $"{min}× on wins." : $"{min}×–{max}× on wins.";
-            }
-            string limit = wild.maxCombinedMultiplier > 0 ? $"\n{wild.maxCombinedMultiplier}× max combined." : "";
-            return $"{boost}{limit}\nReplaces Eyes and monsters.";
-        }
+        if (features.wild?.symbolId == symbolId)
+            return "Substitution of all symbols except scatter symbol and bonus";
 
-        var temple = features.templeRiches;
-        if (temple?.symbolId == symbolId)
-        {
-            var substitutes = temple.substitutesFor?
-                .Select(id => config.symbols?.Find(symbol => symbol.id == id)?.name)
-                .Where(name => !string.IsNullOrEmpty(name))
-                .ToArray();
-            string boost = temple.multiplier > 0 ? $"{temple.multiplier}× when used in a win." : "Multiplies winning lines.";
-            return substitutes?.Length > 0 ? $"{boost}\nReplaces {string.Join(", ", substitutes)}." : boost;
-        }
+        if (features.templeRiches?.symbolId == symbolId)
+            return "Replace any icon except X5 scatter and bonus";
 
-        var scatter = features.scatterWheel;
-        if (scatter?.symbolId == symbolId)
-        {
-            return scatter.minTrigger > 0
-                ? $"Land {scatter.minTrigger}+ Scatter symbols anywhere to spin the wheels."
-                : "Scatter symbols can trigger the wheels.";
-        }
+        if (features.scatterWheel?.symbolId == symbolId)
+            return "Gather 3 or more trigger scatter games";
 
-        var ultra = features.ultraWheel;
-        if (ultra?.symbolId == symbolId)
-        {
-            return ultra.triggerReels?.Count > 0
-                ? $"Land one on each of reels {string.Join(", ", ultra.triggerReels.Select(index => index + 1))} to start the bonus."
-                : "Ultra Wheel symbols can trigger the bonus.";
-        }
+        if (features.ultraWheel?.symbolId == symbolId)
+            return "Collect more than three trigger bonus games";
 
         return null;
     }

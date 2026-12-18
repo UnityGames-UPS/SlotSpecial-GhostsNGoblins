@@ -199,20 +199,28 @@ public class GameManager : MonoBehaviour
         StartSpin();
     }
 
-    internal void RequestStop()
+    internal bool RequestStop()
     {
-        if (currentState == GameState.Spinning)
+        if (isAutoPlaying)
         {
-            if (isAutoPlaying)
-            {
-                StopAutoPlay();
-            }
-            else
-            {
-                stopRequested = true;
-                uiManager.DisableSpinButtonDuringStop();
-            }
+            if (currentState == GameState.Stopping)
+                slotView?.TrySkipCuriosity();
+
+            StopAutoPlay();
+            return true;
         }
+
+        if (currentState == GameState.Spinning && !stopRequested)
+        {
+            stopRequested = true;
+        }
+        else if (currentState != GameState.Stopping || slotView?.TrySkipCuriosity() != true)
+        {
+            return false;
+        }
+
+        uiManager.DisableSpinButtonDuringStop();
+        return true;
     }
 
     private void StartSpin()

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Globalization;
 using DG.Tweening;
 using TMPro;
@@ -14,6 +15,9 @@ public class ScatterWheelView : MonoBehaviour
     [SerializeField] private RectTransform pointer;
     [SerializeField, Tooltip("Wedge artwork in wheelIndex order. Wheel 1 is index 0.")]
     private GameObject[] wheelNumberImages;
+    [SerializeField] private GameObject segmentLabelGroup;
+    [SerializeField, Tooltip("Live wedge labels in clockwise order, starting at the top.")]
+    private TMP_Text[] segmentLabels;
     [SerializeField] private RectTransform prizeStart;
     [SerializeField] private TMP_Text prizeText;
 
@@ -26,19 +30,17 @@ public class ScatterWheelView : MonoBehaviour
                wheelNumberImages[spin.wheelIndex] != null && spin.sliceIndex >= 0 && spin.sliceIndex < SliceCount;
     }
 
-    internal Sequence CreateSpin(ServerScatterWheelSpin spin, float revealTime, float slowdownStartTime, float stopTime, int extraTurns,
-        float fadeDuration, float prizeTravelDuration, float prizePulseDuration)
+    internal Sequence CreateSpin(ServerScatterWheelSpin spin, IReadOnlyList<double> segments, float revealTime,
+        float slowdownStartTime, float stopTime, int extraTurns, float fadeDuration, float prizeTravelDuration,
+        float prizePulseDuration)
     {
-        foreach (var numbers in wheelNumberImages)
-        {
-            if (numbers != null) numbers.SetActive(false);
-        }
+        GameObject numbersToReveal = PrepareNumbers(spin.wheelIndex, segments);
 
         var canvasGroup = GetComponent<CanvasGroup>();
         canvasGroup.alpha = fadeDuration > 0f ? 0f : 1f;
         spinArea.localRotation = Quaternion.identity;
         prizeText.gameObject.SetActive(false);
-        prizeText.text = spin.WedgeValue.ToString("0.###", CultureInfo.InvariantCulture);
+        SpriteNumberText.Set(prizeText, spin.WedgeValue.ToString("0.###", CultureInfo.InvariantCulture));
         prizeText.rectTransform.position = prizeStart.position;
         Vector3 prizeCenter = prizeText.transform.parent.InverseTransformPoint(spinArea.position);
 
@@ -57,7 +59,7 @@ public class ScatterWheelView : MonoBehaviour
                 float slowingTime = Mathf.Max(0f, time - slowdownStartTime);
                 return (time - slowingTime * slowingTime / (2f * slowdownDuration)) / effectiveDuration;
             }));
-        sequence.InsertCallback(revealTime, () => wheelNumberImages[spin.wheelIndex].SetActive(true));
+        sequence.InsertCallback(revealTime, () => numbersToReveal.SetActive(true));
         sequence.AppendCallback(() =>
         {
             SetRotation(stopAngle);
@@ -74,6 +76,31 @@ public class ScatterWheelView : MonoBehaviour
             sequence.Insert(0f, canvasGroup.DOFade(1f, Mathf.Min(fadeDuration, stopTime)));
         }
         return sequence;
+    }
+
+    private GameObject PrepareNumbers(int wheelIndex, IReadOnlyList<double> segments)
+    {
+        foreach (var numbers in wheelNumberImages)
+        {
+            if (numbers != null) numbers.SetActive(false);
+        }
+
+        GameObject fallback = wheelNumberImages[wheelIndex];
+        if (segmentLabelGroup == null) return fallback;
+
+        segmentLabelGroup.SetActive(false);
+        if (segments?.Count != SliceCount || segmentLabels?.Length != SliceCount) return fallback;
+
+        for (int index = 0; index < SliceCount; index++)
+        {
+            var label = segmentLabels[index];
+            double value = segments[index];
+            if (label == null || double.IsNaN(value) || double.IsInfinity(value) || value < 0) return fallback;
+
+            SpriteNumberText.Set(label, value.ToString("0.################", CultureInfo.InvariantCulture));
+        }
+
+        return segmentLabelGroup;
     }
 
     private void SetRotation(float angle)
