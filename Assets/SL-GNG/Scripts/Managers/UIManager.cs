@@ -673,6 +673,7 @@ public class UIManager : MonoBehaviour
     {
         HideUltraWheelIntroTitle();
         Sequence batSweep = CreateUltraWheelBatSweep();
+        if (batSweep == null) AudioManager.Instance?.StartUltraWheelIntroAudio();
         if (ultraWheelIntroTitle == null && batSweep == null)
         {
             ShowUltraMiniReelLayout();
@@ -739,6 +740,7 @@ public class UIManager : MonoBehaviour
 
         float reelSwitchTime = Mathf.InverseLerp(startY, endY, ultraWheelBatsHomePosition.y) * ultraWheelBatSweepDuration;
         var sweep = DOTween.Sequence();
+        sweep.AppendCallback(() => AudioManager.Instance?.StartUltraWheelIntroAudio());
         sweep.Append(bats.DOAnchorPosY(endY, ultraWheelBatSweepDuration).SetEase(Ease.Linear));
         sweep.InsertCallback(reelSwitchTime, ShowUltraMiniReelLayout);
         sweep.AppendCallback(HideUltraWheelBats);
@@ -943,6 +945,7 @@ public class UIManager : MonoBehaviour
 
     internal void CloseUltraWheelViews()
     {
+        AudioManager.Instance?.EndUltraWheelAudio();
         HideUltraWheelIntroTitle();
         if (!ultraViewsOpen) return;
 

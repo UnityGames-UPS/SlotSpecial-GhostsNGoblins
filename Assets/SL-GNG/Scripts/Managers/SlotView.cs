@@ -839,6 +839,7 @@ public class SlotView : MonoBehaviour
         }
 
         AnimateWinPositions(cells);
+        if (cells.Count > 0) AudioManager.Instance?.PlayUltraWheelTriggerBell();
         if (ultraWheelTriggerDuration > 0f)
         {
             yield return new WaitForSeconds(ultraWheelTriggerDuration);

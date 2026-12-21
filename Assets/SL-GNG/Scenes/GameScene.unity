@@ -41734,7 +41734,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f521a04de7f494272a617b2719edd271, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SocketIOManager
-  testToken: 351cb1928bfc44a5b538a01ccc1411f0
+  testToken: 3772ffa01b3f401eb0f806576bbdabfc
   gameManager: {fileID: 1206269883}
   uiManager: {fileID: 885496184}
   popupManager: {fileID: 1363796882}
@@ -45238,6 +45238,7 @@ MonoBehaviour:
   roundCueSource: {fileID: 1330086579}
   countUpSource: {fileID: 1330086578}
   clipGameMainBg: {fileID: 8300000, guid: a8d9400ba51329f40b045ab62b4c03b9, type: 3}
+  clipUltraWheelBg: {fileID: 8300000, guid: 338b0d658cb687b40a1d95409aacd888, type: 3}
   clipBetPlusMinus: {fileID: 8300000, guid: 2f2b2ed50e5fe4c05bde643bb826e4c2, type: 3}
   clipMaxBetReached: {fileID: 8300000, guid: bdb441c37bbc4df499390b4823c855c5, type: 3}
   clipPrimaryActionButton: {fileID: 8300000, guid: 820c085bc8c09be498c872f3eafe7d8b, type: 3}
@@ -45249,6 +45250,7 @@ MonoBehaviour:
   clipTension: {fileID: 8300000, guid: fc3c6bc86580d694db37fdcd751fad3f, type: 3}
   clipScatterSymbolLand: {fileID: 8300000, guid: c6bed57d77b95e44081bfa3ac1b4b97b, type: 3}
   clipUltraWheelSymbolLand: {fileID: 8300000, guid: c6bed57d77b95e44081bfa3ac1b4b97b, type: 3}
+  clipUltraWheelTriggerBell: {fileID: 8300000, guid: a15598980511d424e85a37f021ad4a93, type: 3}
   clipUltraWheelPrizeLand: {fileID: 8300000, guid: 316077140fe84274e9bab473ed445577, type: 3}
   clipWildSymbolLand: {fileID: 8300000, guid: c6bed57d77b95e44081bfa3ac1b4b97b, type: 3}
   clipScatterWheelHit: {fileID: 8300000, guid: 84fce89f1f28db54da16f402d451587e, type: 3}

@@ -41,6 +41,7 @@ public class AudioManager : MonoBehaviour
 
     [Header("Audio Clips")]
     [SerializeField] private AudioClip clipGameMainBg;
+    [SerializeField] private AudioClip clipUltraWheelBg;
     [SerializeField] private AudioClip clipBetPlusMinus;
     [SerializeField] private AudioClip clipMaxBetReached;
     [SerializeField] private AudioClip clipPrimaryActionButton;
@@ -54,6 +55,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip clipTension;
     [SerializeField] private AudioClip clipScatterSymbolLand;
     [SerializeField] private AudioClip clipUltraWheelSymbolLand;
+    [SerializeField] private AudioClip clipUltraWheelTriggerBell;
     [SerializeField] private AudioClip clipUltraWheelPrizeLand;
     [SerializeField] private AudioClip clipWildSymbolLand;
     [SerializeField] private AudioClip clipScatterWheelHit;
@@ -69,6 +71,9 @@ public class AudioManager : MonoBehaviour
     private int landingSoundCount;
     private Component spinLoopOwner;
     private Tween countUpOwner;
+    private Tween ultraWheelBellFade;
+    private float ultraWheelBellGain = 1f;
+    private const float UltraWheelBellFadeDuration = 0.25f;
     private readonly List<AudioSource> scatterSpinSources = new();
 
     internal float ScatterWheelHitDuration => clipScatterWheelHit != null ? clipScatterWheelHit.length : 0f;
@@ -129,10 +134,16 @@ public class AudioManager : MonoBehaviour
         if (wheelSegmentSource != null) wheelSegmentSource.volume = v;
         if (reserveSource      != null) reserveSource.volume      = v;
         if (spinLoopSource     != null) spinLoopSource.volume     = v;
-        if (roundCueSource     != null) roundCueSource.volume     = v;
+        ApplyRoundCueVolume();
         if (countUpSource      != null) countUpSource.volume      = v;
         foreach (var source in scatterSpinSources)
             if (source != null) source.volume = v;
+    }
+
+    private void ApplyRoundCueVolume()
+    {
+        if (roundCueSource != null)
+            roundCueSource.volume = _sfxEnabled ? _sfxVolume * ultraWheelBellGain : 0f;
     }
 
     /// <summary>
@@ -166,6 +177,13 @@ public class AudioManager : MonoBehaviour
         if (source == null) return;
         source.Stop();
         source.loop = false;
+        if (source == roundCueSource)
+        {
+            ultraWheelBellFade?.Kill();
+            ultraWheelBellFade = null;
+            ultraWheelBellGain = 1f;
+            ApplyRoundCueVolume();
+        }
     }
 
     // 1. Game Main BG
@@ -174,10 +192,7 @@ public class AudioManager : MonoBehaviour
         if (bgMusicSource == null || clipGameMainBg == null) return;
         if (bgMusicSource.isPlaying && bgMusicSource.clip == clipGameMainBg) return;
 
-        bgMusicSource.clip   = clipGameMainBg;
-        bgMusicSource.loop   = true;
-        bgMusicSource.volume = _musicEnabled ? _musicVolume : 0f;
-        bgMusicSource.Play();
+        PlayLoop(bgMusicSource, clipGameMainBg);
     }
 
     internal void PlayMainBg() => PlayBgMusic();
@@ -311,6 +326,42 @@ public class AudioManager : MonoBehaviour
             string stop = reelNumber.HasValue ? $"Reel {reelNumber.Value}" : "Quick Stop";
             Debug.Log($"[Landing SFX] #{landingSoundCount} | {stop} | {landingSymbol}", this);
         }
+    }
+
+    internal void PlayUltraWheelTriggerBell()
+    {
+        if (clipUltraWheelTriggerBell != null)
+            PlayRoundSound(roundCueSource, clipUltraWheelTriggerBell);
+    }
+
+    internal void StartUltraWheelIntroAudio()
+    {
+        if (roundCueSource != null && roundCueSource.isPlaying && roundCueSource.clip == clipUltraWheelTriggerBell &&
+            ultraWheelBellFade == null)
+        {
+            ultraWheelBellFade = DOVirtual.Float(ultraWheelBellGain, 0f, UltraWheelBellFadeDuration, gain =>
+            {
+                ultraWheelBellGain = gain;
+                ApplyRoundCueVolume();
+            }).SetEase(Ease.Linear).OnComplete(() =>
+            {
+                ultraWheelBellFade = null;
+                StopSource(roundCueSource);
+            });
+        }
+
+        if (bgMusicSource != null && (!bgMusicSource.isPlaying || bgMusicSource.clip != clipUltraWheelBg))
+            PlayLoop(bgMusicSource, clipUltraWheelBg);
+    }
+
+    internal void EndUltraWheelAudio()
+    {
+        if (roundCueSource != null && clipUltraWheelTriggerBell != null && roundCueSource.clip == clipUltraWheelTriggerBell)
+            StopSource(roundCueSource);
+
+        if (bgMusicSource == null || !bgMusicSource.isPlaying || bgMusicSource.clip != clipUltraWheelBg) return;
+        StopSource(bgMusicSource);
+        PlayBgMusic();
     }
 
     internal void PlayUltraWheelPrizeLand() => PlayWheelSound(clipUltraWheelPrizeLand);

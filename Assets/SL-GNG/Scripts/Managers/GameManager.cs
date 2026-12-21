@@ -571,6 +571,7 @@ public class GameManager : MonoBehaviour
     {
         if (currentState != GameState.UltraWheelAwaitingTake || ultraWheelFinalBalance == null) return false;
 
+        AudioManager.Instance?.EndUltraWheelAudio();
         currentState = GameState.ShowingWin;
         ultraWheelCoroutine = StartCoroutine(FinishUltraWheelPayout(lastResult, ultraWheelFinalBalance.Value));
         return true;
